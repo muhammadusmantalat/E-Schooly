@@ -1,0 +1,228 @@
+/* Exam Management — admin & teacher modules */
+
+.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.exams-module-page),
+.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.exams-form-page) {
+    background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
+}
+
+.exams-module-page,
+.exams-form-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.exams-module-page__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.exams-module-page__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.exams-table-actions {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.exams-table-actions__btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.exams-table-actions__btn:hover {
+    border-color: #2563EB;
+    color: #2563EB;
+    background: rgba(37, 99, 235, 0.06);
+}
+
+.exams-table-actions__btn--danger:hover {
+    border-color: #DC2626;
+    color: #DC2626;
+    background: rgba(220, 38, 38, 0.06);
+}
+
+.exams-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid #EEF2F6;
+    font-size: 0.8125rem;
+    color: #64748B;
+}
+
+.exams-pagination__controls {
+    display: flex;
+    gap: 6px;
+}
+
+.exams-pagination__btn {
+    min-width: 36px;
+    height: 36px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    display: grid;
+    place-items: center;
+}
+
+.exams-pagination__btn.is-active {
+    background: #071A3D;
+    border-color: #071A3D;
+    color: #fff;
+}
+
+.exams-form-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 24px rgba(7, 26, 61, 0.06);
+}
+
+.exams-form-card .form-label {
+    font-weight: 600;
+    color: #0F172A;
+    font-size: 0.875rem;
+}
+
+.exams-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #EEF2F6;
+}
+
+.exams-upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 160px;
+    padding: 24px;
+    border: 2px dashed #CBD5E1;
+    border-radius: 14px;
+    background: #F8FAFC;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.exams-upload-zone:hover {
+    border-color: #2563EB;
+    background: rgba(37, 99, 235, 0.04);
+}
+
+.exams-upload-zone__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #EFF6FF;
+    color: #2563EB;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+}
+
+.exams-upload-zone__hint {
+    font-size: 0.75rem;
+    color: #64748B;
+    margin: 0;
+}
+
+.exams-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.exams-status-badge--active,
+.exams-status-badge--scheduled {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563EB;
+}
+
+.exams-status-badge--completed,
+.exams-status-badge--uploaded,
+.exams-status-badge--pass {
+    background: rgba(22, 163, 74, 0.1);
+    color: #16A34A;
+}
+
+.exams-status-badge--pending,
+.exams-status-badge--in_progress,
+.exams-status-badge--not_started {
+    background: rgba(234, 88, 12, 0.1);
+    color: #EA580C;
+}
+
+.exams-report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.exams-report-summary__item {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #EEF2F6;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.exams-report-summary__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #071A3D;
+}
+
+.exams-report-summary__label {
+    font-size: 0.8125rem;
+    color: #64748B;
+    margin-top: 4px;
+}
+
+.exams-filter-bar {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #EEF2F6;
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+.exams-question-text {
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 767.98px) {
+    .exams-report-summary {
+        grid-template-columns: 1fr;
+    }
+}

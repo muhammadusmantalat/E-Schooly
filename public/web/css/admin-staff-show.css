@@ -1,0 +1,189 @@
+/* Staff detail page */
+.staff-detail-page {
+    max-width: 100%;
+}
+
+.staff-detail__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.staff-detail__profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.staff-detail__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.staff-detail__name {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.staff-detail__name small {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #64748B;
+}
+
+.staff-detail__header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.staff-detail__performer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.875rem;
+    color: #475569;
+    cursor: pointer;
+}
+
+.staff-detail__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.staff-detail__date-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.875rem;
+    color: #334155;
+}
+
+.staff-detail__amount--success {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #DCFCE7;
+    color: #166534;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.staff-detail__balance {
+    background: linear-gradient(145deg, #071A3D 0%, #0F2744 100%);
+    border-radius: 16px;
+    padding: 22px;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.staff-detail__balance-label {
+    display: block;
+    font-size: 0.875rem;
+    opacity: 0.85;
+    margin-bottom: 6px;
+}
+
+.staff-detail__balance-value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.staff-detail__balance-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.staff-detail__info .card__body {
+    padding: 20px !important;
+}
+
+.staff-detail__meta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.staff-detail__meta li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 0.875rem;
+}
+
+.staff-detail__meta li:last-child {
+    border-bottom: 0;
+}
+
+.staff-detail__meta span {
+    color: #64748B;
+    flex-shrink: 0;
+}
+
+.staff-detail__meta strong {
+    color: #0F172A;
+    text-align: right;
+    font-weight: 600;
+}
+
+.staff-modal__upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 100px;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    background: #F8FAFC;
+    color: #64748B;
+    cursor: pointer;
+    text-align: center;
+    padding: 16px;
+}
+
+.staff-modal__upload i {
+    font-size: 1.5rem;
+}
+
+.students-toolbar__search--wide {
+    flex: 1;
+    max-width: none;
+}
+
+/* Bootstrap modal z-index on staff pages */
+body.modal-open .modal {
+    z-index: 1060;
+}
+
+body.modal-open .modal-backdrop {
+    z-index: 1055;
+}

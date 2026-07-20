@@ -1,0 +1,862 @@
+/* ==========================================================================
+   Branch Dashboard — Luxury Professional Theme
+   ========================================================================== */
+
+.branch-dashboard {
+    position: relative;
+    isolation: isolate;
+    max-width: 100%;
+}
+
+.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.branch-dashboard) {
+    background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
+}
+
+.branch-dash__ambient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.branch-dash__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.45;
+    animation: branchDashOrb 20s ease-in-out infinite;
+    will-change: transform;
+}
+
+.branch-dash__orb--1 {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    right: -40px;
+    background: rgba(37, 99, 235, 0.18);
+    animation-duration: 24s;
+}
+
+.branch-dash__orb--2 {
+    width: 260px;
+    height: 260px;
+    bottom: 10%;
+    left: -60px;
+    background: rgba(201, 162, 39, 0.12);
+    animation-delay: -8s;
+    animation-duration: 28s;
+}
+
+.branch-dash__orb--3 {
+    width: 200px;
+    height: 200px;
+    top: 45%;
+    right: 8%;
+    background: rgba(139, 92, 246, 0.14);
+    animation-delay: -14s;
+    animation-duration: 22s;
+}
+
+.branch-dash__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(7, 26, 61, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(7, 26, 61, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 70%);
+}
+
+@keyframes branchDashOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-12px, 16px) scale(1.06); }
+    66% { transform: translate(10px, -8px) scale(0.96); }
+}
+
+.branch-dash__inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Luxury hero banner
+   -------------------------------------------------------------------------- */
+.branch-dash__hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 28px 28px 0;
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, #071A3D 0%, #0F2744 42%, #152B52 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 24px 48px rgba(7, 26, 61, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    color: #fff;
+}
+
+.branch-dash__hero-glow {
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.22) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+.branch-dash__hero-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.06) 48%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.06) 52%,
+        transparent 62%
+    );
+    background-size: 200% 100%;
+    animation: branchHeroShimmer 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes branchHeroShimmer {
+    0%, 100% { background-position: 200% 0; }
+    50% { background-position: -200% 0; }
+}
+
+.branch-dash__crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.55);
+    position: relative;
+    z-index: 1;
+}
+
+.branch-dash__crumb a {
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.branch-dash__crumb a:hover {
+    color: #F5D78E;
+}
+
+.branch-dash__crumb-sep {
+    color: rgba(255, 255, 255, 0.25);
+    user-select: none;
+}
+
+.branch-dash__crumb-current {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+}
+
+.branch-dash__hero-body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 24px;
+}
+
+.branch-dash__hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.branch-dash__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #86EFAC;
+}
+
+.branch-dash__live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    animation: branchLivePulse 2s ease-in-out infinite;
+}
+
+@keyframes branchLivePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+
+.branch-dash__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(201, 162, 39, 0.15);
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #F5D78E;
+}
+
+.branch-dash__tag i {
+    font-size: 0.625rem;
+}
+
+.branch-dash__hero-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.branch-dash__hero-desc {
+    margin: 0 0 16px;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.65);
+    max-width: 560px;
+    line-height: 1.55;
+}
+
+.branch-dash__hero-dot {
+    margin: 0 6px;
+    opacity: 0.45;
+}
+
+.branch-dash__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.branch-dash__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.branch-dash__chip i {
+    font-size: 0.8125rem;
+    opacity: 0.75;
+}
+
+.branch-dash__chip--gold {
+    background: rgba(201, 162, 39, 0.12);
+    border-color: rgba(201, 162, 39, 0.28);
+    color: #F5D78E;
+}
+
+.branch-dash__hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.branch-dash__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.branch-dash__btn:hover {
+    transform: translateY(-2px);
+    color: inherit;
+}
+
+.branch-dash__btn--ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+.branch-dash__btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    color: #fff;
+}
+
+.branch-dash__btn--gold {
+    background: linear-gradient(135deg, #C9A227 0%, #E8C547 50%, #C9A227 100%);
+    background-size: 200% 100%;
+    border: none;
+    color: #071A3D;
+    box-shadow: 0 8px 24px rgba(201, 162, 39, 0.35);
+}
+
+.branch-dash__btn--gold:hover {
+    background-position: 100% 0;
+    box-shadow: 0 12px 28px rgba(201, 162, 39, 0.45);
+    color: #071A3D;
+}
+
+.branch-dash__hero-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.branch-dash__hero-metric {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    transition: background 0.3s ease;
+}
+
+.branch-dash__hero-metric:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.branch-dash__hero-metric small {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 2px;
+}
+
+.branch-dash__hero-metric strong {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.branch-dash__hero-metric-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 0.9375rem;
+}
+
+.branch-dash__hero-metric-icon--green { background: rgba(34, 197, 94, 0.18); color: #86EFAC; }
+.branch-dash__hero-metric-icon--blue { background: rgba(59, 130, 246, 0.18); color: #93C5FD; }
+.branch-dash__hero-metric-icon--purple { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; }
+.branch-dash__hero-metric-icon--amber { background: rgba(245, 158, 11, 0.18); color: #FCD34D; }
+
+/* --------------------------------------------------------------------------
+   Stat cards — glass luxury
+   -------------------------------------------------------------------------- */
+.school-dash__stat {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 4px 24px rgba(7, 26, 61, 0.06),
+        0 0 0 1px rgba(7, 26, 61, 0.03);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.school-dash__stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.school-dash__stat:hover::before {
+    opacity: 1;
+}
+
+.school-dash__stat:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow:
+        0 20px 40px rgba(7, 26, 61, 0.12),
+        0 0 0 1px rgba(201, 162, 39, 0.15);
+}
+
+.school-dash__stat-blob {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    top: -35px;
+    right: -25px;
+    opacity: 0.4;
+    animation: schoolDashBlob 8s ease-in-out infinite;
+}
+
+.school-dash__stat-blob--green { background: #86EFAC; }
+.school-dash__stat-blob--red { background: #FCA5A5; animation-delay: -2s; }
+.school-dash__stat-blob--blue { background: #93C5FD; animation-delay: -4s; }
+.school-dash__stat-blob--purple { background: #C4B5FD; animation-delay: -6s; }
+
+@keyframes schoolDashBlob {
+    0%, 100% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.14) translate(-8px, 10px); }
+}
+
+/* --------------------------------------------------------------------------
+   Cards — premium glass panels
+   -------------------------------------------------------------------------- */
+.school-dash__card {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 4px 24px rgba(7, 26, 61, 0.05),
+        0 0 0 1px rgba(7, 26, 61, 0.02);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    overflow: hidden;
+}
+
+.school-dash__card .card__header {
+    border-bottom: 1px solid rgba(7, 26, 61, 0.06);
+    padding-bottom: 16px;
+}
+
+.school-dash__card .card__title {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.school-dash__card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 20px 44px rgba(7, 26, 61, 0.1),
+        0 0 0 1px rgba(201, 162, 39, 0.08);
+}
+
+.school-dash__pill {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748B;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.school-dash__pill:hover {
+    border-color: #C9A227;
+    color: #071A3D;
+}
+
+.school-dash__link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #071A3D;
+    text-decoration: none;
+    position: relative;
+}
+
+.school-dash__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #C9A227, #E8C547);
+    transition: width 0.3s ease;
+}
+
+.school-dash__link:hover {
+    color: #C9A227;
+}
+
+.school-dash__link:hover::after {
+    width: 100%;
+}
+
+/* Fee chart */
+.school-dash__fee-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.school-dash__fee-badge { padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.school-dash__fee-badge--green { background: rgba(34,197,94,.12); color: #15803D; }
+.school-dash__fee-badge--amber { background: rgba(245,158,11,.12); color: #B45309; }
+.school-dash__fee-badge--orange { background: rgba(249,115,22,.12); color: #C2410C; }
+
+.school-dash__area-chart { position: relative; height: 200px; }
+.school-dash__area-svg { width: 100%; height: 170px; }
+.school-dash__area-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 800; stroke-dashoffset: 800; }
+.school-dash__area-line--blue { stroke: #2563EB; }
+.school-dash__area-line--green { stroke: #22C55E; }
+.school-dash__area-line.is-drawn { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.school-dash__area-fill { opacity: 0; transform-origin: bottom; transform: scaleY(0); transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+.school-dash__area-fill.is-visible { opacity: 1; transform: scaleY(1); }
+.school-dash__area-labels { display: flex; justify-content: space-between; padding: 0 4px; font-size: 0.75rem; color: #94A3B8; }
+
+/* Donut */
+.school-dash__donut-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+.school-dash__donut {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: conic-gradient(#2563EB 0 48%, #F59E0B 48% 55%, #EF4444 55% 65%, #06B6D4 65% 100%);
+    display: grid; place-items: center; transform: scale(0.6); opacity: 0;
+    box-shadow: 0 12px 32px rgba(7, 26, 61, 0.12);
+    animation: schoolDashDonutSpin 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.school-dash__donut.is-visible { transform: scale(1); opacity: 1; }
+@keyframes schoolDashDonutSpin {
+    from { transform: scale(0.6) rotate(-90deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.school-dash__donut-center {
+    width: 62%; height: 62%; border-radius: 50%; background: #fff;
+    display: grid; place-items: center; font-size: 1.25rem; font-weight: 700; color: #071A3D;
+}
+
+.school-dash__legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.8125rem; color: #64748B; }
+.school-dash__legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.dot--blue { background: #2563EB; } .dot--amber { background: #F59E0B; } .dot--red { background: #EF4444; } .dot--cyan { background: #06B6D4; }
+
+/* Lists */
+.school-dash__list { display: grid; gap: 12px; }
+.school-dash__event, .school-dash__announce, .school-dash__activity, .school-dash__todo, .school-dash__announce-row {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+    border: 1px solid #EEF2F6;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.school-dash__event:hover, .school-dash__announce:hover, .school-dash__activity:hover, .school-dash__todo:hover, .school-dash__announce-row:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 20px rgba(7, 26, 61, 0.08);
+    border-color: rgba(201, 162, 39, 0.2);
+    background: #fff;
+}
+
+.school-dash__event-date { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; text-align: center; line-height: 1.1; flex-shrink: 0; }
+.school-dash__event-date strong { display: block; font-size: 1rem; }
+.school-dash__event-date small { font-size: 0.6875rem; text-transform: uppercase; }
+.school-dash__event-date--purple { background: rgba(139,92,246,.15); color: #6D28D9; }
+.school-dash__event-date--green { background: rgba(34,197,94,.15); color: #15803D; }
+.school-dash__event-date--blue { background: rgba(37,99,235,.15); color: #1D4ED8; }
+
+.school-dash__announce-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(245,158,11,.15); color: #D97706; display: grid; place-items: center; }
+
+/* Quick links — luxury tiles */
+.school-dash__quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.school-dash__quick-link {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px;
+    border-radius: 14px; text-decoration: none; font-size: 0.75rem; font-weight: 600;
+    border: 1px solid transparent;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.school-dash__quick-link:hover { transform: translateY(-6px) scale(1.03); color: inherit; }
+.school-dash__quick-link--blue { background: rgba(37,99,235,.1); color: #1D4ED8; }
+.school-dash__quick-link--purple { background: rgba(139,92,246,.1); color: #6D28D9; }
+.school-dash__quick-link--green { background: rgba(34,197,94,.1); color: #15803D; }
+.school-dash__quick-link--orange { background: rgba(249,115,22,.1); color: #C2410C; }
+.school-dash__quick-link--cyan { background: rgba(6,182,212,.1); color: #0E7490; }
+.school-dash__quick-link--pink { background: rgba(236,72,153,.1); color: #BE185D; }
+.school-dash__quick-link i { font-size: 1.25rem; transition: transform 0.3s ease; }
+.school-dash__quick-link:hover i { transform: scale(1.15); }
+
+/* Rings */
+.school-dash__rings { display: flex; justify-content: space-around; gap: 16px; flex-wrap: wrap; }
+.school-dash__ring-item { text-align: center; }
+.school-dash__ring { position: relative; width: 96px; height: 96px; margin: 0 auto 8px; }
+.school-dash__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.school-dash__ring-track { fill: none; stroke: #E2E8F0; stroke-width: 3; }
+.school-dash__ring-fill { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.school-dash__ring-value { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.9375rem; font-weight: 700; color: #071A3D; }
+.school-dash__ring-label { font-size: 0.8125rem; color: #64748B; font-weight: 500; }
+
+.school-dash__announce-row-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.school-dash__announce-row-icon--blue { background: rgba(37,99,235,.12); color: #2563EB; }
+.school-dash__announce-row-icon--green { background: rgba(34,197,94,.12); color: #22C55E; }
+.school-dash__announce-row-icon--purple { background: rgba(139,92,246,.12); color: #8B5CF6; }
+.school-dash__announce-row-icon--orange { background: rgba(249,115,22,.12); color: #F97316; }
+.school-dash__days-badge { font-size: 0.75rem; color: #64748B; white-space: nowrap; }
+
+/* Analytics sparklines */
+.school-dash__analytics-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.school-dash__analytics-amount { font-size: 1.375rem; font-weight: 700; color: #071A3D; }
+.school-dash__analytics-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+.school-dash__analytics-icon--blue { background: rgba(37,99,235,.12); color: #2563EB; }
+.school-dash__analytics-icon--rose { background: rgba(244,63,94,.12); color: #E11D48; }
+
+.school-dash__sparkline { height: 60px; }
+.school-dash__sparkline-svg { width: 100%; height: 100%; }
+.school-dash__sparkline-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; }
+.school-dash__sparkline-area { opacity: 0; transition: opacity 0.8s ease 0.3s; }
+.school-dash__sparkline--blue .school-dash__sparkline-line { stroke: #2563EB; }
+.school-dash__sparkline--blue .school-dash__sparkline-area { fill: rgba(37,99,235,.15); }
+.school-dash__sparkline--rose .school-dash__sparkline-line { stroke: #F43F5E; }
+.school-dash__sparkline--rose .school-dash__sparkline-area { fill: rgba(244,63,94,.15); }
+.school-dash__sparkline.is-animated .school-dash__sparkline-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s ease; }
+.school-dash__sparkline.is-animated .school-dash__sparkline-area { opacity: 1; }
+
+/* Action cards */
+.school-dash__action-card {
+    display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 16px;
+    text-decoration: none; font-weight: 600; font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.school-dash__action-card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(7, 26, 61, 0.1); color: inherit; }
+.school-dash__action-card--amber { background: linear-gradient(135deg, #FEF9C3, #FEF08A); color: #A16207; }
+.school-dash__action-card--green { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); color: #15803D; }
+.school-dash__action-card--rose { background: linear-gradient(135deg, #FFE4E6, #FECDD3); color: #BE123C; }
+.school-dash__action-card--cyan { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); color: #0E7490; }
+.school-dash__action-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.7); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.school-dash__action-label { flex: 1; }
+.school-dash__action-arrow { opacity: 0.5; font-size: 0.75rem; transition: transform 0.3s ease; }
+.school-dash__action-card:hover .school-dash__action-arrow { transform: translateX(4px); opacity: 1; }
+
+/* Hero student cards */
+.school-dash__hero {
+    border-radius: 20px; padding: 26px; min-height: 230px; position: relative; overflow: hidden; color: #fff;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+.school-dash__hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+.school-dash__hero:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(7, 26, 61, 0.25); }
+.school-dash__hero--green { background: linear-gradient(135deg, #14532D 0%, #166534 45%, #15803D 100%); box-shadow: 0 12px 32px rgba(20, 83, 45, 0.3); }
+.school-dash__hero--navy { background: linear-gradient(135deg, #071A3D 0%, #0F2744 50%, #1E3A5F 100%); box-shadow: 0 12px 32px rgba(7, 26, 61, 0.35); }
+.school-dash__hero-content { position: relative; z-index: 1; }
+.school-dash__hero-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(201, 162, 39, 0.25); border: 1px solid rgba(201, 162, 39, 0.4); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 18px; color: #F5D78E; }
+
+.school-dash__hero-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.school-dash__hero-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #F5D78E 0%, #C9A227 55%, #E8C547 100%);
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.22),
+        0 0 24px rgba(201, 162, 39, 0.28);
+}
+
+.school-dash__hero--navy .school-dash__hero-avatar-wrap {
+    background: linear-gradient(145deg, #93C5FD 0%, #2563EB 55%, #1D4ED8 100%);
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.28),
+        0 0 24px rgba(37, 99, 235, 0.35);
+}
+
+.school-dash__hero-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18) inset;
+    background: #E2E8F0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.school-dash__hero:hover .school-dash__hero-avatar {
+    transform: scale(1.04);
+}
+
+.school-dash__hero-avatar-badge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.625rem;
+    color: #071A3D;
+    background: linear-gradient(135deg, #F5D78E, #C9A227);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.school-dash__hero-avatar-badge--star {
+    background: linear-gradient(135deg, #93C5FD, #2563EB);
+    color: #fff;
+}
+
+.school-dash__hero-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.school-dash__hero-name {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    line-height: 1.25;
+}
+
+.school-dash__hero-meta {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #FFFFFF;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+.school-dash__hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.school-dash__hero-stats--two { grid-template-columns: repeat(2, 1fr); }
+.school-dash__hero-stats div { background: rgba(255,255,255,.12); border-radius: 12px; padding: 12px; text-align: center; border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(4px); color: #FFFFFF; }
+.school-dash__hero-stats small { display: block; font-size: 0.6875rem; margin-bottom: 2px; color: #FFFFFF; opacity: 0.88; }
+.school-dash__hero-stats strong { font-size: 1.0625rem; color: #FFFFFF; font-weight: 700; }
+
+/* Override theme-light heading/paragraph colors inside hero cards */
+.admin-panel.theme-light .school-dash__hero h3.school-dash__hero-name,
+.admin-panel.theme-light .school-dash__hero p.school-dash__hero-meta,
+.admin-panel.theme-light .school-dash__hero .school-dash__hero-stats small,
+.admin-panel.theme-light .school-dash__hero .school-dash__hero-stats strong,
+[data-theme="light"] .school-dash__hero h3.school-dash__hero-name,
+[data-theme="light"] .school-dash__hero p.school-dash__hero-meta,
+[data-theme="light"] .school-dash__hero .school-dash__hero-stats small,
+[data-theme="light"] .school-dash__hero .school-dash__hero-stats strong {
+    color: #FFFFFF;
+}
+
+.school-dash__activity-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 2px solid #EEF2F6; }
+.school-dash__todo .form-check-input { margin-top: 0; flex-shrink: 0; }
+
+/* Finance table */
+.school-dash__finance {
+    border: 1px solid rgba(7, 26, 61, 0.08);
+    box-shadow: 0 8px 32px rgba(7, 26, 61, 0.08);
+}
+
+.school-dash__search { position: relative; min-width: 200px; }
+.school-dash__search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 0.875rem; }
+.school-dash__search .form-control { padding-left: 36px; height: 40px; border-radius: 10px; background: #F8FAFC; border-color: #E2E8F0; }
+
+.school-dash__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.school-dash__filter {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid #E2E8F0; background: #fff;
+    font-size: 0.8125rem; font-weight: 500; color: #64748B; transition: all 0.25s ease;
+}
+.school-dash__filter span { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; background: #F1F5F9; font-size: 0.6875rem; font-weight: 700; }
+.school-dash__filter.is-active { background: linear-gradient(135deg, #071A3D, #0F2744); border-color: #071A3D; color: #fff; box-shadow: 0 4px 14px rgba(7, 26, 61, 0.25); }
+.school-dash__filter.is-active span { background: rgba(255,255,255,.2); color: #fff; }
+.school-dash__filter:hover:not(.is-active) { border-color: #C9A227; color: #071A3D; }
+
+.school-dash__pill-badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.school-dash__pill-badge--online { background: rgba(37,99,235,.12); color: #1D4ED8; }
+.school-dash__pill-badge--cash { background: rgba(249,115,22,.12); color: #C2410C; }
+.school-dash__pill-badge--incoming { background: rgba(34,197,94,.12); color: #15803D; }
+.school-dash__pill-badge--outgoing { background: rgba(239,68,68,.12); color: #DC2626; }
+
+/* Responsive */
+@media (max-width: 1199.98px) {
+    .branch-dash__hero-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .branch-dash__hero {
+        padding: 20px 20px 0;
+        border-radius: 18px;
+    }
+
+    .branch-dash__hero-body {
+        flex-direction: column;
+    }
+
+    .branch-dash__hero-actions {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .branch-dash__btn {
+        flex: 1;
+    }
+
+    .branch-dash__hero-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .school-dash__quick-grid { grid-template-columns: repeat(2, 1fr); }
+    .school-dash__rings { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .branch-dash__orb,
+    .branch-dash__hero-shimmer,
+    .branch-dash__live-dot,
+    .school-dash__stat-blob {
+        animation: none;
+    }
+}

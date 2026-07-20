@@ -1,0 +1,524 @@
+/* Shared premium SaaS shell — Admin + Teacher panels
+   Aligns all modules with Student / Staff design language */
+
+/* Page canvas */
+.admin-panel.theme-light .app-content {
+    background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
+    min-height: calc(100vh - 72px);
+}
+
+.admin-panel.theme-light .app-content:has(.students-page),
+.admin-panel.theme-light .app-content:has(.admin-module-page),
+.admin-panel.theme-light .app-content:has(.admin-dashboard),
+.admin-panel.theme-light .app-content:has(.teacher-module-page),
+.admin-panel.theme-light .app-content:has(.finance-module-page),
+.admin-panel.theme-light .app-content:has(.settings-module-page),
+.admin-panel.theme-light .app-content:has(.chat-page),
+.admin-panel.theme-light .app-content:has(.exams-module-page),
+.admin-panel.theme-light .app-content:has(.timetable-module-page) {
+    background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
+}
+
+/* Soft page enter */
+@keyframes panelPageEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-module-page,
+.students-page,
+.admin-dashboard,
+.teacher-module-page,
+.finance-module-page,
+.settings-module-page,
+.chat-page {
+    animation: panelPageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Glass panels — unify non-students wrappers */
+.admin-module-page .card.card--flat,
+.finance-module-page .card.card--flat,
+.teacher-module-page .card.card--flat,
+.settings-module-page .students-panel,
+.admin-dashboard .card.card--flat {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(7, 26, 61, 0.06);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.admin-module-page .card.card--flat:hover,
+.finance-module-page .card.card--flat:hover,
+.teacher-module-page .card.card--flat:hover,
+.admin-dashboard .card.card--flat:hover {
+    box-shadow: 0 12px 36px rgba(7, 26, 61, 0.1);
+}
+
+/* Animated border glow on primary panels */
+.students-panel {
+    position: relative;
+}
+
+.students-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(255, 255, 255, 0.1), rgba(7, 26, 61, 0.15));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.students-panel:hover::before {
+    opacity: 1;
+}
+
+/* Ripple host */
+.premium-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-ripple__wave {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.22);
+    transform: scale(0);
+    animation: premiumRipple 0.6s ease-out forwards;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes premiumRipple {
+    to {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
+/* Table polish — any module table inside premium panels */
+.students-page .table thead th,
+.admin-module-page .admin-table thead th,
+.teacher-module-page .table thead th,
+.finance-module-page .students-table thead th,
+.finance-module-page .admin-table thead th {
+    background: #071A3D;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border: none;
+    white-space: nowrap;
+    padding: 14px 16px;
+}
+
+.students-page .table thead th:first-child,
+.admin-module-page .admin-table thead th:first-child,
+.teacher-module-page .table thead th:first-child {
+    border-radius: 0;
+}
+
+.students-page .table tbody td,
+.admin-module-page .admin-table tbody td,
+.teacher-module-page .table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-color: #F1F5F9;
+    font-size: 0.875rem;
+    color: #334155;
+}
+
+.students-page .table tbody tr,
+.teacher-module-page .table tbody tr,
+.admin-module-page .admin-table tbody tr {
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.students-page .table tbody tr:hover,
+.teacher-module-page .table tbody tr:hover,
+.admin-module-page .admin-table tbody tr:hover {
+    background: rgba(37, 99, 235, 0.04);
+}
+
+/* Settings feature cards — Student/Staff quality */
+.settings-module-page {
+    max-width: 100%;
+}
+
+.settings-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.settings-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 96px;
+    padding: 22px 24px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(7, 26, 61, 0.06);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.settings-card::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    top: -36px;
+    right: -24px;
+    background: rgba(37, 99, 235, 0.08);
+    transition: transform 0.4s ease;
+}
+
+.settings-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(7, 26, 61, 0.14);
+    color: inherit;
+}
+
+.settings-card:hover::after {
+    transform: scale(1.2);
+}
+
+.settings-card__icon {
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.125rem;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(7, 26, 61, 0.18);
+    transition: transform 0.35s ease;
+}
+
+.settings-card:hover .settings-card__icon {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.settings-card__icon--blue { background: linear-gradient(135deg, #1D4ED8, #3B82F6); }
+.settings-card__icon--teal { background: linear-gradient(135deg, #0F766E, #14B8A6); }
+.settings-card__icon--navy { background: linear-gradient(135deg, #071A3D, #1E3A8A); }
+.settings-card__icon--cyan { background: linear-gradient(135deg, #0E7490, #22D3EE); }
+.settings-card__icon--indigo { background: linear-gradient(135deg, #4338CA, #818CF8); }
+
+.settings-card__title {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+/* Report type cards — match settings/students premium hover */
+.report-type-card {
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(7, 26, 61, 0.06);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease !important;
+}
+
+.report-type-card:hover {
+    transform: translateY(-6px) scale(1.02) !important;
+    box-shadow: 0 18px 40px rgba(7, 26, 61, 0.14) !important;
+}
+
+/* Admin dashboard — use premium stat language */
+.admin-dashboard .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-dashboard .students-stats {
+    margin-bottom: 24px;
+}
+
+/* Chat glass shell */
+.chat-page .chat-layout {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(7, 26, 61, 0.06);
+    min-height: 640px;
+}
+
+.chat-page .chat-sidebar__head,
+.chat-page .chat-window__head {
+    background: linear-gradient(135deg, #071A3D 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 18px 20px;
+}
+
+.chat-page .chat-sidebar__title,
+.chat-page .chat-window__name,
+.chat-page .chat-window__phone,
+.chat-page .chat-sidebar__head h2,
+.chat-page .chat-window__head h3 {
+    color: #FFFFFF !important;
+}
+
+.chat-page .chat-sidebar__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    line-height: 1.3;
+}
+
+.chat-page .chat-window__name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+    line-height: 1.3;
+}
+
+.chat-page .chat-window__phone {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85) !important;
+    line-height: 1.4;
+}
+
+.chat-page .chat-sidebar__search .form-control {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #0F172A;
+}
+
+.chat-page .chat-sidebar__search .form-control::placeholder {
+    color: #94A3B8;
+}
+
+.chat-page .chat-sidebar__search i {
+    color: #64748B;
+}
+
+.chat-page .chat-contact.is-active {
+    background: rgba(37, 99, 235, 0.08);
+    border-left: 3px solid #2563EB;
+}
+
+.chat-page .chat-contact:hover {
+    background: rgba(37, 99, 235, 0.05);
+}
+
+/* Teacher welcome hero — luxury gradient matching student detail */
+.teacher-welcome {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #071A3D 0%, #1D4ED8 55%, #3B82F6 100%);
+    border-radius: 18px;
+    padding: 28px 32px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 32px rgba(29, 78, 216, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.teacher-welcome::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    top: -60px;
+    right: -40px;
+    background: rgba(255, 255, 255, 0.12);
+    animation: studentsStatBlob 7s ease-in-out infinite;
+}
+
+.teacher-welcome > * {
+    position: relative;
+    z-index: 1;
+}
+
+.teacher-welcome,
+.teacher-welcome h2,
+.teacher-welcome p,
+.teacher-welcome__title,
+.teacher-welcome__subtitle {
+    color: #FFFFFF !important;
+}
+
+.teacher-welcome__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    line-height: 1.3;
+}
+
+.teacher-welcome__subtitle {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9) !important;
+    margin: 0 0 16px;
+    line-height: 1.4;
+}
+
+.teacher-welcome .btn-navy {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #071A3D;
+}
+
+.teacher-welcome .btn-navy:hover:not(:disabled) {
+    background: #F8FAFC;
+    border-color: #F8FAFC;
+    color: #071A3D;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Progress / rate bars */
+.teacher-rate-bar__track,
+.admin-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+}
+
+.teacher-rate-bar__fill,
+.admin-progress__bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1D4ED8, #3B82F6);
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Panel head — shared with classes / teacher dashboard */
+.students-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 20px 12px;
+}
+
+.students-panel__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+/* Skeleton shimmer for premium modules */
+.panel-skeleton {
+    display: grid;
+    gap: 16px;
+}
+
+.panel-skeleton__card {
+    height: 96px;
+    border-radius: 18px;
+    background: linear-gradient(90deg, #EEF2FF 0%, #F8FAFC 40%, #EEF2FF 80%);
+    background-size: 200% 100%;
+    animation: panelShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes panelShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* Dark mode support */
+[data-theme="dark"] .admin-panel .app-content,
+.admin-panel.theme-dark .app-content {
+    background: linear-gradient(165deg, #0B1220 0%, #111827 50%, #0F172A 100%);
+}
+
+[data-theme="dark"] .students-panel,
+[data-theme="dark"] .admin-module-page .card.card--flat,
+[data-theme="dark"] .settings-card,
+.theme-dark .students-panel,
+.theme-dark .settings-card {
+    background: rgba(28, 35, 51, 0.92);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .settings-card__title,
+.theme-dark .settings-card__title {
+    color: #F8FAFC;
+}
+
+[data-theme="dark"] .students-page .table tbody td,
+.theme-dark .students-page .table tbody td {
+    color: #CBD5E1;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Responsive 8px grid */
+@media (max-width: 1199.98px) {
+    .admin-dashboard .stats-grid,
+    .settings-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .admin-dashboard .stats-grid,
+    .settings-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-welcome {
+        padding: 22px 20px;
+    }
+
+    .chat-page .chat-layout {
+        min-height: 480px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-module-page,
+    .students-page,
+    .admin-dashboard,
+    .teacher-module-page,
+    .finance-module-page,
+    .settings-module-page,
+    .chat-page,
+    .teacher-welcome::before,
+    .panel-skeleton__card {
+        animation: none;
+    }
+
+    .settings-card:hover,
+    .students-stat:hover {
+        transform: none;
+    }
+}

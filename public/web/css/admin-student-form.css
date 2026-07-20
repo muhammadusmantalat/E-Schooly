@@ -1,0 +1,702 @@
+/* ==========================================================================
+   Add Student Form — Luxury Professional Theme
+   ========================================================================== */
+
+.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.student-form-page) {
+    background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
+}
+
+.student-form-page {
+    position: relative;
+    isolation: isolate;
+    max-width: 100%;
+}
+
+/* Ambient background */
+.student-form__ambient {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.student-form__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.42;
+    animation: studentFormOrb 22s ease-in-out infinite;
+    will-change: transform;
+}
+
+.student-form__orb--1 {
+    width: 300px;
+    height: 300px;
+    top: -60px;
+    right: -30px;
+    background: rgba(37, 99, 235, 0.16);
+    animation-duration: 26s;
+}
+
+.student-form__orb--2 {
+    width: 240px;
+    height: 240px;
+    bottom: 8%;
+    left: -50px;
+    background: rgba(139, 92, 246, 0.12);
+    animation-delay: -9s;
+    animation-duration: 30s;
+}
+
+.student-form__orb--3 {
+    width: 180px;
+    height: 180px;
+    top: 42%;
+    right: 12%;
+    background: rgba(201, 162, 39, 0.1);
+    animation-delay: -15s;
+    animation-duration: 24s;
+}
+
+.student-form__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(7, 26, 61, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(7, 26, 61, 0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 15%, transparent 72%);
+}
+
+@keyframes studentFormOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-10px, 14px) scale(1.05); }
+    66% { transform: translate(8px, -6px) scale(0.97); }
+}
+
+.student-form {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero strip */
+.student-form__hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #071A3D 0%, #0F2744 48%, #152B52 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 20px 40px rgba(7, 26, 61, 0.22),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    color: #fff;
+    overflow: hidden;
+}
+
+.student-form__hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+.student-form__hero-glow {
+    position: absolute;
+    top: -50%;
+    right: -5%;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.2) 0%, transparent 68%);
+    pointer-events: none;
+}
+
+.student-form__hero-icon {
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.student-form__hero-body {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.student-form__hero-label {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+.student-form__hero-desc {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.45;
+}
+
+.student-form__hero-steps {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.student-form__step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.student-form__step i {
+    font-size: 0.625rem;
+    opacity: 0.9;
+}
+
+/* Glass cards */
+.student-form__card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 4px 24px rgba(7, 26, 61, 0.06),
+        0 0 0 1px rgba(7, 26, 61, 0.03) inset;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.student-form__card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 32px rgba(7, 26, 61, 0.1),
+        0 0 0 1px rgba(7, 26, 61, 0.04) inset;
+    border-color: rgba(255, 255, 255, 1);
+}
+
+.student-form__card--fees {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 242, 255, 0.75) 100%);
+    border-color: rgba(7, 26, 61, 0.06);
+}
+
+.student-form__card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #EEF2F6;
+}
+
+.student-form__card-head--split {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.student-form__card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 0.9375rem;
+    color: #fff;
+    background: linear-gradient(135deg, #071A3D 0%, #2563EB 100%);
+    box-shadow: 0 4px 12px rgba(7, 26, 61, 0.25);
+    flex-shrink: 0;
+}
+
+.student-form__card-icon--gold {
+    background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+    box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+}
+
+.student-form__card-icon--violet {
+    background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%);
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+}
+
+.student-form__card-icon--emerald {
+    background: linear-gradient(135deg, #047857 0%, #10B981 100%);
+    box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+}
+
+.student-form__card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+/* Photo upload */
+.student-form__photo {
+    display: block;
+    position: relative;
+    border: 2px dashed rgba(7, 26, 61, 0.18);
+    border-radius: 18px;
+    min-height: 240px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    background: linear-gradient(160deg, #F8FAFC 0%, #EEF2FF 100%);
+}
+
+.student-form__photo::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.student-form__photo:hover,
+.student-form__photo:focus-within {
+    border-color: #071A3D;
+    background: linear-gradient(160deg, rgba(238, 242, 255, 0.9) 0%, rgba(219, 234, 254, 0.5) 100%);
+    box-shadow: 0 8px 24px rgba(7, 26, 61, 0.08);
+    transform: scale(1.01);
+}
+
+.student-form__photo-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.student-form__photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    color: #64748B;
+    z-index: 1;
+}
+
+.student-form__photo-placeholder i {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.375rem;
+    color: #071A3D;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(7, 26, 61, 0.08);
+    box-shadow: 0 4px 16px rgba(7, 26, 61, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-form__photo:hover .student-form__photo-placeholder i {
+    transform: scale(1.06);
+    box-shadow: 0 6px 20px rgba(7, 26, 61, 0.12);
+}
+
+.student-form__photo-placeholder span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.student-form__photo-placeholder small {
+    font-size: 0.6875rem;
+    color: #94A3B8;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.student-form__photo-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.student-form__photo.has-preview {
+    border-style: solid;
+    border-color: #071A3D;
+}
+
+.student-form__photo.has-preview .student-form__photo-placeholder {
+    display: none;
+}
+
+.student-form__photo.has-preview::after {
+    display: none;
+}
+
+/* Documents */
+.student-form__doc-row {
+    padding: 16px;
+    border: 1px solid #E8EDF3;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #FAFBFC 0%, #F1F5F9 100%);
+    margin-bottom: 12px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.student-form__doc-row:hover {
+    border-color: rgba(7, 26, 61, 0.12);
+    box-shadow: 0 4px 12px rgba(7, 26, 61, 0.04);
+}
+
+.student-form__doc-row:last-child {
+    margin-bottom: 0;
+}
+
+.student-form__doc-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-form__doc-input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.student-form__doc-label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border: 1px dashed rgba(7, 26, 61, 0.2);
+    border-radius: 12px;
+    background: #fff;
+    color: #64748B;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.student-form__doc-label i {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #F1F5F9;
+    color: #64748B;
+    flex-shrink: 0;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.student-form__doc-label:hover {
+    border-color: #071A3D;
+    color: #071A3D;
+    background: rgba(238, 242, 255, 0.5);
+    box-shadow: 0 2px 8px rgba(7, 26, 61, 0.06);
+}
+
+.student-form__doc-label:hover i {
+    background: rgba(7, 26, 61, 0.08);
+    color: #071A3D;
+}
+
+.student-form__doc-label.has-file {
+    border-style: solid;
+    border-color: #22C55E;
+    color: #15803D;
+    background: rgba(34, 197, 94, 0.06);
+}
+
+.student-form__doc-label.has-file i {
+    background: rgba(34, 197, 94, 0.15);
+    color: #15803D;
+}
+
+.student-form__doc-remove {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #DC2626;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.student-form__doc-remove:hover {
+    background: #FEE2E2;
+    transform: scale(1.05);
+}
+
+.student-form__add-doc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(7, 26, 61, 0.12);
+    background: rgba(7, 26, 61, 0.04);
+    color: #071A3D;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-form__add-doc:hover {
+    background: rgba(7, 26, 61, 0.08);
+    border-color: rgba(7, 26, 61, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(7, 26, 61, 0.08);
+    color: #071A3D;
+}
+
+/* Form fields */
+.student-form .form-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 7px;
+    letter-spacing: 0.01em;
+}
+
+.student-form .form-label .text-danger {
+    color: #EF4444 !important;
+}
+
+.student-form .form-control,
+.student-form .form-select {
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    font-size: 0.875rem;
+    min-height: 44px;
+    background: #FAFBFC;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.student-form textarea.form-control {
+    min-height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.student-form .form-control:hover,
+.student-form .form-select:hover {
+    border-color: #CBD5E1;
+    background: #fff;
+}
+
+.student-form .form-control:focus,
+.student-form .form-select:focus {
+    border-color: #071A3D;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(7, 26, 61, 0.08);
+}
+
+.student-form .form-control.is-invalid,
+.student-form .form-select.is-invalid {
+    border-color: #EF4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+.student-form__field-group {
+    display: grid;
+    gap: 16px;
+}
+
+.student-form__field-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 767.98px) {
+    .student-form__field-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Fee inputs with currency prefix */
+.student-form__fee-field {
+    position: relative;
+}
+
+.student-form__fee-field .form-control {
+    padding-left: 44px;
+}
+
+.student-form__fee-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748B;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.student-form__hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: #64748B;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(7, 26, 61, 0.04);
+    border: 1px solid rgba(7, 26, 61, 0.06);
+    line-height: 1.45;
+}
+
+.student-form__hint i {
+    color: #071A3D;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* Sticky action bar */
+.student-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    margin-top: 4px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 -4px 24px rgba(7, 26, 61, 0.06),
+        0 8px 32px rgba(7, 26, 61, 0.08);
+}
+
+.student-form__actions .btn-outline-secondary {
+    border-radius: 12px;
+    min-height: 46px;
+    padding-inline: 22px;
+    font-weight: 600;
+    border-color: #E2E8F0;
+    color: #64748B;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.student-form__actions .btn-outline-secondary:hover {
+    border-color: #CBD5E1;
+    background: #F8FAFC;
+    color: #334155;
+}
+
+.student-form__actions .btn-navy {
+    min-width: 200px;
+    min-height: 46px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 16px rgba(7, 26, 61, 0.28);
+}
+
+.student-form__actions .btn-navy:hover:not(:disabled) {
+    box-shadow: 0 8px 24px rgba(7, 26, 61, 0.38);
+}
+
+/* Left column sticky on desktop */
+@media (min-width: 992px) {
+    .student-form__sidebar {
+        position: sticky;
+        top: 16px;
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .student-form__hero {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .student-form__hero-steps {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .student-form__actions {
+        flex-direction: column-reverse;
+    }
+
+    .student-form__actions .btn {
+        width: 100%;
+    }
+
+    .student-form__card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .student-form__orb {
+        animation: none;
+    }
+
+    .student-form__card,
+    .student-form__photo,
+    .student-form__photo-placeholder i {
+        transition: none;
+    }
+}
