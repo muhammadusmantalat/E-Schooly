@@ -5,7 +5,7 @@
 @endpush
 
 @section('content')
-    <div class="chat-page students-page admin-module-page admin-reveal">
+    <div class="chat-page students-page school-module-page school-reveal">
         <div class="chat-layout">
             <aside class="chat-sidebar">
                 <div class="chat-sidebar__head">
@@ -16,8 +16,8 @@
                     </div>
                 </div>
                 <div class="chat-contacts" id="chatContacts">
-                    @foreach ($contacts as $contact)
-                        <button type="button" class="chat-contact {{ $contact['active'] ? 'is-active' : '' }}" data-chat-id="{{ $contact['id'] }}" data-chat-name="{{ $contact['name'] }}" data-chat-phone="{{ $contact['phone'] }}">
+                    @forelse ($contacts as $contact)
+                        <button type="button" class="chat-contact {{ !empty($contact['active']) ? 'is-active' : '' }}" data-chat-id="{{ $contact['id'] }}" data-chat-name="{{ $contact['name'] }}" data-chat-phone="{{ $contact['phone'] }}">
                             <span class="chat-contact__avatar">{{ $contact['initial'] }}</span>
                             <span class="chat-contact__body">
                                 <span class="chat-contact__name">{{ $contact['name'] }}</span>
@@ -25,22 +25,19 @@
                             </span>
                             <span class="chat-contact__time">{{ $contact['time'] }}</span>
                         </button>
-                    @endforeach
+                    @empty
+                        <div class="p-3 text-muted small">No chat threads yet for this school.</div>
+                    @endforelse
                 </div>
             </aside>
             <section class="chat-window">
                 <div class="chat-window__head">
-                    <h3 class="chat-window__name" id="chatActiveName">{{ $activeContact['name'] }}</h3>
-                    <span class="chat-window__phone" id="chatActivePhone">{{ $activeContact['phone'] }}</span>
+                    <h3 class="chat-window__name" id="chatActiveName">{{ $activeContact['name'] ?? '—' }}</h3>
+                    <span class="chat-window__phone" id="chatActivePhone">{{ $activeContact['phone'] ?? '—' }}</span>
                 </div>
                 <div class="chat-messages">
                     <div class="chat-date-sep">{{ __('teacher.chat.today') }}</div>
-                    <div class="chat-bubble-card">
-                        <span class="chat-bubble-card__tag">{{ __('teacher.chat.management') }}</span>
-                        <span class="chat-bubble-card__announce">{{ __('teacher.chat.announcement') }} - Student Certificate - 04/05/2023</span>
-                        <div class="chat-bubble-card__title">{{ __('teacher.chat.certificate_ready') }}</div>
-                        <p class="chat-bubble-card__text">{{ __('teacher.chat.certificate_body') }}</p>
-                    </div>
+                    <div class="text-muted small px-3">Select a contact to view conversation history.</div>
                 </div>
                 <div class="chat-compose">
                     <textarea class="chat-compose__input" rows="1" placeholder="{{ __('teacher.chat.select_student') }}"></textarea>

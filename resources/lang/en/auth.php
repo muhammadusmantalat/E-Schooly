@@ -12,6 +12,9 @@ return [
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
     'registration_complete' => 'Registration complete! You can now sign in to your admin account.',
+    'login_success' => 'Welcome back! You are signed in.',
+    'logout_success' => 'You have been signed out successfully.',
+    'password_reset_success' => 'Your password has been reset. Please sign in.',
 
     'sidebar' => [
         'welcome_back' => 'Welcome Back',

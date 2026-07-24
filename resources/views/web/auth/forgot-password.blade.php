@@ -44,14 +44,6 @@
 
             <p class="recovery-check-email">{{ __('auth.forgot_password.check_inbox') }}</p>
         @else
-            @if ($errors->any())
-                <div class="login-alert login-alert--error">
-                    @foreach ($errors->all() as $error)
-                        <p>{{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
             <form method="POST"
                   action="{{ route('password.email', $guard) }}"
                   class="login-form recovery-form"
@@ -87,7 +79,7 @@
                                 id="role"
                                 class="login-field__input recovery-select @error('role') is-invalid @enderror"
                                 required>
-                            <option value="admin" {{ old('role', $guard) === 'admin' ? 'selected' : '' }}>
+                            <option value="admin" {{ old('role', $guard) === 'school' ? 'selected' : '' }}>
                                 {{ __('auth.login.school_admin') }}
                             </option>
                             <option value="teacher" {{ old('role', $guard) === 'teacher' ? 'selected' : '' }}>

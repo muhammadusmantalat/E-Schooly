@@ -2,40 +2,48 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Contracts\Services\PanelAuthServiceInterface;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\TeacherLoginRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class TeacherLoginController extends Controller
 {
-    public function showLoginForm()
-    {
-        return view('web.auth.teacher-login', ['role' => 'teacher']);
+    private const GUARD = 'teacher';
+
+    public function __construct(
+        private readonly PanelAuthServiceInterface $auth,
+    ) {
     }
 
-    public function login(TeacherLoginRequest $request)
+    public function showLoginForm(): View
     {
-        $credentials = $request->only('email', 'password');
-        $remember = $request->boolean('remember');
-
-        if (Auth::guard('teacher')->attempt($credentials, $remember)) {
-            $request->session()->regenerate();
-
-            return redirect()->intended(route('teacher.dashboard'));
-        }
-
-        return back()->withErrors([
-            'email' => __('auth.failed'),
-        ])->onlyInput('email');
+        return view('web.auth.teacher-login', ['role' => self::GUARD]);
     }
 
-    public function logout(Request $request)
+    public function login(TeacherLoginRequest $request): RedirectResponse
     {
-        Auth::guard('teacher')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $this->auth->attemptOrFail(
+            self::GUARD,
+            $request->only('email', 'password'),
+            $request->boolean('remember')
+        );
 
-        return redirect()->route('teacher.login');
+        $this->auth->regenerateSession($request);
+
+        return redirect()
+            ->intended(route($this->auth->dashboardRoute(self::GUARD)))
+            ->with('success', __('auth.login_success'));
+    }
+
+    public function logout(Request $request): RedirectResponse
+    {
+        $this->auth->logout(self::GUARD, $request);
+
+        return redirect()
+            ->route($this->auth->loginRoute(self::GUARD))
+            ->with('success', __('auth.logout_success'));
     }
 }

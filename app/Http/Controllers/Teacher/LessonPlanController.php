@@ -2,22 +2,37 @@
 
 namespace App\Http\Controllers\Teacher;
 
+use App\Services\Teacher\TeacherLessonPlanService;
+use App\Support\SchoolContext;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
 class LessonPlanController extends TeacherBaseController
 {
+    public function __construct(
+        private readonly TeacherLessonPlanService $lessonPlanService,
+    ) {}
+
     public function index()
     {
+        $teacher = SchoolContext::teacher();
+        abort_unless($teacher, 403);
+
         return $this->teacherView('lesson-plan.index', [
             'pageTitle' => __('teacher.lesson_plan.title'),
             'breadcrumb' => $this->teacherBreadcrumb([
                 ['label' => __('teacher.lesson_plan.title')],
             ]),
-            'plans' => $this->plans(),
+            'plans' => $this->lessonPlanService->listPlans($teacher),
         ]);
     }
 
     public function create($slot = null)
     {
-        $slotData = $slot ? $this->slotById((int) $slot) : null;
+        $teacher = SchoolContext::teacher();
+        abort_unless($teacher, 403);
+
+        $slotData = $slot ? $this->lessonPlanService->findSlot($teacher, (int) $slot) : null;
 
         return $this->teacherView('lesson-plan.create', [
             'pageTitle' => __('teacher.lesson_plan.create_title'),
@@ -32,8 +47,13 @@ class LessonPlanController extends TeacherBaseController
 
     public function edit($plan)
     {
-        $planData = $this->planById((int) $plan);
-        $editable = in_array($planData['status'], ['draft', 'rejected', 'changes_requested'], true);
+        $teacher = SchoolContext::teacher();
+        abort_unless($teacher, 403);
+
+        $planData = $this->lessonPlanService->findPlan($teacher, (int) $plan);
+        abort_unless($planData, 404);
+
+        $editable = $this->lessonPlanService->isEditable($planData);
 
         return $this->teacherView('lesson-plan.create', [
             'pageTitle' => __('teacher.lesson_plan.edit_title'),
@@ -49,8 +69,13 @@ class LessonPlanController extends TeacherBaseController
 
     public function show($plan = null)
     {
-        $planData = $this->planById((int) $plan);
-        $editable = in_array($planData['status'], ['draft', 'rejected', 'changes_requested'], true);
+        $teacher = SchoolContext::teacher();
+        abort_unless($teacher, 403);
+
+        $planData = $this->lessonPlanService->findPlan($teacher, (int) $plan);
+        abort_unless($planData, 404);
+
+        $editable = $this->lessonPlanService->isEditable($planData);
 
         return $this->teacherView('lesson-plan.show', [
             'pageTitle' => $planData['topic'],
@@ -63,93 +88,72 @@ class LessonPlanController extends TeacherBaseController
         ]);
     }
 
-    private function slotById(int $id): ?array
+    public function store(Request $request): RedirectResponse
     {
-        $slots = [
-            101 => ['id' => 101, 'class' => '8A', 'subject' => 'Mathematics', 'day' => 'Monday', 'time' => '08:00 – 08:45', 'room' => 'Room 204'],
-            102 => ['id' => 102, 'class' => '9B', 'subject' => 'Algebra', 'day' => 'Monday', 'time' => '09:00 – 09:45', 'room' => 'Room 112'],
-            103 => ['id' => 103, 'class' => '10A', 'subject' => 'Mathematics', 'day' => 'Tuesday', 'time' => '10:00 – 10:45', 'room' => 'Room 204'],
-        ];
+        $teacher = SchoolContext::teacher();
+        abort_unless($teacher, 403);
 
-        return $slots[$id] ?? null;
+        $validated = $this->validatedPlanData($request);
+        $validated = $this->resolvePlanContext($teacher, $validated);
+        $status = $request->input('submit_action') === 'submit' ? 'submitted' : 'draft';
+
+        $this->lessonPlanService->createPlan($teacher, $validated, $status);
+
+        return redirect()
+            ->route('teacher.lesson-plan.index')
+            ->with('success', __('teacher.lesson_plan.saved'));
     }
 
-    private function planById(int $id): array
+    public function update(Request $request, $plan): RedirectResponse
     {
-        return collect($this->plans())->firstWhere('id', $id) ?? $this->plans()[0];
+        $teacher = SchoolContext::teacher();
+        abort_unless($teacher, 403);
+
+        $validated = $this->validatedPlanData($request);
+        $validated = $this->resolvePlanContext($teacher, $validated);
+        $status = $request->input('submit_action') === 'submit' ? 'submitted' : null;
+
+        $updated = $this->lessonPlanService->updatePlan($teacher, (int) $plan, $validated, $status);
+        abort_unless($updated, 404);
+
+        return redirect()
+            ->route('teacher.lesson-plan.show', $plan)
+            ->with('success', __('teacher.lesson_plan.updated'));
     }
 
-    private function plans(): array
+    private function validatedPlanData(Request $request): array
     {
-        return [
-            [
-                'id' => 1,
-                'topic' => 'Quadratic Equations',
-                'chapter' => 'Chapter 5 — Algebra',
-                'class' => '8A',
-                'subject' => 'Mathematics',
-                'date' => '18 Mar 2026',
-                'status' => 'approved',
-                'objectives' => 'Students will solve quadratic equations using factorization and the quadratic formula.',
-                'method' => 'Interactive lecture with guided practice',
-                'activities' => 'Group problem-solving, board work, peer review',
-                'homework' => 'Exercise 5.2 — Questions 1–10',
-                'notes' => 'Prepare extra examples for struggling students.',
-                'files' => ['Quadratic_Worksheet.pdf'],
-                'admin_comment' => null,
-                'slot' => ['class' => '8A', 'subject' => 'Mathematics', 'time' => '08:00 – 08:45'],
-            ],
-            [
-                'id' => 2,
-                'topic' => 'Linear Functions',
-                'chapter' => 'Chapter 2 — Functions',
-                'class' => '10A',
-                'subject' => 'Mathematics',
-                'date' => '17 Mar 2026',
-                'status' => 'submitted',
-                'objectives' => 'Understand slope-intercept form and graph linear functions.',
-                'method' => 'Demonstration + pair work',
-                'activities' => 'Graph plotting on whiteboard, worksheet practice',
-                'homework' => '',
-                'notes' => '',
-                'files' => [],
-                'admin_comment' => null,
-                'slot' => ['class' => '10A', 'subject' => 'Mathematics', 'time' => '10:00 – 10:45'],
-            ],
-            [
-                'id' => 3,
-                'topic' => 'Introduction to Geometry',
-                'chapter' => 'Chapter 1 — Basics',
-                'class' => '8A',
-                'subject' => 'Geometry',
-                'date' => '20 Mar 2026',
-                'status' => 'draft',
-                'objectives' => 'Identify basic geometric shapes and properties.',
-                'method' => 'Visual presentation',
-                'activities' => 'Shape identification game',
-                'homework' => 'Draw and label 5 shapes',
-                'notes' => '',
-                'files' => [],
-                'admin_comment' => null,
-                'slot' => ['class' => '8A', 'subject' => 'Geometry', 'time' => '11:00 – 11:45'],
-            ],
-            [
-                'id' => 4,
-                'topic' => 'Algebra Review',
-                'chapter' => 'Chapter 4 — Review',
-                'class' => '9B',
-                'subject' => 'Mathematics',
-                'date' => '21 Mar 2026',
-                'status' => 'changes_requested',
-                'objectives' => 'Review key algebra concepts before unit test.',
-                'method' => 'Q&A session',
-                'activities' => 'Quick quiz',
-                'homework' => 'Revision sheet',
-                'notes' => '',
-                'files' => [],
-                'admin_comment' => 'Please add more classroom activities and a clear assessment section.',
-                'slot' => ['class' => '9B', 'subject' => 'Mathematics', 'time' => '09:00 – 09:45'],
-            ],
-        ];
+        return $request->validate([
+            'topic' => ['required', 'string', 'max:255'],
+            'chapter' => ['nullable', 'string', 'max:255'],
+            'objectives' => ['nullable', 'string'],
+            'method' => ['nullable', 'string'],
+            'activities' => ['nullable', 'string'],
+            'homework' => ['nullable', 'string'],
+            'notes' => ['nullable', 'string'],
+            'plan_date' => ['nullable', 'date'],
+            'school_class_id' => ['nullable', 'integer'],
+            'section_id' => ['nullable', 'integer'],
+            'subject_id' => ['nullable', 'integer'],
+            'timetable_entry_id' => ['nullable', 'integer'],
+        ]);
+    }
+
+    private function resolvePlanContext(\App\Models\Teacher $teacher, array $validated): array
+    {
+        if (! empty($validated['timetable_entry_id'])) {
+            $slot = $this->lessonPlanService->findSlot($teacher, (int) $validated['timetable_entry_id']);
+            if ($slot) {
+                $validated['school_class_id'] = $validated['school_class_id'] ?? $slot['school_class_id'];
+                $validated['section_id'] = $validated['section_id'] ?? $slot['section_id'];
+                $validated['subject_id'] = $validated['subject_id'] ?? $slot['subject_id'];
+            }
+        }
+
+        if (empty($validated['school_class_id'])) {
+            abort(422, __('teacher.lesson_plan.validation.required'));
+        }
+
+        return $validated;
     }
 }

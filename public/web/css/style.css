@@ -2566,20 +2566,85 @@ body.auth-layout .auth-split__form-panel {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    pointer-events: none;
 }
 
-.toast {
-    display: flex;
+.toast-container > .toast {
+    pointer-events: auto;
+}
+
+/* Custom app toasts — always light card (override Bootstrap + dark theme vars) */
+.toast-container .toast,
+#appToastContainer .toast,
+body .toast-container .toast.toast--success,
+body .toast-container .toast.toast--danger,
+body .toast-container .toast.toast--warning,
+body .toast-container .toast.toast--info {
+    display: flex !important;
     align-items: flex-start;
     gap: 12px;
     padding: 14px 18px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
     min-width: 300px;
     max-width: 420px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    --bs-toast-bg: #ffffff;
+    --bs-toast-color: #0f172a;
+    --bs-toast-border-color: #e2e8f0;
     animation: toastEnter 0.35s ease;
+}
+
+#appToastContainer .toast__title,
+.toast-container .toast .toast__title,
+body .toast-container .toast .toast__title {
+    color: #0f172a !important;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+#appToastContainer .toast__message,
+.toast-container .toast .toast__message,
+body .toast-container .toast .toast__message {
+    color: #475569 !important;
+    font-size: 0.8125rem;
+}
+
+.toast--success {
+    border-left: 4px solid #16a34a !important;
+}
+
+.toast--danger {
+    border-left: 4px solid #dc2626 !important;
+}
+
+.toast--warning {
+    border-left: 4px solid #d97706 !important;
+}
+
+.toast--info {
+    border-left: 4px solid #2563eb !important;
+}
+
+.toast__icon {
+    font-size: 1.125rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.toast--success .toast__icon { color: #16a34a !important; }
+.toast--danger .toast__icon { color: #dc2626 !important; }
+.toast--warning .toast__icon { color: #d97706 !important; }
+.toast--info .toast__icon { color: #2563eb !important; }
+
+.toast__content {
+    flex: 1;
 }
 
 @keyframes toastEnter {
@@ -2591,43 +2656,6 @@ body.auth-layout .auth-split__form-panel {
         opacity: 1;
         transform: translateX(0);
     }
-}
-
-.toast--success {
-    border-left: 3px solid var(--success);
-}
-
-.toast--danger {
-    border-left: 3px solid var(--danger);
-}
-
-.toast--warning {
-    border-left: 3px solid var(--warning);
-}
-
-.toast__icon {
-    font-size: 1.125rem;
-    flex-shrink: 0;
-    margin-top: 1px;
-}
-
-.toast--success .toast__icon { color: var(--success); }
-.toast--danger .toast__icon { color: var(--danger); }
-.toast--warning .toast__icon { color: var(--warning); }
-
-.toast__content {
-    flex: 1;
-}
-
-.toast__title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    margin-bottom: 2px;
-}
-
-.toast__message {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
 }
 
 /* Alert banners */
@@ -3136,18 +3164,18 @@ body.auth-layout .auth-split__form-panel {
 /* --------------------------------------------------------------------------
    Admin Panel â€” Figma dark flow overrides
    -------------------------------------------------------------------------- */
-.admin-panel {
+.school-panel {
     background: var(--bg-primary);
     color: var(--text-primary);
 }
 
-.admin-panel .sidebar {
+.school-panel .sidebar {
     background: var(--sidebar-bg);
     border-right: 1px solid rgba(255, 255, 255, 0.06);
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
 }
 
-.admin-panel .sidebar__logo {
+.school-panel .sidebar__logo {
     width: 40px;
     height: 40px;
     background: rgba(37, 99, 235, 0.15);
@@ -3157,58 +3185,58 @@ body.auth-layout .auth-split__form-panel {
     font-size: 1.125rem;
 }
 
-.admin-panel .sidebar__link,
-.admin-panel .sidebar__group-toggle {
+.school-panel .sidebar__link,
+.school-panel .sidebar__group-toggle {
     color: rgba(255, 255, 255, 0.72);
 }
 
-.admin-panel .sidebar__link:hover,
-.admin-panel .sidebar__group-toggle:hover {
+.school-panel .sidebar__link:hover,
+.school-panel .sidebar__group-toggle:hover {
     color: #EFF6FF;
     background: rgba(255, 255, 255, 0.06);
 }
 
-.admin-panel .sidebar__link.active {
+.school-panel .sidebar__link.active {
     background: rgba(37, 99, 235, 0.18);
     color: #EFF6FF;
 }
 
-.admin-panel .sidebar__group-toggle.active,
-.admin-panel .sidebar__group.is-open > .sidebar__group-toggle {
+.school-panel .sidebar__group-toggle.active,
+.school-panel .sidebar__group.is-open > .sidebar__group-toggle {
     background: rgba(37, 99, 235, 0.18);
     color: #EFF6FF;
 }
 
-.admin-panel .sidebar__sublink {
+.school-panel .sidebar__sublink {
     color: rgba(255, 255, 255, 0.72);
 }
 
-.admin-panel .sidebar__sublink:hover,
-.admin-panel .sidebar__sublink.active {
+.school-panel .sidebar__sublink:hover,
+.school-panel .sidebar__sublink.active {
     color: #EFF6FF;
 }
 
-.admin-panel .app-main {
+.school-panel .app-main {
     background: var(--bg-primary);
 }
 
-.admin-panel .app-content {
+.school-panel .app-content {
     background: var(--bg-primary);
 }
 
-.admin-panel .app-header {
+.school-panel .app-header {
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--border);
 }
 
-.admin-panel .app-header__meta .page-header__title {
+.school-panel .app-header__meta .page-header__title {
     font-size: 1.125rem;
     font-weight: 600;
     color: var(--text-primary);
     margin-top: 4px;
 }
 
-.admin-panel .header-btn {
+.school-panel .header-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -3223,19 +3251,19 @@ body.auth-layout .auth-split__form-panel {
     transition: all var(--transition-fast);
 }
 
-.admin-panel .header-btn:hover {
+.school-panel .header-btn:hover {
     color: var(--text-primary);
     border-color: rgba(255, 255, 255, 0.12);
     background: var(--bg-card);
 }
 
-.admin-panel .header-btn--ai {
+.school-panel .header-btn--ai {
     background: rgba(63, 185, 80, 0.12);
     border-color: rgba(63, 185, 80, 0.25);
     color: #86EFAC;
 }
 
-.admin-panel .header-badge {
+.school-panel .header-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -3245,19 +3273,19 @@ body.auth-layout .auth-split__form-panel {
     font-weight: 600;
 }
 
-.admin-panel .header-badge--plan {
+.school-panel .header-badge--plan {
     background: rgba(37, 99, 235, 0.15);
     border: 1px solid rgba(37, 99, 235, 0.25);
     color: #BFDBFE;
 }
 
-.admin-panel .header-avatar-btn {
+.school-panel .header-avatar-btn {
     border: none;
     background: transparent;
     padding: 0;
 }
 
-.admin-panel .header-avatar {
+.school-panel .header-avatar {
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -3270,8 +3298,8 @@ body.auth-layout .auth-split__form-panel {
     color: var(--text-muted);
 }
 
-.admin-panel .sidebar__avatar--placeholder,
-.admin-panel .header-avatar--placeholder {
+.school-panel .sidebar__avatar--placeholder,
+.school-panel .header-avatar--placeholder {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3279,88 +3307,88 @@ body.auth-layout .auth-split__form-panel {
     color: var(--text-muted);
 }
 
-.admin-panel .btn-primary {
+.school-panel .btn-primary {
     background: var(--primary);
     border-color: var(--primary);
 }
 
-.admin-panel .btn-primary:hover {
+.school-panel .btn-primary:hover {
     background: var(--primary-hover);
     border-color: var(--primary-hover);
 }
 
-.admin-panel .btn-outline-dark,
-.admin-panel .btn-outline-light {
+.school-panel .btn-outline-dark,
+.school-panel .btn-outline-light {
     color: var(--text-secondary);
     border-color: var(--border);
     background: transparent;
 }
 
-.admin-panel .btn-outline-dark:hover,
-.admin-panel .btn-outline-light:hover {
+.school-panel .btn-outline-dark:hover,
+.school-panel .btn-outline-light:hover {
     color: var(--text-primary);
     background: var(--bg-card);
     border-color: rgba(255, 255, 255, 0.15);
 }
 
-.admin-panel .btn-dark-subtle {
+.school-panel .btn-dark-subtle {
     color: var(--text-muted);
     background: var(--bg-primary);
     border: 1px solid var(--border);
 }
 
-.admin-panel .btn-dark-subtle:hover {
+.school-panel .btn-dark-subtle:hover {
     color: var(--text-primary);
     background: var(--bg-card);
 }
 
-.admin-panel .form-control,
-.admin-panel .form-select {
+.school-panel .form-control,
+.school-panel .form-select {
     background: var(--bg-primary);
     border-color: var(--border);
     color: var(--text-primary);
 }
 
-.admin-panel .form-control:focus,
-.admin-panel .form-select:focus {
+.school-panel .form-control:focus,
+.school-panel .form-select:focus {
     background: var(--bg-primary);
     border-color: var(--primary);
     color: var(--text-primary);
     box-shadow: 0 0 0 3px var(--primary-light);
 }
 
-.admin-panel .input-group-text {
+.school-panel .input-group-text {
     background: var(--bg-secondary);
     border-color: var(--border);
     color: var(--text-muted);
 }
 
-.admin-panel .form-label {
+.school-panel .form-label {
     color: var(--text-secondary);
     font-weight: 500;
     font-size: 0.8125rem;
 }
 
-.admin-panel .text-muted {
+.school-panel .text-muted {
     color: var(--text-muted) !important;
 }
 
-.admin-panel .alert-success {
+.school-panel .alert-success {
     background: var(--success-bg);
     border-color: rgba(63, 185, 80, 0.35);
     color: #86EFAC;
 }
 
-.admin-panel .dropdown-menu-dark {
+.school-panel .dropdown-menu-dark {
     background: var(--bg-card);
     border-color: var(--border);
 }
 
-.admin-panel .progress {
+.school-panel .progress {
     background: var(--bg-primary);
 }
 
-.admin-panel .session-card {
+.school-panel .session-card {
     background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -3368,25 +3396,25 @@ body.auth-layout .auth-split__form-panel {
     margin-bottom: 16px;
 }
 
-.admin-panel .session-card.is-active {
+.school-panel .session-card.is-active {
     border-color: rgba(63, 185, 80, 0.35);
 }
 
-.admin-panel .session-card__dates {
+.school-panel .session-card__dates {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
     margin-top: 16px;
 }
 
-.admin-panel .date-field {
+.school-panel .date-field {
     background: var(--bg-primary);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
 }
 
-.admin-panel .date-field__label {
+.school-panel .date-field__label {
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -3394,29 +3422,29 @@ body.auth-layout .auth-split__form-panel {
     margin-bottom: 4px;
 }
 
-.admin-panel .date-field__value {
+.school-panel .date-field__value {
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--text-primary);
 }
 
-.admin-panel .announcement-item {
+.school-panel .announcement-item {
     display: flex;
     gap: 12px;
     padding: 12px 0;
     border-bottom: 1px solid var(--border-light);
 }
 
-.admin-panel .announcement-item:last-child {
+.school-panel .announcement-item:last-child {
     border-bottom: none;
 }
 
-.admin-panel .announcement-item__time {
+.school-panel .announcement-item__time {
     font-size: 0.75rem;
     color: var(--text-muted);
 }
 
-.admin-panel .subscription-plan-box {
+.school-panel .subscription-plan-box {
     background: rgba(37, 99, 235, 0.08);
     border: 1px solid rgba(37, 99, 235, 0.2);
     border-radius: var(--radius-md);
@@ -3424,7 +3452,7 @@ body.auth-layout .auth-split__form-panel {
     margin-bottom: 16px;
 }
 
-.admin-panel .breadcrumb {
+.school-panel .breadcrumb {
     --bs-breadcrumb-divider: ">";
     margin-bottom: 0;
     display: flex;
@@ -3433,12 +3461,12 @@ body.auth-layout .auth-split__form-panel {
     overflow: hidden;
 }
 
-.admin-panel .breadcrumb-item {
+.school-panel .breadcrumb-item {
     display: flex;
     align-items: center;
 }
 
-.admin-panel .breadcrumb-item + .breadcrumb-item::before {
+.school-panel .breadcrumb-item + .breadcrumb-item::before {
     float: none;
     display: inline-block;
     padding-right: 0.35rem;
@@ -3446,29 +3474,29 @@ body.auth-layout .auth-split__form-panel {
     content: var(--bs-breadcrumb-divider, ">");
 }
 
-.admin-panel .breadcrumb-item,
-.admin-panel .breadcrumb-item a {
+.school-panel .breadcrumb-item,
+.school-panel .breadcrumb-item a {
     color: var(--text-muted);
     font-size: 0.8125rem;
 }
 
-.admin-panel .breadcrumb-item.active {
+.school-panel .breadcrumb-item.active {
     color: var(--text-secondary);
 }
 
-.admin-panel .breadcrumb-item a:hover {
+.school-panel .breadcrumb-item a:hover {
     color: var(--text-primary);
 }
 
 /* --------------------------------------------------------------------------
    Admin Panel â€” Figma light dashboard
    -------------------------------------------------------------------------- */
-.admin-panel.theme-light {
+.school-panel.theme-light {
     background: #F3F4F6;
     color: #0F172A;
 }
 
-.admin-panel.theme-light .app-main {
+.school-panel.theme-light .app-main {
     --bg-primary: #F3F4F6;
     --bg-secondary: #FFFFFF;
     --bg-card: #FFFFFF;
@@ -3563,48 +3591,48 @@ body.auth-layout .auth-split__form-panel {
     }
 }
 
-.admin-panel.theme-light .app-header {
+.school-panel.theme-light .app-header {
     background: #FFFFFF;
     border-bottom-color: #E2E8F0;
     box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
 }
 
-.admin-panel.theme-light .header-btn {
+.school-panel.theme-light .header-btn {
     background: #FFFFFF;
     border-color: #E2E8F0;
     color: #475569;
 }
 
-.admin-panel.theme-light .header-btn:hover {
+.school-panel.theme-light .header-btn:hover {
     background: #F8FAFC;
     border-color: #CBD5E1;
     color: #0F172A;
 }
 
-.admin-panel.theme-light .header-btn--ai {
+.school-panel.theme-light .header-btn--ai {
     background: rgba(34, 197, 94, 0.1);
     border-color: rgba(34, 197, 94, 0.25);
     color: #15803D;
 }
 
-.admin-panel.theme-light .header-badge--plan {
+.school-panel.theme-light .header-badge--plan {
     background: rgba(37, 99, 235, 0.08);
     border: 1px solid rgba(37, 99, 235, 0.18);
     color: #1D4ED8;
 }
 
-.admin-panel.theme-light .header-avatar,
-.admin-panel.theme-light .header-avatar--placeholder {
+.school-panel.theme-light .header-avatar,
+.school-panel.theme-light .header-avatar--placeholder {
     background: #F1F5F9;
     border-color: #E2E8F0;
     color: #64748B;
 }
 
-.admin-panel.theme-light .lang-toggle__btn {
+.school-panel.theme-light .lang-toggle__btn {
     color: #64748B;
 }
 
-.admin-panel.theme-light .lang-toggle__btn.active {
+.school-panel.theme-light .lang-toggle__btn.active {
     background: #0F172A;
     color: #FFFFFF;
 }
@@ -3629,7 +3657,7 @@ body.auth-layout .auth-split__form-panel {
     z-index: 200;
 }
 
-.admin-panel:not(.admin-panel--no-sidebar) .app-header--dashboard {
+.school-panel:not(.school-panel--no-sidebar) .app-header--dashboard {
     padding: 0 20px;
 }
 
@@ -3870,6 +3898,199 @@ body.auth-layout .auth-split__form-panel {
     color: #0F172A;
 }
 
+/* Platform admin profile dropdown */
+.admin-profile-dropdown {
+    position: relative;
+}
+
+.admin-profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px 4px;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #0F172A;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.admin-profile-trigger:hover,
+.admin-profile-trigger:focus,
+.admin-profile-trigger[aria-expanded="true"] {
+    border-color: #CBD5E1;
+    background: #F8FAFC;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+.admin-profile-trigger__avatar,
+.admin-profile-menu__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #3B82F6 100%);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+}
+
+.admin-profile-trigger__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+    min-width: 0;
+    max-width: 140px;
+}
+
+.admin-profile-trigger__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.admin-profile-trigger__role {
+    font-size: 0.6875rem;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.admin-profile-trigger__chevron {
+    font-size: 0.625rem;
+    color: #94A3B8;
+    margin-right: 2px;
+}
+
+.admin-profile-menu {
+    width: 280px;
+    padding: 0 !important;
+    overflow: hidden;
+    margin-top: 10px !important;
+}
+
+.admin-profile-menu__head {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.admin-profile-menu__avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 0.875rem;
+}
+
+.admin-profile-menu__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.admin-profile-menu__name {
+    font-size: 0.9375rem;
+    color: #0F172A;
+    line-height: 1.25;
+}
+
+.admin-profile-menu__email {
+    font-size: 0.75rem;
+    color: #64748B;
+    word-break: break-all;
+}
+
+.admin-profile-menu__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.admin-profile-menu__body {
+    padding: 8px;
+}
+
+.admin-profile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-profile-menu__link:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+}
+
+.admin-profile-menu__link i {
+    width: 16px;
+    text-align: center;
+    color: #64748B;
+}
+
+.admin-profile-menu__foot {
+    padding: 8px;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+}
+
+.admin-profile-menu__logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #DC2626;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.admin-profile-menu__logout:hover {
+    background: #FEF2F2;
+}
+
+.admin-profile-menu__logout i {
+    width: 16px;
+    text-align: center;
+}
+
+@media (max-width: 767.98px) {
+    .admin-profile-trigger {
+        padding: 2px;
+        border-radius: 50%;
+    }
+}
+
 @media (max-width: 1199.98px) {
     .dash-header__group--center {
         display: none;
@@ -3880,12 +4101,12 @@ body.auth-layout .auth-split__form-panel {
         gap: 8px;
     }
 
-    .admin-panel:not(.admin-panel--no-sidebar) .dash-header__brand {
+    .school-panel:not(.school-panel--no-sidebar) .dash-header__brand {
         padding: 0 12px;
         font-size: 0.9375rem;
     }
 
-    .admin-panel:not(.admin-panel--no-sidebar) .dash-header__plan--branch {
+    .school-panel:not(.school-panel--no-sidebar) .dash-header__plan--branch {
         max-width: 110px;
     }
 }
@@ -3919,39 +4140,39 @@ body.auth-layout .auth-split__form-panel {
     }
 }
 
-.admin-panel.theme-light .stat-card {
+.school-panel.theme-light .stat-card {
     background: #FFFFFF;
     border-color: #E2E8F0;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
-.admin-panel.theme-light .stat-card:hover {
+.school-panel.theme-light .stat-card:hover {
     box-shadow: var(--shadow-card-hover);
 }
 
-.admin-panel.theme-light .stat-card__icon {
+.school-panel.theme-light .stat-card__icon {
     display: grid;
     place-items: center;
 }
 
-.admin-panel.theme-light .stat-card__icon i {
+.school-panel.theme-light .stat-card__icon i {
     line-height: 1;
 }
 
-.admin-panel.theme-light .card {
+.school-panel.theme-light .card {
     background: #FFFFFF;
     border-color: #E2E8F0;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
-.admin-panel.theme-light .form-control,
-.admin-panel.theme-light .form-select {
+.school-panel.theme-light .form-control,
+.school-panel.theme-light .form-select {
     background: #F8FAFC;
     border-color: #E2E8F0;
     color: #0F172A;
 }
 
-.admin-panel.theme-light .input-group-text {
+.school-panel.theme-light .input-group-text {
     display: grid;
     place-items: center;
     min-width: 44px;
@@ -3961,36 +4182,36 @@ body.auth-layout .auth-split__form-panel {
     color: #64748B;
 }
 
-.admin-panel.theme-light .input-group-text i {
+.school-panel.theme-light .input-group-text i {
     font-size: 0.875rem;
     line-height: 1;
 }
 
-.admin-panel.theme-light .subscription-plan-box {
+.school-panel.theme-light .subscription-plan-box {
     background: rgba(37, 99, 235, 0.06);
     border-color: rgba(37, 99, 235, 0.14);
 }
 
-.admin-panel.theme-light .session-card {
+.school-panel.theme-light .session-card {
     background: #F8FAFC;
     border-color: #E2E8F0;
 }
 
-.admin-panel.theme-light .session-card.is-active {
+.school-panel.theme-light .session-card.is-active {
     border-color: rgba(34, 197, 94, 0.35);
     background: rgba(34, 197, 94, 0.04);
 }
 
-.admin-panel.theme-light .date-field {
+.school-panel.theme-light .date-field {
     background: #FFFFFF;
     border-color: #E2E8F0;
 }
 
-.admin-panel.theme-light .table thead {
+.school-panel.theme-light .table thead {
     background: #071A3D;
 }
 
-.admin-panel.theme-light .table thead th {
+.school-panel.theme-light .table thead th {
     background: #071A3D;
     color: #FFFFFF;
     border-bottom: none;
@@ -4002,75 +4223,75 @@ body.auth-layout .auth-split__form-panel {
     text-transform: uppercase;
 }
 
-.admin-panel.theme-light .table tbody td {
+.school-panel.theme-light .table tbody td {
     border-color: #F1F5F9;
     color: #334155;
 }
 
-.admin-panel.theme-light .btn-dark-subtle {
+.school-panel.theme-light .btn-dark-subtle {
     background: #FFFFFF;
     border-color: #E2E8F0;
     color: #64748B;
 }
 
-.admin-panel.theme-light .btn-dark-subtle:hover {
+.school-panel.theme-light .btn-dark-subtle:hover {
     background: #F8FAFC;
     color: #0F172A;
 }
 
-.admin-panel.theme-light .dropdown-menu-dark {
+.school-panel.theme-light .dropdown-menu-dark {
     background: #FFFFFF;
     border-color: #E2E8F0;
     box-shadow: var(--shadow-md);
 }
 
-.admin-panel.theme-light .dropdown-menu-dark .dropdown-item {
+.school-panel.theme-light .dropdown-menu-dark .dropdown-item {
     color: #334155;
 }
 
-.admin-panel.theme-light .dropdown-menu-dark .dropdown-item:hover,
-.admin-panel.theme-light .dropdown-menu-dark .dropdown-item:focus {
+.school-panel.theme-light .dropdown-menu-dark .dropdown-item:hover,
+.school-panel.theme-light .dropdown-menu-dark .dropdown-item:focus {
     background: #F8FAFC;
     color: #0F172A;
 }
 
-.admin-panel.theme-light .progress {
+.school-panel.theme-light .progress {
     background: #E2E8F0;
 }
 
 /* Dashboard page â€” no left sidebar (Figma full-width home) */
-.admin-panel--no-sidebar .app-main {
+.school-panel--no-sidebar .app-main {
     margin-left: 0;
 }
 
-.admin-panel--no-sidebar .sidebar-toggle {
+.school-panel--no-sidebar .sidebar-toggle {
     display: none;
 }
 
-.admin-panel--no-sidebar .app-content {
+.school-panel--no-sidebar .app-content {
     padding: 24px 28px 32px;
 }
 
 /* Admin sidebar â€” visible on other admin pages (desktop) */
 @media (min-width: 768px) {
-    .admin-panel:not(.admin-panel--no-sidebar) .sidebar {
+    .school-panel:not(.school-panel--no-sidebar) .sidebar {
         transform: translateX(0);
     }
 
-    .admin-panel:not(.admin-panel--no-sidebar) .app-main {
+    .school-panel:not(.school-panel--no-sidebar) .app-main {
         margin-left: var(--sidebar-width);
     }
 }
 
 /* Dashboard home layout + luxury motion */
-.admin-dashboard {
+.school-dashboard {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     max-width: 100%;
 }
 
-.admin-dashboard__ambient {
+.school-dashboard__ambient {
     position: absolute;
     inset: 0;
     overflow: hidden;
@@ -4078,7 +4299,7 @@ body.auth-layout .auth-split__form-panel {
     z-index: 0;
 }
 
-.admin-dashboard__orb {
+.school-dashboard__orb {
     position: absolute;
     border-radius: 50%;
     filter: blur(60px);
@@ -4087,7 +4308,7 @@ body.auth-layout .auth-split__form-panel {
     will-change: transform;
 }
 
-.admin-dashboard__orb--1 {
+.school-dashboard__orb--1 {
     width: 240px;
     height: 240px;
     top: 0;
@@ -4096,7 +4317,7 @@ body.auth-layout .auth-split__form-panel {
     animation-duration: 22s;
 }
 
-.admin-dashboard__orb--2 {
+.school-dashboard__orb--2 {
     width: 200px;
     height: 200px;
     bottom: 8%;
@@ -4106,7 +4327,7 @@ body.auth-layout .auth-split__form-panel {
     animation-duration: 26s;
 }
 
-.admin-dashboard__orb--3 {
+.school-dashboard__orb--3 {
     width: 160px;
     height: 160px;
     top: 40%;
@@ -4128,21 +4349,21 @@ body.auth-layout .auth-split__form-panel {
     }
 }
 
-.admin-dashboard__content {
+.school-dashboard__content {
     position: relative;
     z-index: 1;
     max-width: 100%;
     min-width: 0;
 }
 
-.admin-panel .table-wrapper {
+.school-panel .table-wrapper {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
 }
 
-.admin-panel .stats-grid,
-.admin-panel .row {
+.school-panel .stats-grid,
+.school-panel .row {
     max-width: 100%;
     min-width: 0;
 }
@@ -4180,33 +4401,33 @@ body.auth-layout .auth-split__form-panel {
     font-size: 1rem;
 }
 
-.admin-reveal {
+.school-reveal {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.admin-reveal.is-visible {
+.school-reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-.admin-table__row {
+.school-table__row {
     transition: background var(--transition-fast);
 }
 
 /* Dashboard page only — admin table styling (overall + branch dashboards) */
-.admin-panel--no-sidebar .admin-dashboard .admin-table,
-.admin-panel.theme-light .branch-dashboard .admin-table,
-.admin-panel.theme-light .admin-module-page .admin-table {
+.school-panel--no-sidebar .school-dashboard .school-table,
+.school-panel.theme-light .branch-dashboard .school-table,
+.school-panel.theme-light .school-module-page .school-table {
     border-collapse: separate;
     border-spacing: 0;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table thead th,
-.admin-panel.theme-light .branch-dashboard .admin-table thead th,
-.admin-panel.theme-light .admin-module-page .admin-table thead th {
+.school-panel--no-sidebar .school-dashboard .school-table thead th,
+.school-panel.theme-light .branch-dashboard .school-table thead th,
+.school-panel.theme-light .school-module-page .school-table thead th {
     background: #071A3D;
     color: #FFFFFF;
     border-bottom: none;
@@ -4218,46 +4439,46 @@ body.auth-layout .auth-split__form-panel {
     text-transform: uppercase;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table thead th:first-child,
-.admin-panel.theme-light .branch-dashboard .admin-table thead th:first-child,
-.admin-panel.theme-light .admin-module-page .admin-table thead th:first-child {
+.school-panel--no-sidebar .school-dashboard .school-table thead th:first-child,
+.school-panel.theme-light .branch-dashboard .school-table thead th:first-child,
+.school-panel.theme-light .school-module-page .school-table thead th:first-child {
     border-top-left-radius: 0;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table thead th:last-child,
-.admin-panel.theme-light .branch-dashboard .admin-table thead th:last-child,
-.admin-panel.theme-light .admin-module-page .admin-table thead th:last-child {
+.school-panel--no-sidebar .school-dashboard .school-table thead th:last-child,
+.school-panel.theme-light .branch-dashboard .school-table thead th:last-child,
+.school-panel.theme-light .school-module-page .school-table thead th:last-child {
     border-top-right-radius: 0;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody td,
-.admin-panel.theme-light .branch-dashboard .admin-table tbody td,
-.admin-panel.theme-light .admin-module-page .admin-table tbody td {
+.school-panel--no-sidebar .school-dashboard .school-table tbody td,
+.school-panel.theme-light .branch-dashboard .school-table tbody td,
+.school-panel.theme-light .school-module-page .school-table tbody td {
     border-bottom: 1px solid #EEF2F6;
     padding: 15px 16px;
     transition: background var(--transition-fast);
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr:nth-child(odd),
-.admin-panel.theme-light .branch-dashboard .admin-table tbody tr:nth-child(odd),
-.admin-panel.theme-light .admin-module-page .admin-table tbody tr:nth-child(odd) {
+.school-panel--no-sidebar .school-dashboard .school-table tbody tr:nth-child(odd),
+.school-panel.theme-light .branch-dashboard .school-table tbody tr:nth-child(odd),
+.school-panel.theme-light .school-module-page .school-table tbody tr:nth-child(odd) {
     background: #FFFFFF;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr:nth-child(even),
-.admin-panel.theme-light .branch-dashboard .admin-table tbody tr:nth-child(even),
-.admin-panel.theme-light .admin-module-page .admin-table tbody tr:nth-child(even) {
+.school-panel--no-sidebar .school-dashboard .school-table tbody tr:nth-child(even),
+.school-panel.theme-light .branch-dashboard .school-table tbody tr:nth-child(even),
+.school-panel.theme-light .school-module-page .school-table tbody tr:nth-child(even) {
     background: #F1F4F8;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr:hover,
-.admin-panel.theme-light .branch-dashboard .admin-table tbody tr:hover,
-.admin-panel.theme-light .admin-module-page .admin-table tbody tr:hover {
+.school-panel--no-sidebar .school-dashboard .school-table tbody tr:hover,
+.school-panel.theme-light .branch-dashboard .school-table tbody tr:hover,
+.school-panel.theme-light .school-module-page .school-table tbody tr:hover {
     background: #E8EDF3;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr.admin-table__row,
-.admin-panel.theme-light .branch-dashboard .admin-table tbody tr.admin-table__row {
+.school-panel--no-sidebar .school-dashboard .school-table tbody tr.school-table__row,
+.school-panel.theme-light .branch-dashboard .school-table tbody tr.school-table__row {
     opacity: 0;
     transform: translateY(10px);
     transition:
@@ -4266,32 +4487,32 @@ body.auth-layout .auth-split__form-panel {
         background var(--transition-fast);
 }
 
-.admin-panel.theme-light .admin-module-page .admin-table tbody tr.admin-table__row {
+.school-panel.theme-light .school-module-page .school-table tbody tr.school-table__row {
     opacity: 1;
     transform: none;
     transition: background var(--transition-fast);
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr.admin-table__row.is-visible,
-.admin-panel.theme-light .branch-dashboard .admin-table tbody tr.admin-table__row.is-visible {
+.school-panel--no-sidebar .school-dashboard .school-table tbody tr.school-table__row.is-visible,
+.school-panel.theme-light .branch-dashboard .school-table tbody tr.school-table__row.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr:last-child td,
-.admin-panel.theme-light .branch-dashboard .admin-table tbody tr:last-child td,
-.admin-panel.theme-light .admin-module-page .admin-table tbody tr:last-child td {
+.school-panel--no-sidebar .school-dashboard .school-table tbody tr:last-child td,
+.school-panel.theme-light .branch-dashboard .school-table tbody tr:last-child td,
+.school-panel.theme-light .school-module-page .school-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-.admin-panel--no-sidebar .admin-dashboard .table-wrapper,
-.admin-panel.theme-light .branch-dashboard .table-wrapper {
+.school-panel--no-sidebar .school-dashboard .table-wrapper,
+.school-panel.theme-light .branch-dashboard .table-wrapper {
     border: none;
     border-radius: 0;
     overflow: hidden;
 }
 
-.admin-panel.theme-light .admin-module-page .table-wrapper {
+.school-panel.theme-light .school-module-page .table-wrapper {
     border: none;
     border-radius: 0;
     overflow-x: auto;
@@ -4342,11 +4563,11 @@ body.auth-layout .auth-split__form-panel {
     line-height: 1.25;
 }
 
-.admin-panel.theme-light .admin-page-head__title {
+.school-panel.theme-light .admin-page-head__title {
     color: #0F172A;
 }
 
-.admin-progress__bar {
+.school-progress__bar {
     transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -4361,7 +4582,7 @@ body.auth-layout .auth-split__form-panel {
         grid-template-columns: 1fr;
     }
 
-    .admin-panel.theme-light .session-card__dates {
+    .school-panel.theme-light .session-card__dates {
         grid-template-columns: 1fr;
     }
 }
@@ -8486,4 +8707,205 @@ body.auth-layout .auth-split__form-panel {
     .reset-verified__badge {
         margin-left: 52px;
     }
+}
+
+/* --------------------------------------------------------------------------
+   Delete confirmation modal
+   -------------------------------------------------------------------------- */
+.delete-confirm-modal .modal-dialog {
+    max-width: 420px;
+}
+
+.delete-confirm-modal__content {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+}
+
+.delete-confirm-modal__header {
+    border-bottom: 1px solid #F1F5F9;
+    padding: 18px 22px 14px;
+}
+
+.delete-confirm-modal__header .modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.delete-confirm-modal__body {
+    text-align: center;
+    padding: 28px 28px 12px;
+}
+
+.delete-confirm-modal__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220, 38, 38, 0.1);
+    color: #DC2626;
+    font-size: 1.5rem;
+}
+
+.delete-confirm-modal__message {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0F172A;
+    line-height: 1.45;
+}
+
+.delete-confirm-modal__hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #64748B;
+}
+
+.delete-confirm-modal__footer {
+    border-top: 0;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 24px 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Unified table action icons (view / edit / delete)
+   -------------------------------------------------------------------------- */
+.table-actions,
+.table__actions,
+.exams-table-actions,
+.transport-table-actions,
+.timetable-table-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.table-action,
+.students-table__action,
+.exams-table-actions__btn,
+.transport-table-actions__btn,
+.timetable-table-actions__btn,
+.school-panel .table__actions .btn-dark-subtle,
+.school-panel .table__actions .btn-danger-subtle,
+.school-panel.theme-light .table__actions .btn-dark-subtle,
+.school-panel.theme-light .table__actions .btn-danger-subtle {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 10px !important;
+    border: 1px solid transparent !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    line-height: 1;
+    text-decoration: none !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    cursor: pointer;
+    background: #F8FAFC !important;
+    color: #64748B !important;
+}
+
+.table-action:hover,
+.students-table__action:hover,
+.exams-table-actions__btn:hover,
+.transport-table-actions__btn:hover,
+.timetable-table-actions__btn:hover,
+.school-panel .table__actions .btn-dark-subtle:hover,
+.school-panel.theme-light .table__actions .btn-dark-subtle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+}
+
+.table-action:focus-visible,
+.students-table__action:focus-visible,
+.school-panel .table__actions .btn:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+/* View */
+.table-action--view,
+.students-table__action:has(.fa-eye),
+.exams-table-actions__btn:has(.fa-eye),
+.school-panel .table__actions a.btn-dark-subtle:has(.fa-eye) {
+    background: rgba(37, 99, 235, 0.1) !important;
+    border-color: rgba(37, 99, 235, 0.18) !important;
+    color: #2563EB !important;
+}
+
+.table-action--view:hover,
+.students-table__action:has(.fa-eye):hover,
+.exams-table-actions__btn:has(.fa-eye):hover,
+.school-panel .table__actions a.btn-dark-subtle:has(.fa-eye):hover {
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+}
+
+/* Edit */
+.table-action--edit,
+.students-table__action:has(.fa-pen),
+.students-table__action:has(.fa-pen-to-square),
+.exams-table-actions__btn:has(.fa-pen),
+.transport-table-actions__btn:has(.fa-pen),
+.timetable-table-actions__btn:has(.fa-pen),
+.school-panel .table__actions a.btn-dark-subtle:has(.fa-pen),
+.school-panel .table__actions button.btn-dark-subtle:has(.fa-pen) {
+    background: rgba(124, 58, 237, 0.1) !important;
+    border-color: rgba(124, 58, 237, 0.18) !important;
+    color: #7C3AED !important;
+}
+
+.table-action--edit:hover,
+.students-table__action:has(.fa-pen):hover,
+.students-table__action:has(.fa-pen-to-square):hover,
+.exams-table-actions__btn:has(.fa-pen):hover,
+.transport-table-actions__btn:has(.fa-pen):hover,
+.timetable-table-actions__btn:has(.fa-pen):hover,
+.school-panel .table__actions a.btn-dark-subtle:has(.fa-pen):hover,
+.school-panel .table__actions button.btn-dark-subtle:has(.fa-pen):hover {
+    background: #7C3AED !important;
+    border-color: #7C3AED !important;
+    color: #FFFFFF !important;
+}
+
+/* Delete */
+.table-action--delete,
+.students-table__action--danger,
+.students-table__action:has(.fa-trash),
+.students-table__action:has(.fa-trash-can),
+.exams-table-actions__btn--danger,
+.transport-table-actions__btn--danger,
+.timetable-table-actions__btn--danger,
+.school-panel .table__actions .btn-danger-subtle,
+.school-panel.theme-light .table__actions .btn-danger-subtle {
+    background: rgba(220, 38, 38, 0.1) !important;
+    border-color: rgba(220, 38, 38, 0.18) !important;
+    color: #DC2626 !important;
+}
+
+.table-action--delete:hover,
+.students-table__action--danger:hover,
+.students-table__action:has(.fa-trash):hover,
+.students-table__action:has(.fa-trash-can):hover,
+.exams-table-actions__btn--danger:hover,
+.transport-table-actions__btn--danger:hover,
+.timetable-table-actions__btn--danger:hover,
+.school-panel .table__actions .btn-danger-subtle:hover,
+.school-panel.theme-light .table__actions .btn-danger-subtle:hover {
+    background: #DC2626 !important;
+    border-color: #DC2626 !important;
+    color: #FFFFFF !important;
 }

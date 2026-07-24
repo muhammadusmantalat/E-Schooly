@@ -1,43 +1,64 @@
+/**
+ * Add/Edit Class form — manage sections list, normal form submit
+ */
 (function ($) {
     'use strict';
 
-    var msgs = window.classFormMessages || {};
-    var sections = [];
+    if (!$('#addClassForm').length) return;
 
-    function renderSections() {
-        var $list = $('#sectionsList');
-        if (!sections.length) {
-            $list.html('<p class="text-muted mb-0" id="noSectionsMsg">' + ($('#noSectionsMsg').text() || 'No sections added') + '</p>');
+    var $list = $('#sectionsList');
+    var emptyText = $list.data('empty') || 'No sections added';
+
+    function ensureEmptyState() {
+        if ($list.find('.class-section-item').length) {
+            $list.find('#noSectionsMsg').remove();
             return;
         }
-        $list.empty();
-        sections.forEach(function (name, i) {
-            $list.append(
-                '<div class="class-section-item"><strong>Section ' + name + '</strong>' +
-                '<button type="button" class="btn btn-sm btn-outline-danger" data-remove-section="' + i + '"><i class="fa-solid fa-xmark"></i></button></div>'
-            );
+        if (!$list.find('#noSectionsMsg').length) {
+            $list.html('<p class="text-muted mb-0" id="noSectionsMsg">' + emptyText + '</p>');
+        }
+    }
+
+    function addSection(name) {
+        name = (name || '').trim();
+        if (!name) return false;
+
+        var exists = false;
+        $list.find('input[name="sections[]"]').each(function () {
+            if (String($(this).val()).toLowerCase() === name.toLowerCase()) {
+                exists = true;
+            }
         });
+        if (exists) return false;
+
+        $list.find('#noSectionsMsg').remove();
+        $list.append(
+            '<div class="class-section-item">' +
+            '<strong>Section ' + $('<div>').text(name).html() + '</strong>' +
+            '<input type="hidden" name="sections[]" value="' + $('<div>').text(name).html() + '">' +
+            '<button type="button" class="btn btn-sm btn-outline-danger" data-remove-section>' +
+            '<i class="fa-solid fa-xmark"></i></button></div>'
+        );
+        return true;
     }
 
     $('#addSectionBtn').on('click', function () {
-        var name = $('#sectionNameInput').val().trim();
-        if (!name) return $('#sectionNameInput').focus();
-        sections.push(name);
-        $('#sectionNameInput').val('');
-        renderSections();
+        var $input = $('#sectionNameInput');
+        if (!addSection($input.val())) {
+            $input.focus();
+            return;
+        }
+        $input.val('').focus();
+    });
+
+    $('#sectionNameInput').on('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        $('#addSectionBtn').trigger('click');
     });
 
     $(document).on('click', '[data-remove-section]', function () {
-        sections.splice(parseInt($(this).data('remove-section'), 10), 1);
-        renderSections();
-    });
-
-    $('#createClassBtn').on('click', function () {
-        if (!$('#classNameInput').val().trim()) return $('#classNameInput').focus();
-        var $c = $('#classFormToastContainer');
-        var $t = $('<div class="toast toast--success"><i class="fa-solid fa-circle-check toast__icon"></i><div class="toast__content"><div class="toast__title">Class</div><div class="toast__message"></div></div></div>');
-        $t.find('.toast__message').text(msgs.saved || 'Saved.');
-        $c.append($t);
-        setTimeout(function () { $t.fadeOut(300, function () { $(this).remove(); }); }, 4000);
+        $(this).closest('.class-section-item').remove();
+        ensureEmptyState();
     });
 })(jQuery);

@@ -50,8 +50,8 @@
     <div class="login-sidebar__footer login-reveal" data-animate="fade-up" data-delay="440">
         <span>{{ __('auth.sidebar_login.copyright') }}</span>
         <div class="login-sidebar__footer-links">
-            <a href="#">{{ __('auth.sidebar_login.privacy') }}</a>
-            <a href="#">{{ __('auth.sidebar_login.terms') }}</a>
+            <a href="{{ route('privacy') }}">{{ __('auth.sidebar_login.privacy') }}</a>
+            <a href="{{ route('terms') }}">{{ __('auth.sidebar_login.terms') }}</a>
         </div>
     </div>
 </div>

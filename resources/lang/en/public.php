@@ -6,6 +6,7 @@ return [
         'home' => 'Home',
         'features' => 'Features',
         'pricing' => 'Pricing',
+        'contact' => 'Contact',
         'login' => 'Login',
         'register' => 'Register',
     ],
@@ -135,6 +136,28 @@ return [
         'copyright' => '© All rights reserved.',
         'made_by' => 'made by',
         'made_by_brand' => 'eSchool.com',
+        'privacy' => 'Privacy Policy',
+        'terms' => 'Terms & Conditions',
+        'contact' => 'Contact Us',
+    ],
+
+    'pages' => [
+        'privacy_title' => 'Privacy Policy',
+        'terms_title' => 'Terms and Conditions',
+        'empty' => 'This page content will be published soon.',
+    ],
+
+    'contact' => [
+        'badge' => 'Get in touch',
+        'title' => 'Contact Us',
+        'subtitle' => 'Have a question about E-School? Send us a message and our team will reply soon.',
+        'name' => 'Full Name',
+        'email' => 'Email',
+        'phone' => 'Phone',
+        'subject' => 'Subject',
+        'message' => 'Message',
+        'submit' => 'Send Message',
+        'success' => 'Thank you! Your message has been sent successfully.',
     ],
 
 ];

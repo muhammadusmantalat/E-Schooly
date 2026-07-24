@@ -31,10 +31,16 @@
                         {{ __('public.nav.pricing') }}
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link landing-nav__link {{ Route::is('contact') ? 'active' : '' }}" href="{{ route('contact') }}">
+                        <i class="fa-solid fa-envelope"></i>
+                        {{ __('public.nav.contact') }}
+                    </a>
+                </li>
             </ul>
 
             <div class="landing-nav__actions">
-                <a href="{{ route('admin.login') }}" class="btn btn-landing-outline">{{ __('public.nav.login') }}</a>
+                <a href="{{ route('school.login') }}" class="btn btn-landing-outline">{{ __('public.nav.login') }}</a>
                 <a href="{{ route('register.step-one') }}" class="btn btn-landing-primary">{{ __('public.hero.cta_primary') }}</a>
             </div>
         </div>

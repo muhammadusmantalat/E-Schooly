@@ -14,7 +14,7 @@
         counterEasing: 'swing',
         scrollOffset: 80,
         loginRoutes: {
-            admin: '/admin/login',
+            admin: '/school/login',
             teacher: '/teacher/login'
         },
         currencyRates: {
@@ -578,7 +578,7 @@
        ========================================================================= */
     var ScrollReveal = {
         init: function () {
-            var $elements = $('.card-animate, [data-animate], .landing-reveal, .admin-reveal');
+            var $elements = $('.card-animate, [data-animate], .landing-reveal, .school-reveal');
 
             if (!$elements.length) return;
 
@@ -624,7 +624,7 @@
        ========================================================================= */
     var AdminDashboardAnimations = {
         init: function () {
-            if (!$('.admin-dashboard').length && !$('.branch-dashboard').length && !$('.admin-module-page').length) return;
+            if (!$('.school-dashboard').length && !$('.branch-dashboard').length && !$('.school-module-page').length) return;
 
             this.progressBars();
             this.tableRows();
@@ -646,7 +646,7 @@
         },
 
         progressBars: function () {
-            var $bars = $('.admin-progress__bar');
+            var $bars = $('.school-progress__bar');
 
             if (!$bars.length) return;
 
@@ -677,7 +677,7 @@
         },
 
         tableRows: function () {
-            var $rows = $('.admin-panel--no-sidebar .admin-dashboard .admin-table tbody tr.admin-table__row, .branch-dashboard .admin-table tbody tr.admin-table__row, .admin-module-page .admin-table tbody tr.admin-table__row');
+            var $rows = $('.school-panel--no-sidebar .school-dashboard .school-table tbody tr.school-table__row, .branch-dashboard .school-table tbody tr.school-table__row, .school-module-page .school-table tbody tr.school-table__row');
 
             if (!$rows.length) return;
 
@@ -731,18 +731,25 @@
         },
 
         areaChart: function () {
-            var $chart = $('.school-dash__area-chart');
+            var $chart = $('.school-dash__dot-chart, .school-dash__area-chart');
             if (!$chart.length) return;
-            var run = function () {
-                $chart.find('.school-dash__area-line').addClass('is-drawn');
-                $chart.find('.school-dash__area-fill').addClass('is-visible');
+            var run = function ($el) {
+                $el.addClass('is-drawn');
+                $el.find('.school-dash__dot-line, .school-dash__area-line').addClass('is-drawn');
+                $el.find('.school-dash__area-fill').addClass('is-visible');
             };
             if ('IntersectionObserver' in window) {
                 var observer = new IntersectionObserver(function (entries) {
-                    if (entries[0].isIntersecting) { run(); observer.disconnect(); }
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        run($(entry.target));
+                        observer.unobserve(entry.target);
+                    });
                 }, { threshold: 0.3 });
-                observer.observe($chart[0]);
-            } else { run(); }
+                $chart.each(function () { observer.observe(this); });
+            } else {
+                $chart.each(function () { run($(this)); });
+            }
         },
 
         donutChart: function () {
@@ -780,7 +787,7 @@
                 var $btn = $(this);
                 var filter = $btn.data('filter');
                 $btn.addClass('is-active').siblings('.school-dash__filter').removeClass('is-active');
-                $('.branch-dashboard .admin-table tbody tr.admin-table__row').each(function () {
+                $('.branch-dashboard .school-table tbody tr.school-table__row').each(function () {
                     var $row = $(this);
                     var show = filter === 'all' || $row.data('type') === filter;
                     $row.stop(true, true);

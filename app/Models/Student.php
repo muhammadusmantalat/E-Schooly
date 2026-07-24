@@ -12,6 +12,9 @@ class Student extends Model
     protected $fillable = [
         'school_id',
         'branch_id',
+        'family_id',
+        'school_class_id',
+        'section_id',
         'name',
         'roll_no',
         'class',
@@ -58,9 +61,49 @@ class Student extends Model
         return $this->belongsTo(Branch::class);
     }
 
+    public function family(): BelongsTo
+    {
+        return $this->belongsTo(Family::class);
+    }
+
+    public function schoolClass(): BelongsTo
+    {
+        return $this->belongsTo(SchoolClass::class);
+    }
+
+    public function sectionModel(): BelongsTo
+    {
+        return $this->belongsTo(Section::class, 'section_id');
+    }
+
     public function documents(): HasMany
     {
         return $this->hasMany(StudentDocument::class);
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function feeCharges(): HasMany
+    {
+        return $this->hasMany(FeeCharge::class);
+    }
+
+    public function examResults(): HasMany
+    {
+        return $this->hasMany(ExamResult::class);
+    }
+
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class);
+    }
+
+    public function transportAllocations(): HasMany
+    {
+        return $this->hasMany(TransportAllocation::class);
     }
 
     public function getPhotoUrlAttribute(): ?string

@@ -2,7 +2,7 @@
     $panelKey = $panel ?? 'admin';
     $panelLabel = $panelKey === 'teacher'
         ? __('teacher.panel.subtitle')
-        : __('admin.panel.subtitle');
+        : __('school.panel.subtitle');
 @endphp
 
 <footer class="panel-footer" aria-label="{{ __('common.footer.aria') }}">

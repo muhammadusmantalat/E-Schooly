@@ -2,20 +2,20 @@
    Aligns all modules with Student / Staff design language */
 
 /* Page canvas */
-.admin-panel.theme-light .app-content {
+.school-panel.theme-light .app-content {
     background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
     min-height: calc(100vh - 72px);
 }
 
-.admin-panel.theme-light .app-content:has(.students-page),
-.admin-panel.theme-light .app-content:has(.admin-module-page),
-.admin-panel.theme-light .app-content:has(.admin-dashboard),
-.admin-panel.theme-light .app-content:has(.teacher-module-page),
-.admin-panel.theme-light .app-content:has(.finance-module-page),
-.admin-panel.theme-light .app-content:has(.settings-module-page),
-.admin-panel.theme-light .app-content:has(.chat-page),
-.admin-panel.theme-light .app-content:has(.exams-module-page),
-.admin-panel.theme-light .app-content:has(.timetable-module-page) {
+.school-panel.theme-light .app-content:has(.students-page),
+.school-panel.theme-light .app-content:has(.school-module-page),
+.school-panel.theme-light .app-content:has(.school-dashboard),
+.school-panel.theme-light .app-content:has(.teacher-module-page),
+.school-panel.theme-light .app-content:has(.finance-module-page),
+.school-panel.theme-light .app-content:has(.settings-module-page),
+.school-panel.theme-light .app-content:has(.chat-page),
+.school-panel.theme-light .app-content:has(.exams-module-page),
+.school-panel.theme-light .app-content:has(.timetable-module-page) {
     background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
 }
 
@@ -25,9 +25,9 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.admin-module-page,
+.school-module-page,
 .students-page,
-.admin-dashboard,
+.school-dashboard,
 .teacher-module-page,
 .finance-module-page,
 .settings-module-page,
@@ -36,11 +36,11 @@
 }
 
 /* Glass panels — unify non-students wrappers */
-.admin-module-page .card.card--flat,
+.school-module-page .card.card--flat,
 .finance-module-page .card.card--flat,
 .teacher-module-page .card.card--flat,
 .settings-module-page .students-panel,
-.admin-dashboard .card.card--flat {
+.school-dashboard .card.card--flat {
     border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, 0.9);
     background: rgba(255, 255, 255, 0.92);
@@ -49,10 +49,10 @@
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.admin-module-page .card.card--flat:hover,
+.school-module-page .card.card--flat:hover,
 .finance-module-page .card.card--flat:hover,
 .teacher-module-page .card.card--flat:hover,
-.admin-dashboard .card.card--flat:hover {
+.school-dashboard .card.card--flat:hover {
     box-shadow: 0 12px 36px rgba(7, 26, 61, 0.1);
 }
 
@@ -107,10 +107,10 @@
 
 /* Table polish — any module table inside premium panels */
 .students-page .table thead th,
-.admin-module-page .admin-table thead th,
+.school-module-page .school-table thead th,
 .teacher-module-page .table thead th,
 .finance-module-page .students-table thead th,
-.finance-module-page .admin-table thead th {
+.finance-module-page .school-table thead th {
     background: #071A3D;
     color: #FFFFFF;
     font-size: 0.75rem;
@@ -123,13 +123,13 @@
 }
 
 .students-page .table thead th:first-child,
-.admin-module-page .admin-table thead th:first-child,
+.school-module-page .school-table thead th:first-child,
 .teacher-module-page .table thead th:first-child {
     border-radius: 0;
 }
 
 .students-page .table tbody td,
-.admin-module-page .admin-table tbody td,
+.school-module-page .school-table tbody td,
 .teacher-module-page .table tbody td {
     padding: 14px 16px;
     vertical-align: middle;
@@ -140,13 +140,13 @@
 
 .students-page .table tbody tr,
 .teacher-module-page .table tbody tr,
-.admin-module-page .admin-table tbody tr {
+.school-module-page .school-table tbody tr {
     transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .students-page .table tbody tr:hover,
 .teacher-module-page .table tbody tr:hover,
-.admin-module-page .admin-table tbody tr:hover {
+.school-module-page .school-table tbody tr:hover {
     background: rgba(37, 99, 235, 0.04);
 }
 
@@ -251,14 +251,14 @@
 }
 
 /* Admin dashboard — use premium stat language */
-.admin-dashboard .stats-grid {
+.school-dashboard .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
 
-.admin-dashboard .students-stats {
+.school-dashboard .students-stats {
     margin-bottom: 24px;
 }
 
@@ -403,7 +403,7 @@
 
 /* Progress / rate bars */
 .teacher-rate-bar__track,
-.admin-progress {
+.school-progress {
     height: 8px;
     border-radius: 999px;
     background: #E2E8F0;
@@ -411,7 +411,7 @@
 }
 
 .teacher-rate-bar__fill,
-.admin-progress__bar {
+.school-progress__bar {
     height: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, #1D4ED8, #3B82F6);
@@ -455,13 +455,13 @@
 }
 
 /* Dark mode support */
-[data-theme="dark"] .admin-panel .app-content,
-.admin-panel.theme-dark .app-content {
+[data-theme="dark"] .school-panel .app-content,
+.school-panel.theme-dark .app-content {
     background: linear-gradient(165deg, #0B1220 0%, #111827 50%, #0F172A 100%);
 }
 
 [data-theme="dark"] .students-panel,
-[data-theme="dark"] .admin-module-page .card.card--flat,
+[data-theme="dark"] .school-module-page .card.card--flat,
 [data-theme="dark"] .settings-card,
 .theme-dark .students-panel,
 .theme-dark .settings-card {
@@ -483,14 +483,14 @@
 
 /* Responsive 8px grid */
 @media (max-width: 1199.98px) {
-    .admin-dashboard .stats-grid,
+    .school-dashboard .stats-grid,
     .settings-cards {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 767.98px) {
-    .admin-dashboard .stats-grid,
+    .school-dashboard .stats-grid,
     .settings-cards {
         grid-template-columns: 1fr;
     }
@@ -505,9 +505,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .admin-module-page,
+    .school-module-page,
     .students-page,
-    .admin-dashboard,
+    .school-dashboard,
     .teacher-module-page,
     .finance-module-page,
     .settings-module-page,

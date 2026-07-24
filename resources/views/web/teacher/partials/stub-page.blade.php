@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page">
-        <div class="students-panel card card--flat admin-reveal">
+    <div class="teacher-module-page school-module-page students-page">
+        <div class="students-panel card card--flat school-reveal">
             <div class="card__body text-center py-5 px-4">
                 <div class="students-stat students-stat--blue d-inline-flex flex-column align-items-center mb-4" style="width:auto;padding:1.25rem 1.5rem;border-radius:1rem;">
                     <span class="students-stat__icon"><i class="fa-solid fa-layer-group"></i></span>

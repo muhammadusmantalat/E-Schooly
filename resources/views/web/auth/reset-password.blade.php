@@ -10,7 +10,11 @@
 @section('content')
     @php
         $accountEmail = old('email', $email);
-        $roleLabel = $guard === 'teacher' ? __('auth.login.teacher') : __('auth.login.school_admin');
+        $roleLabel = match ($guard) {
+            'teacher' => __('auth.login.teacher'),
+            'admin' => __('admin.panel.subtitle'),
+            default => __('auth.login.school_admin'),
+        };
     @endphp
 
     <div class="recovery-panel reset-panel login-reveal" data-animate="fade-up" data-delay="80">
@@ -33,14 +37,6 @@
             </div>
             <span class="reset-verified__badge">{{ $roleLabel }}</span>
         </div>
-
-        @if ($errors->any())
-            <div class="login-alert login-alert--error">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
 
         <form method="POST" action="{{ route('password.update', $guard) }}" class="login-form recovery-form reset-form">
             @csrf

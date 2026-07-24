@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="exams-module-page admin-module-page students-page teacher-module-page">
-        <div class="exams-module-page__top admin-reveal">
+    <div class="exams-module-page school-module-page students-page teacher-module-page">
+        <div class="exams-module-page__top school-reveal">
             @include('web.components.button', [
                 'href' => route('teacher.exams.questions.create'),
                 'text' => __('teacher.exams.questions.add_btn'),
@@ -16,10 +16,10 @@
             ])
         </div>
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="60">
+        <div class="students-panel card card--flat school-reveal" data-delay="60">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table">
+                    <table class="table table-hover mb-0 school-table">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.exams.common.type') }}</th>
@@ -40,7 +40,12 @@
                                     <td>{{ $row['section'] }}</td>
                                     <td>{{ $row['chapter'] }}</td>
                                     <td>{{ $row['marks'] }}</td>
-                                    <td class="text-end">@include('web.admin.exams.partials.table-actions')</td>
+                                    <td class="text-end">
+                                        @include('web.school.exams.partials.table-actions', [
+                                            'editUrl' => route('teacher.exams.questions.edit', $row['id']),
+                                            'deleteUrl' => route('teacher.exams.questions.destroy', $row['id']),
+                                        ])
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

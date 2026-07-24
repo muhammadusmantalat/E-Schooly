@@ -1,7 +1,10 @@
 <?php
 
-use App\Http\Middleware\AdminAuth;
-use App\Http\Middleware\RedirectIfAdminAuthenticated;
+use App\Http\Middleware\PlatformAdminAuth;
+use App\Http\Middleware\RedirectIfPlatformAdminAuthenticated;
+use App\Http\Middleware\SchoolAuth;
+use App\Http\Middleware\CheckSchoolPermission;
+use App\Http\Middleware\RedirectIfSchoolAuthenticated;
 use App\Http\Middleware\RedirectIfTeacherAuthenticated;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TeacherAuth;
@@ -21,10 +24,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->alias([
-            'auth.admin' => AdminAuth::class,
+            'auth.school' => SchoolAuth::class,
+            'school.permission' => CheckSchoolPermission::class,
             'auth.teacher' => TeacherAuth::class,
-            'guest.admin' => RedirectIfAdminAuthenticated::class,
+            'auth.admin' => PlatformAdminAuth::class,
+            'guest.school' => RedirectIfSchoolAuthenticated::class,
             'guest.teacher' => RedirectIfTeacherAuthenticated::class,
+            'guest.admin' => RedirectIfPlatformAdminAuthenticated::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

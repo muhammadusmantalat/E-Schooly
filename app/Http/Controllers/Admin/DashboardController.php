@@ -2,48 +2,40 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Branch;
+use App\Models\ContactMessage;
+use App\Models\Plan;
+use App\Models\School;
+use App\Models\Subscription;
 
 class DashboardController extends AdminController
 {
     public function index()
     {
-        $admin = auth('admin')->user();
-        $school = $admin->school;
-        $branches = $school ? $school->branches()->latest()->get() : collect();
-        $sessions = $school
-            ? $school->academicSessions()->orderByDesc('is_active')->orderByDesc('start_date')->get()
-            : collect();
-        $subscription = $school?->subscription?->load('plan');
+        $stats = [
+            'schools' => School::query()->count(),
+            'plans' => Plan::query()->count(),
+            'earnings' => (float) Subscription::query()->sum('amount_paid'),
+        ];
+
+        $recentSchools = School::query()
+            ->with('subscription.plan')
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        $recentContacts = ContactMessage::query()
+            ->latest()
+            ->limit(5)
+            ->get();
 
         return $this->adminView('dashboard.index', [
-            'pageTitle' => '',
-            'breadcrumb' => [],
-            'hideSidebar' => true,
-            'school' => $school,
-            'branches' => $branches,
-            'sessions' => $sessions,
-            'subscription' => $subscription,
+            'pageTitle' => __('admin.dashboard.title'),
+            'breadcrumb' => [
+                ['label' => __('admin.menu.dashboard')],
+            ],
+            'stats' => $stats,
+            'recentSchools' => $recentSchools,
+            'recentContacts' => $recentContacts,
         ]);
-    }
-
-    public function branch(Branch $branch)
-    {
-        $this->authorizeBranch($branch);
-
-        return $this->adminView('dashboard.branch', [
-            'pageTitle' => '',
-            'breadcrumb' => [],
-            'hidePageHead' => true,
-            'branch' => $branch,
-        ]);
-    }
-
-    protected function authorizeBranch(Branch $branch): void
-    {
-        abort_unless(
-            auth('admin')->user()->school_id === $branch->school_id,
-            403
-        );
     }
 }

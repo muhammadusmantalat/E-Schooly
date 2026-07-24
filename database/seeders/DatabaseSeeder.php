@@ -6,7 +6,10 @@ use App\Models\AcademicSession;
 use App\Models\Admin;
 use App\Models\Branch;
 use App\Models\Plan;
+use App\Models\PlatformAdmin;
+use App\Models\Review;
 use App\Models\School;
+use App\Models\SitePage;
 use App\Models\Subscription;
 use App\Models\Teacher;
 use Illuminate\Database\Seeder;
@@ -136,6 +139,9 @@ class DatabaseSeeder extends Seeder
                 'school_id' => $school->id,
                 'country' => 'AF',
                 'currency' => 'AFN',
+                'role' => 'super_admin',
+                'status' => 'active',
+                'phone' => '+93 700 1112233',
             ]
         );
 
@@ -153,9 +159,72 @@ class DatabaseSeeder extends Seeder
                 'emergency_contact' => '+93 300 1112233',
                 'school_id' => $school->id,
                 'branch_id' => $mainBranch?->id,
+                'staff_type' => 'teacher',
+                'status' => 'active',
             ]
         );
 
-        $this->call(StudentSeeder::class);
+        $this->call(SchoolPanelSeeder::class);
+
+        PlatformAdmin::updateOrCreate(
+            ['email' => 'superadmin@eschool.com'],
+            [
+                'name' => 'Platform Super Admin',
+                'password' => 'password',
+                'is_active' => true,
+            ]
+        );
+
+        SitePage::updateOrCreate(
+            ['slug' => 'privacy-policy'],
+            [
+                'title' => 'Privacy Policy',
+                'content' => '<p>Your privacy is important to us. This Privacy Policy explains how E-School collects, uses, and protects your information.</p><p>We collect account details, school data, and usage information to provide and improve our services.</p><p>Contact us if you have questions about this policy.</p>',
+                'is_published' => true,
+            ]
+        );
+
+        SitePage::updateOrCreate(
+            ['slug' => 'terms-and-conditions'],
+            [
+                'title' => 'Terms and Conditions',
+                'content' => '<p>By using E-School you agree to these Terms and Conditions.</p><p>Schools are responsible for the accuracy of their data and for complying with applicable education regulations.</p><p>Subscriptions renew according to the selected plan unless cancelled.</p>',
+                'is_published' => true,
+            ]
+        );
+
+        Review::updateOrCreate(
+            ['author_name' => 'Sarah Mitchell', 'school_name' => 'Greenfield Academy'],
+            [
+                'school_id' => $school->id,
+                'role' => 'Principal',
+                'quote' => 'E-School transformed how we manage our 800 students. The fee management alone saved us 20 hours a week.',
+                'rating' => 5,
+                'is_published' => true,
+                'sort_order' => 1,
+            ]
+        );
+
+        Review::updateOrCreate(
+            ['author_name' => 'David Kumar', 'school_name' => 'Bright Minds School'],
+            [
+                'role' => 'School Owner',
+                'quote' => 'The AI assistant and online class features are game-changers. Parents finally have full visibility.',
+                'rating' => 5,
+                'is_published' => true,
+                'sort_order' => 2,
+            ]
+        );
+
+        Review::updateOrCreate(
+            ['author_name' => 'Emily Rodriguez', 'school_name' => 'Horizon International'],
+            [
+                'role' => 'Director',
+                'quote' => 'Implementation was seamless. Within 2 weeks all teachers were onboarded and using the platform daily.',
+                'rating' => 5,
+                'is_published' => true,
+                'sort_order' => 3,
+            ]
+        );
     }
 }

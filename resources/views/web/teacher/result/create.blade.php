@@ -5,13 +5,13 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page">
-        <div class="d-flex flex-wrap justify-content-end gap-2 admin-reveal mb-3">
+    <div class="teacher-module-page school-module-page">
+        <div class="d-flex flex-wrap justify-content-end gap-2 school-reveal mb-3">
             <button type="button" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-download me-1"></i>{{ __('teacher.result.export') }}</button>
             @include('web.components.button', ['href' => route('teacher.result.create'), 'text' => __('teacher.result.add_result'), 'icon' => 'fa-plus', 'variant' => 'navy'])
         </div>
 
-        <div class="teacher-form-card admin-reveal">
+        <div class="teacher-form-card school-reveal">
             <h5 class="mb-4">{{ __('teacher.result.add_result') }}</h5>
 
             <div class="row g-3 mb-3">

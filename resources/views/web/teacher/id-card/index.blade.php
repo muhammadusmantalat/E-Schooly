@@ -6,7 +6,7 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page admin-reveal">
+    <div class="teacher-module-page school-module-page students-page school-reveal">
         <div class="teacher-id-preview mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
                 <div>
@@ -22,7 +22,7 @@
             <div class="teacher-id-card" id="teacherIdFront">
                 <div class="teacher-id-card__head">
                     <div>
-                        <div class="fw-bold"><i class="fa-solid fa-graduation-cap me-1"></i> E-School</div>
+                        <div class="fw-bold"><i class="fa-solid fa-graduation-cap me-1"></i> {{ $card['school_name'] }}</div>
                         <div class="small opacity-75">{{ __('teacher.id_card.empowering') }}</div>
                     </div>
                     <div class="text-end small">
@@ -46,15 +46,31 @@
                 </div>
             </div>
 
+            <div class="teacher-id-card teacher-id-card--back d-none" id="teacherIdBack">
+                <div class="teacher-id-card__head">
+                    <div class="fw-bold">{{ $card['school_name'] }}</div>
+                    <div class="small">{{ __('teacher.id_card.back') }}</div>
+                </div>
+                <div class="teacher-id-card__body teacher-id-card__body--stack">
+                    <div class="teacher-detail-box mb-2"><div class="teacher-detail-box__label">{{ __('teacher.id_card.blood_group') }}</div><div class="teacher-detail-box__value">{{ $card['blood_group'] }}</div></div>
+                    <div class="teacher-detail-box mb-2"><div class="teacher-detail-box__label">{{ __('teacher.id_card.emergency_contact') }}</div><div class="teacher-detail-box__value">{{ $card['emergency'] }}</div></div>
+                    <div class="teacher-detail-box mb-2"><div class="teacher-detail-box__label">{{ __('teacher.id_card.date_of_issue') }}</div><div class="teacher-detail-box__value">{{ $card['issue_date'] }}</div></div>
+                    <div class="teacher-detail-box mb-2"><div class="teacher-detail-box__label">{{ __('teacher.id_card.valid_until') }}</div><div class="teacher-detail-box__value">{{ $card['valid_until'] }}</div></div>
+                    <div class="teacher-detail-box"><div class="teacher-detail-box__label">Phone</div><div class="teacher-detail-box__value">{{ $card['phone'] }}</div></div>
+                </div>
+                <div class="teacher-id-card__foot">
+                    <span>{{ $card['address'] }}</span>
+                    <span class="small">If found, please return to school office.</span>
+                </div>
+            </div>
+
             <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
-                <button type="button" class="btn btn-navy" data-teacher-save><i class="fa-solid fa-print me-1"></i>{{ __('teacher.id_card.print') }}</button>
-                @include('web.components.button', [
-                    'type' => 'button',
-                    'text' => __('teacher.id_card.download_pdf'),
-                    'icon' => 'fa-download',
-                    'variant' => 'outline',
-                    'attrs' => ['data-teacher-save' => ''],
-                ])
+                <a href="{{ route('teacher.id-card.print') }}" class="btn btn-navy" target="_blank" rel="noopener" data-skip-preview>
+                    <i class="fa-solid fa-print me-1"></i>{{ __('teacher.id_card.print') }}
+                </a>
+                <a href="{{ route('teacher.id-card.download') }}" class="btn btn-outline-secondary" data-skip-preview>
+                    <i class="fa-solid fa-download me-1"></i>{{ __('teacher.id_card.download_pdf') }}
+                </a>
             </div>
         </div>
 
@@ -77,7 +93,6 @@
             </div>
         </div>
     </div>
-    <div class="toast-container" id="teacherToastContainer" aria-live="polite"></div>
 @endsection
 
 @push('scripts')

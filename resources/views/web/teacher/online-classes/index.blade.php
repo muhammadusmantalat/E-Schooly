@@ -5,8 +5,8 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 admin-reveal mb-4">
+    <div class="teacher-module-page school-module-page">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 school-reveal mb-4">
             <div>
                 <h5 class="mb-1">{{ __('teacher.online_classes.sessions_title') }}</h5>
                 <p class="text-muted small mb-0">{{ __('teacher.online_classes.sessions_desc') }}</p>
@@ -19,7 +19,7 @@
             ])
         </div>
 
-        <div class="row g-4 admin-reveal" data-delay="60">
+        <div class="row g-4 school-reveal" data-delay="60">
             <div class="col-lg-8">
                 <div class="teacher-form-card p-0 overflow-hidden">
                     <div class="teacher-session-toolbar">

@@ -38,7 +38,7 @@
     }
 
     $('[data-settings-save]').on('click', function () {
-        showToast(msgs.saved || 'Saved successfully (preview mode).');
+        // Forms now submit to the server; keep for any leftover preview buttons.
     });
 
     $('#resetGrades').on('click', function () {
@@ -49,7 +49,15 @@
                 $(this).find('.grade-min-input').val(defaults[grade]);
             }
         });
-        showToast(msgs.saved || 'Grades reset.');
+    });
+
+    $('#editSessionModal').on('show.bs.modal', function (e) {
+        var btn = $(e.relatedTarget);
+        if (!btn.length) return;
+        $('#editSessionForm').attr('action', btn.data('action'));
+        $('#edit_session_title').val(btn.data('title') || '');
+        $('#edit_session_start').val(btn.data('start') || '');
+        $('#edit_session_end').val(btn.data('end') || '');
     });
 
     $('#confirmPromoteBtn').on('click', function () {
@@ -62,18 +70,16 @@
         }, 350);
     });
 
-    $('#sessionsSearch, #sessionsClassFilter, #sessionsStatusFilter').on('input change', function () {
+    $('#sessionsSearch, #sessionsStatusFilter').on('input change', function () {
         var query = ($('#sessionsSearch').val() || '').toLowerCase();
-        var classFilter = $('#sessionsClassFilter').val();
         var statusFilter = $('#sessionsStatusFilter').val();
 
         $('#sessionsTable tbody tr').each(function () {
             var $row = $(this);
             var text = $row.text().toLowerCase();
             var matchQuery = !query || text.indexOf(query) !== -1;
-            var matchClass = !classFilter || $row.data('class') === classFilter;
             var matchStatus = !statusFilter || $row.data('status') === statusFilter;
-            $row.toggle(matchQuery && matchClass && matchStatus);
+            $row.toggle(matchQuery && matchStatus);
         });
     });
 
@@ -117,10 +123,6 @@
 
     $('#photoUploadTrigger').on('click', function () {
         $('#subAdminPhoto').trigger('click');
-    });
-
-    $('#createSubAdminBtn').on('click', function () {
-        showToast(msgs.employeeCreated || 'Employee created (preview mode).', 'Sub Admin');
     });
 
     $(document).on('change', '.perm-full', function () {

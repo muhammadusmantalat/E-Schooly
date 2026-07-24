@@ -5,7 +5,7 @@
 @endpush
 
 @section('content')
-    <div class="teacher-ai-chat students-page admin-module-page admin-reveal">
+    <div class="teacher-ai-chat students-page school-module-page school-reveal">
         <div class="teacher-ai-chat__crumb">
             <i class="fa-solid fa-wand-magic-sparkles text-success"></i>
             <span>{{ __('teacher.chat.ai_title') }}</span>

@@ -25,18 +25,50 @@
     });
 
     $(document).on('click', '.teacher-att-btn', function () {
-        var $row = $(this).closest('tr');
+        var $btn = $(this);
+        var $row = $btn.closest('tr');
+        var status = $btn.data('att-status');
         $row.find('.teacher-att-btn').removeClass('is-active');
-        $(this).addClass('is-active');
-        showToast(window.teacherMessages?.saved || 'Attendance updated (preview).');
+        $btn.addClass('is-active');
+        $row.find('[data-att-input]').val(status);
+        $row.find('[data-att-status-label]').text(status.charAt(0).toUpperCase() + status.slice(1));
     });
 
     $('#markAllPresent').on('click', function () {
-        showToast(window.teacherMessages?.markedAll || 'Marked all as present (preview).');
+        $('#teacherAttendanceTable tbody tr').each(function () {
+            var $row = $(this);
+            if (!$row.data('student-id')) return;
+            $row.find('.teacher-att-btn').removeClass('is-active');
+            $row.find('.teacher-att-btn--present').addClass('is-active');
+            $row.find('[data-att-input]').val('present');
+            $row.find('[data-att-status-label]').text('Present');
+        });
+        showToast(window.teacherMessages?.markedAll || 'Marked all as present. Click Save to persist.');
     });
 
-    $('[data-teacher-save]').on('click', function () {
+    $('[data-teacher-save]').on('click', function (e) {
+        var $form = $(this).closest('form');
+        if ($form.length) {
+            return; // real form submit buttons should not be intercepted
+        }
+        e.preventDefault();
         showToast(window.teacherMessages?.saved || 'Saved successfully (preview).');
+    });
+
+    // Session list cards (online classes)
+    $('.teacher-session-filter').on('click', function () {
+        $('.teacher-session-filter').removeClass('is-active');
+        $(this).addClass('is-active');
+        var filter = $(this).data('session-filter');
+        $('.teacher-session-card, .teacher-session-item').each(function () {
+            if (filter === 'all') {
+                $(this).show();
+                return;
+            }
+            var status = $(this).data('session-status');
+            var show = filter === status || (filter === 'upcoming' && (status === 'tomorrow' || status === 'scheduled'));
+            $(this).toggle(show);
+        });
     });
 
     $('#teacherStudentsSearch').on('input', function () {
@@ -53,24 +85,17 @@
         });
     });
 
-    $('.teacher-session-filter').on('click', function () {
-        $('.teacher-session-filter').removeClass('is-active');
-        $(this).addClass('is-active');
-        var filter = $(this).data('session-filter');
-        $('.teacher-session-item').each(function () {
-            if (filter === 'all') {
-                $(this).show();
-                return;
-            }
-            var status = $(this).data('session-status');
-            var show = filter === status || (filter === 'upcoming' && (status === 'tomorrow' || status === 'scheduled'));
-            $(this).toggle(show);
-        });
-    });
-
     $('.teacher-id-toggle__btn').on('click', function () {
+        var side = $(this).data('id-side');
         $('.teacher-id-toggle__btn').removeClass('is-active');
         $(this).addClass('is-active');
+        if (side === 'back') {
+            $('#teacherIdFront').addClass('d-none');
+            $('#teacherIdBack').removeClass('d-none');
+        } else {
+            $('#teacherIdBack').addClass('d-none');
+            $('#teacherIdFront').removeClass('d-none');
+        }
     });
 
     $('.teacher-share-pill').on('click', function () {
@@ -101,10 +126,39 @@
         if (href) window.location.href = href;
     });
 
-    $('#diaryClearFilters').on('click', function () {
-        $('#diaryFilterClass, #diaryFilterSection').val('');
-        $('#diaryFilterDate').val('');
+    function filterDiarySections($classSelect) {
+        var classId = String($classSelect.val() || '');
+        var target = $classSelect.data('section-target');
+        var $section = target ? $(target) : $classSelect.closest('form').find('[data-diary-section-select]');
+        if (!$section.length) return;
+        $section.find('option[data-class-id]').each(function () {
+            var match = !classId || String($(this).data('class-id')) === classId;
+            $(this).prop('disabled', !match).toggle(match);
+        });
+        var selected = $section.find('option:selected');
+        if (selected.data('class-id') && String(selected.data('class-id')) !== classId) {
+            $section.val('');
+        }
+    }
+
+    $(document).on('change', '[data-diary-class-select]', function () {
+        filterDiarySections($(this));
     });
+    $('[data-diary-class-select]').each(function () {
+        filterDiarySections($(this));
+    });
+
+    $('#diaryFilterClass').on('change', function () {
+        var classId = String($(this).val() || '');
+        $('#diaryFilterSection option[data-class-id]').each(function () {
+            var match = !classId || String($(this).data('class-id')) === classId;
+            $(this).prop('disabled', !match).toggle(match);
+        });
+        var selected = $('#diaryFilterSection option:selected');
+        if (selected.data('class-id') && String(selected.data('class-id')) !== classId) {
+            $('#diaryFilterSection').val('');
+        }
+    }).trigger('change');
 
     $('#diaryStudentSearch').on('input', function () {
         var q = ($(this).val() || '').toLowerCase();
@@ -114,9 +168,14 @@
     });
 
     $('[data-diary-publish]').on('click', function () {
-        showToast(window.teacherMessages?.diaryPublished || 'Diary published (preview mode).');
-        var modal = bootstrap.Modal.getInstance(document.getElementById('assignDiaryModal'));
-        if (modal) modal.hide();
+        var $form = $(this).closest('form');
+        if ($form.length) {
+            return;
+        }
+        var $assign = $('#assignDiaryForm');
+        if ($assign.length) {
+            $assign.trigger('submit');
+        }
     });
 
     $('.teacher-rich-editor__btn').on('click', function () {
@@ -140,6 +199,48 @@
         $(this).closest('.teacher-chapter-card').toggleClass('is-open');
     });
 
+    $('#libraryMaterialsSearch').on('input', filterLibraryMaterials);
+    $(document).on('click', '.teacher-library-tab[data-materials-tab]', function () {
+        $('.teacher-library-tab[data-materials-tab]').removeClass('is-active');
+        $(this).addClass('is-active');
+        filterLibraryMaterials();
+    });
+
+    function filterLibraryMaterials() {
+        var q = ($('#libraryMaterialsSearch').val() || '').toLowerCase().trim();
+        var tab = $('.teacher-library-tab[data-materials-tab].is-active').data('materials-tab') || 'all';
+        var now = Math.floor(Date.now() / 1000);
+        $('#libraryMaterialsTable tbody tr[data-materials-row]').each(function () {
+            var $r = $(this);
+            var searchOk = !q || String($r.data('search')).indexOf(q) !== -1;
+            var rowTab = String($r.data('tab') || '');
+            var created = parseInt($r.data('created'), 10) || 0;
+            var tabOk = tab === 'all'
+                || (tab === 'recent' ? (now - created) < (14 * 24 * 3600) : rowTab === tab);
+            $r.toggle(searchOk && tabOk);
+        });
+    }
+
+    $('#share_class_id').on('change', function () {
+        var classId = String($(this).val() || '');
+        $('[data-share-student]').each(function () {
+            var rowClass = String($(this).data('class-id') || '');
+            var show = !classId || rowClass === classId;
+            $(this).toggle(show);
+            if (!show) {
+                $(this).find('input[type="checkbox"]').prop('checked', false);
+            } else {
+                $(this).find('input[type="checkbox"]').prop('checked', true);
+            }
+        });
+    });
+
+    $(document).on('click', '[data-share-resource]', function () {
+        var id = $(this).data('share-resource');
+        $('#share_resource_id').val(String(id));
+        $('html, body').animate({ scrollTop: $('#libraryShareForm').offset().top - 80 }, 300);
+    });
+
     $('.teacher-library-search-tag').on('click', function () {
         var tag = $(this).data('library-tag');
         $('.teacher-library-search-tag').removeClass('is-active');
@@ -155,9 +256,5 @@
         $('.teacher-library-result').each(function () {
             $(this).toggle(!q || $(this).text().toLowerCase().indexOf(q) !== -1);
         });
-    });
-
-    $('.teacher-library-tab').on('click', function () {
-        $(this).addClass('is-active').siblings().removeClass('is-active');
     });
 })(jQuery);

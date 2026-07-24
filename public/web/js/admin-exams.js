@@ -1,43 +1,39 @@
 (function ($) {
     'use strict';
 
-    var messages = window.examsMessages || { saved: 'Saved (preview mode).' };
-
-    function showToast(text) {
-        var $container = $('#examsToastContainer');
-        if (!$container.length) return;
-        var id = 'examsToast' + Date.now();
-        $container.append(
-            '<div id="' + id + '" class="toast align-items-center text-bg-dark border-0" role="alert">' +
-            '<div class="d-flex"><div class="toast-body">' + text + '</div>' +
-            '<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>'
-        );
-        var toast = bootstrap.Toast.getOrCreateInstance(document.getElementById(id));
-        toast.show();
-    }
-
-    $('[data-exams-save]').on('click', function (e) {
-        e.preventDefault();
-        showToast(messages.saved);
-    });
-
-    $('[data-exams-upload]').on('click', function () {
+    $('[data-exams-upload]').on('click', function (e) {
+        if ($(e.target).is('input[type="file"]')) {
+            return;
+        }
         $(this).find('input[type="file"]').trigger('click');
     });
 
-    $('[data-exams-import]').on('click', function (e) {
-        e.preventDefault();
-        showToast(messages.imported || messages.saved);
-    });
-
-    $('[data-exams-generate]').on('click', function (e) {
-        e.preventDefault();
-        showToast(messages.generated || messages.saved);
-    });
-
-    $('[data-exams-delete]').on('click', function () {
-        if (window.confirm(messages.confirm_delete || 'Delete this record?')) {
-            $(this).closest('tr').fadeOut(200, function () { $(this).remove(); });
+    $('[data-exams-upload] input[type="file"]').on('change', function () {
+        var name = this.files && this.files[0] ? this.files[0].name : '';
+        var $hint = $('#examImportFileName');
+        if ($hint.length && name) {
+            $hint.text(name);
         }
     });
+
+    // Exam report: keep Print URL in sync with current filters without waiting for submit
+    function syncExamReportPrintLink() {
+        var $btn = $('#examReportPrintBtn');
+        if (! $btn.length) {
+            return;
+        }
+        var base = $btn.attr('href').split('?')[0];
+        var params = [];
+        var studentId = $('#examReportStudent').val();
+        var examId = $('#examReportExam').val();
+        if (studentId) {
+            params.push('student_id=' + encodeURIComponent(studentId));
+        }
+        if (examId) {
+            params.push('exam_id=' + encodeURIComponent(examId));
+        }
+        $btn.attr('href', params.length ? (base + '?' + params.join('&')) : base);
+    }
+
+    $('#examReportStudent, #examReportExam').on('change', syncExamReportPrintLink);
 })(jQuery);

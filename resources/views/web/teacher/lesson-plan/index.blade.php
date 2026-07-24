@@ -6,16 +6,16 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page">
-        <div class="d-flex justify-content-end admin-reveal mb-3">
+    <div class="teacher-module-page school-module-page">
+        <div class="d-flex justify-content-end school-reveal mb-3">
             <a href="{{ route('teacher.timetable.index') }}" class="btn btn-outline-secondary btn-sm me-2"><i class="fa-solid fa-calendar-days me-1"></i>{{ __('teacher.timetable.title') }}</a>
             @include('web.components.button', ['href' => route('teacher.lesson-plan.create'), 'text' => __('teacher.lesson_plan.add_plan'), 'icon' => 'fa-plus', 'variant' => 'navy'])
         </div>
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="60">
+        <div class="students-panel card card--flat school-reveal" data-delay="60">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table">
+                    <table class="table table-hover mb-0 school-table">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.lesson_plan.topic') }}</th>

@@ -14,6 +14,16 @@ class TeacherAuth
             return redirect()->route('teacher.login');
         }
 
+        $teacher = auth('teacher')->user();
+
+        if (! $teacher?->school_id || ($teacher->status ?? 'active') !== 'active') {
+            auth('teacher')->logout();
+
+            return redirect()
+                ->route('teacher.login')
+                ->withErrors(['email' => __('auth.failed')]);
+        }
+
         return $next($request);
     }
 }

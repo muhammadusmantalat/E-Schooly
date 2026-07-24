@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page">
-        <div class="d-flex flex-wrap justify-content-end gap-2 admin-reveal mb-3">
+    <div class="teacher-module-page school-module-page students-page">
+        <div class="d-flex flex-wrap justify-content-end gap-2 school-reveal mb-3">
             <button type="button" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-download me-1"></i>{{ __('teacher.result.export') }}</button>
             @include('web.components.button', ['href' => route('teacher.result.create'), 'text' => __('teacher.result.add_result'), 'icon' => 'fa-plus', 'variant' => 'navy'])
         </div>
@@ -20,9 +20,9 @@
             ];
         @endphp
 
-        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'admin-reveal mb-4'])
+        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'school-reveal mb-4'])
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="80">
+        <div class="students-panel card card--flat school-reveal" data-delay="80">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
                     <table class="table table-hover mb-0">

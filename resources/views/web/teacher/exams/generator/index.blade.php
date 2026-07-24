@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="exams-module-page admin-module-page students-page teacher-module-page">
-        <div class="exams-module-page__top admin-reveal">
+    <div class="exams-module-page school-module-page students-page teacher-module-page">
+        <div class="exams-module-page__top school-reveal">
             @include('web.components.button', [
                 'href' => route('teacher.exams.generator.create'),
                 'text' => __('teacher.exams.generator.add_btn'),
@@ -16,12 +16,13 @@
             ])
         </div>
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="60">
+        <div class="students-panel card card--flat school-reveal" data-delay="60">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table">
+                    <table class="table table-hover mb-0 school-table">
                         <thead>
                             <tr>
+                                <th>{{ __('teacher.exams.common.exam_name') }}</th>
                                 <th>{{ __('teacher.exams.common.class') }}</th>
                                 <th>{{ __('teacher.exams.common.subject') }}</th>
                                 <th class="text-end">{{ __('teacher.students.table.actions') }}</th>
@@ -30,13 +31,13 @@
                         <tbody>
                             @foreach ($papers as $paper)
                                 <tr>
-                                    <td class="fw-semibold">{{ $paper['class'] }}</td>
+                                    <td class="fw-semibold">{{ $paper['title'] }}</td>
+                                    <td>{{ $paper['class'] }}</td>
                                     <td>{{ $paper['subject'] }}</td>
                                     <td class="text-end">
-                                        <div class="exams-table-actions">
-                                            <button type="button" class="exams-table-actions__btn"><i class="fa-solid fa-eye"></i></button>
-                                            <button type="button" class="exams-table-actions__btn"><i class="fa-solid fa-download"></i></button>
-                                        </div>
+                                        @include('web.school.exams.partials.table-actions', [
+                                            'deleteUrl' => route('teacher.exams.generator.destroy', $paper['id']),
+                                        ])
                                     </td>
                                 </tr>
                             @endforeach

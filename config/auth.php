@@ -12,13 +12,17 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'admin' => [
+        'school' => [
             'driver' => 'session',
             'provider' => 'admins',
         ],
         'teacher' => [
             'driver' => 'session',
             'provider' => 'teachers',
+        ],
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'platform_admins',
         ],
     ],
 
@@ -34,6 +38,10 @@ return [
         'teachers' => [
             'driver' => 'eloquent',
             'model' => App\Models\Teacher::class,
+        ],
+        'platform_admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\PlatformAdmin::class,
         ],
     ],
 
@@ -52,6 +60,12 @@ return [
         ],
         'teachers' => [
             'provider' => 'teachers',
+            'table' => 'password_reset_tokens',
+            'expire' => 15,
+            'throttle' => 60,
+        ],
+        'platform_admins' => [
+            'provider' => 'platform_admins',
             'table' => 'password_reset_tokens',
             'expire' => 15,
             'throttle' => 60,

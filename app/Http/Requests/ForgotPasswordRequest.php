@@ -15,7 +15,7 @@ class ForgotPasswordRequest extends FormRequest
     {
         return [
             'email' => ['required', 'email'],
-            'role' => ['required', 'in:admin,teacher'],
+            'role' => ['required', 'in:school,teacher'],
         ];
     }
 }

@@ -19,13 +19,13 @@
         ];
     @endphp
 
-    <div class="timetable-module-page admin-module-page students-page teacher-module-page">
-        <div class="alert alert-info admin-reveal mb-3 py-2 small"><i class="fa-solid fa-eye me-1"></i>{{ __('teacher.timetable.view_only') }}</div>
+    <div class="timetable-module-page school-module-page students-page teacher-module-page">
+        <div class="alert alert-info school-reveal mb-3 py-2 small"><i class="fa-solid fa-eye me-1"></i>{{ __('teacher.timetable.view_only') }}</div>
 
-        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'admin-reveal mb-3'])
+        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'school-reveal mb-3'])
         @include('web.teacher.timetable.partials.view-tabs', ['tabs' => $viewTabs, 'active' => 'daily'])
 
-        <div class="timetable-filter-bar admin-reveal mb-3">
+        <div class="timetable-filter-bar school-reveal mb-3">
             <div class="row g-3 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label">{{ __('teacher.timetable.select_day') }}</label>
@@ -38,7 +38,7 @@
             </div>
         </div>
 
-        <div class="timetable-form-card admin-reveal">
+        <div class="timetable-form-card school-reveal">
             <h5 class="mb-3">{{ __('teacher.timetable.today_schedule') }} — {{ $currentDay }}</h5>
             @foreach ($entries as $entry)
                 <div class="timetable-daily-item timetable-daily-item--{{ $entry['tone'] }}">

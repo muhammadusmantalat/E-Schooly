@@ -195,24 +195,37 @@
 }
 
 .ledger-donut {
-    width: 140px;
-    height: 140px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
-    background: conic-gradient(#16A34A 0 40%, #F59E0B 40% 70%, #3B82F6 70% 100%);
     display: grid;
     place-items: center;
     margin: 12px 0 16px;
     position: relative;
 }
 
-.ledger-donut::before {
-    content: '';
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: #fff;
+.ledger-donut__svg {
     position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
+
+.ledger-donut__track {
+    fill: none;
+    stroke: #E2E8F0;
+    stroke-width: 18;
+}
+
+.ledger-donut__seg {
+    fill: none;
+    stroke-width: 18;
+    stroke-linecap: butt;
+}
+
+.ledger-donut__seg--profit { stroke: #16A34A; }
+.ledger-donut__seg--expense { stroke: #F59E0B; }
+.ledger-donut__seg--income { stroke: #3B82F6; }
 
 .ledger-donut__center {
     position: relative;
@@ -220,12 +233,15 @@
     font-size: 0.75rem;
     color: #64748B;
     line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
 }
 
 .ledger-donut__center strong {
     display: block;
-    font-size: 1.125rem;
+    font-size: 1.05rem;
     color: #0F172A;
+    margin-top: 2px;
 }
 
 .ledger-donut-legend {
@@ -294,20 +310,145 @@
 }
 
 .ledger-area-chart {
-    height: 120px;
+    height: 148px;
     border-radius: 12px;
-    background: linear-gradient(180deg, rgba(239, 68, 68, 0.15) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, transparent 100%);
     position: relative;
     overflow: hidden;
+    padding-bottom: 22px;
 }
 
 .ledger-area-chart--blue {
-    background: linear-gradient(180deg, rgba(37, 99, 235, 0.15) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(37, 99, 235, 0.12) 0%, transparent 100%);
 }
 
 .ledger-area-chart svg {
     width: 100%;
-    height: 100%;
+    height: calc(100% - 18px);
+    display: block;
+}
+
+.ledger-area-chart__fill {
+    vector-effect: non-scaling-stroke;
+    transition: d 0.4s ease;
+}
+
+.ledger-area-chart__months {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+/* Dotted line charts (ERP style) — driven by monthly ledger totals */
+.ledger-dot-chart {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    min-height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #EEF2F7;
+    position: relative;
+    overflow: visible;
+    padding: 12px 12px 10px;
+}
+
+.ledger-dot-chart__y {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0 26px;
+    font-size: 0.68rem;
+    color: #94A3B8;
+    text-align: right;
+    min-width: 2.6rem;
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.ledger-dot-chart__main {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.ledger-dot-chart svg {
+    width: 100%;
+    height: 140px;
+    display: block;
+    overflow: visible;
+}
+
+.ledger-dot-chart__line {
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+}
+
+.ledger-dot-chart.is-drawn .ledger-dot-chart__line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ledger-dot-chart__line--red { stroke: #EF4444; }
+.ledger-dot-chart__line--blue { stroke: #2563EB; }
+
+.ledger-dot-chart__point {
+    fill: #fff;
+    stroke-width: 2.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.4);
+    cursor: pointer;
+}
+
+.ledger-dot-chart.is-drawn .ledger-dot-chart__point {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ledger-dot-chart__point--red { stroke: #EF4444; }
+.ledger-dot-chart__point--blue { stroke: #2563EB; }
+
+.ledger-dot-chart__months {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0 0;
+    font-size: 0.68rem;
+    color: #94A3B8;
+    font-weight: 600;
+}
+
+.ledger-dot-chart__tooltip {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    background: #0F172A;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transform: translate(-50%, -120%);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+.ledger-chart-card__year-row {
+    margin-top: 4px;
+}
+
+.ledger-year-select {
+    width: auto;
+    min-width: 88px;
+    display: inline-block;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #475569;
 }
 
 /* Finance month progress */
@@ -522,6 +663,17 @@
     font-size: 0.75rem;
     font-weight: 600;
     background: #FFF7ED;
+}
+
+.fees-badge--paid {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid #86EFAC;
+    color: #15803D;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #F0FDF4;
 }
 
 .fees-badge--unpaid {

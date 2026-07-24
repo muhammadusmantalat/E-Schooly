@@ -6,7 +6,7 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page admin-reveal">
+    <div class="teacher-module-page school-module-page students-page school-reveal">
         <div class="students-panel card card--flat">
             <div class="card-header bg-transparent border-0 px-4 pt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <h5 class="mb-0">{{ __('teacher.classes.title') }}</h5>
@@ -17,7 +17,7 @@
             </div>
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table" id="teacherClassesTable">
+                    <table class="table table-hover mb-0 school-table" id="teacherClassesTable">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.classes.class') }}</th>
@@ -30,7 +30,7 @@
                         </thead>
                         <tbody>
                             @foreach ($classes as $class)
-                                <tr class="admin-table__row" style="--row-index: {{ $loop->index }};">
+                                <tr class="school-table__row" style="--row-index: {{ $loop->index }};">
                                     <td class="fw-semibold">{{ $class['class'] }}</td>
                                     <td>{{ $class['section'] }}</td>
                                     <td>{{ $class['students'] }}</td>

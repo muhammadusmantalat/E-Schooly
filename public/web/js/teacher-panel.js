@@ -25,34 +25,43 @@
         });
     }
 
-    $(document).on('click', '.teacher-subnav__link', function (e) {
-        var href = $(this).attr('href');
-        if (!href || href === '#') {
-            e.preventDefault();
-            $(this).addClass('is-active').siblings('.teacher-subnav__link').removeClass('is-active');
-            showToast(MSG.tabSwitched || 'Tab switched (preview mode).');
+    // Tabs with data-teacher-tab: switch panels without preview toast
+    $(document).on('click', '.teacher-subnav__link[data-teacher-tab]', function (e) {
+        e.preventDefault();
+        var tab = $(this).data('teacher-tab');
+        $(this).addClass('is-active').siblings('.teacher-subnav__link').removeClass('is-active');
+        $('[data-teacher-panel]').addClass('d-none');
+        $('[data-teacher-panel="' + tab + '"]').removeClass('d-none');
+        if (window.history && window.history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.set('tab', tab);
+            window.history.replaceState({}, '', url.toString());
         }
     });
 
     $(document).on('click', '.teacher-module-page .btn:has(.fa-download), .teacher-module-page .btn:has(.fa-file-export)', function (e) {
-        if ($(this).closest('form').length || $(this).attr('href')) return;
+        if ($(this).closest('form').length || $(this).attr('href') || $(this).is('[data-bs-toggle]') || $(this).data('skipPreview') !== undefined) return;
         e.preventDefault();
         showToast(MSG.exported || 'Export started (preview mode).');
     });
 
     $(document).on('click', '.teacher-module-page .btn:has(.fa-filter)', function (e) {
-        if ($(this).closest('form').length) return;
+        if ($(this).closest('form').length || $(this).attr('href') || $(this).data('skipPreview') !== undefined) return;
         e.preventDefault();
         showToast(MSG.filtered || 'Filters applied (preview mode).');
     });
 
     $(document).on('click', '.teacher-module-page .btn-outline-danger, .teacher-module-page .btn:has(.fa-trash)', function (e) {
-        if ($(this).closest('form').length || $(this).data('diary-publish') !== undefined || $(this).is('[data-teacher-delete]')) return;
+        if ($(this).closest('form').length || $(this).data('diary-publish') !== undefined || $(this).is('[data-teacher-delete]') || $(this).is('[data-delete-confirm]')) return;
         e.preventDefault();
         showToast(MSG.deleted || 'Item removed (preview mode).');
     });
 
+    // Only catch inert ellipsis buttons (not Bootstrap dropdowns)
     $(document).on('click', '.teacher-module-page .btn:has(.fa-ellipsis-vertical)', function (e) {
+        if ($(this).is('[data-bs-toggle="dropdown"]') || $(this).closest('.dropdown').length) {
+            return;
+        }
         e.preventDefault();
         showToast(MSG.actionMenu || 'More actions coming soon (preview mode).');
     });
@@ -61,37 +70,11 @@
         showToast(MSG.country || 'Country settings (preview mode).');
     });
 
-    $(document).on('click', '.app-header--dashboard .dropdown-item:not(.dropdown-item-text)', function () {
-        var $item = $(this);
-        if ($item.is('span') || $item.attr('href') || $item.closest('form').length) return;
-        showToast(MSG.saved || 'Updated (preview mode).');
-    });
-
-    $(document).on('click', '#resultDetailModal .btn-dark', function () {
-        window.location.href = '/teacher/result/create';
-    });
-
-    $(document).on('click', '#resultDetailModal .btn-danger', function () {
-        showToast(MSG.pdfDownload || MSG.exported || 'PDF download started (preview mode).');
-    });
-
-    $(document).on('click', '.teacher-module-page .btn-outline-secondary.btn-sm', function () {
-        var text = ($(this).text() || '').toLowerCase();
-        if (text.indexOf('prev') !== -1 || text.indexOf('next') !== -1) {
-            showToast(MSG.pagination || 'Pagination (preview mode).');
-        }
-    });
-
-    $(document).on('click', 'a[href="#"]', function (e) {
-        if ($(this).hasClass('teacher-subnav__link') || $(this).hasClass('teacher-session-filter') || $(this).hasClass('teacher-quick-action')) {
-            e.preventDefault();
-            if ($(this).hasClass('teacher-quick-action')) {
-                showToast(MSG.saved || 'Action completed (preview mode).');
-            }
-        }
-    });
-
     $(function () {
         initHeaderDropdowns();
+        var tab = new URLSearchParams(window.location.search).get('tab');
+        if (tab) {
+            $('.teacher-subnav__link[data-teacher-tab="' + tab + '"]').trigger('click');
+        }
     });
 })(jQuery);

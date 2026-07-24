@@ -7,10 +7,14 @@
 @endpush
 
 @section('content')
-    <div class="exams-module-page admin-module-page students-page teacher-module-page">
-        <div class="d-flex flex-wrap justify-content-end gap-2 admin-reveal mb-3">
-            <button type="button" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-download me-1"></i>{{ __('teacher.exams.results.export') }}</button>
-            @include('web.components.button', ['href' => '#', 'text' => __('teacher.exams.results.add_result'), 'icon' => 'fa-plus', 'variant' => 'navy'])
+    <div class="exams-module-page school-module-page students-page teacher-module-page">
+        <div class="d-flex flex-wrap justify-content-end gap-2 school-reveal mb-3">
+            <a href="{{ route('teacher.exams.results.export') }}" class="btn btn-outline-secondary btn-sm" data-skip-preview>
+                <i class="fa-solid fa-download me-1"></i>{{ __('teacher.exams.results.export') }}
+            </a>
+            <button type="button" class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#recordResultModal">
+                <i class="fa-solid fa-plus me-1"></i>{{ __('teacher.exams.results.add_result') }}
+            </button>
         </div>
 
         @php
@@ -21,12 +25,12 @@
             ];
         @endphp
 
-        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'admin-reveal mb-4'])
+        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'school-reveal mb-4'])
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="80">
+        <div class="students-panel card card--flat school-reveal" data-delay="80">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table">
+                    <table class="table table-hover mb-0 school-table">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.students.table.name') }}</th>
@@ -35,11 +39,10 @@
                                 <th>{{ __('teacher.exams.results.marks') }}</th>
                                 <th>{{ __('teacher.exams.results.grade') }}</th>
                                 <th>{{ __('teacher.exams.common.status') }}</th>
-                                <th class="text-end">{{ __('teacher.students.table.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($results as $row)
+                            @forelse ($results as $row)
                                 <tr>
                                     <td class="fw-semibold">{{ $row['name'] }}</td>
                                     <td>{{ $row['class'] }}</td>
@@ -47,18 +50,24 @@
                                     <td>{{ $row['obtained'] }} / {{ $row['total'] }}</td>
                                     <td><span class="teacher-grade-{{ strtolower(str_replace('+', 'p', $row['grade'])) }}">{{ $row['grade'] }}</span></td>
                                     <td><span class="exams-status-badge exams-status-badge--{{ $row['status'] }}">{{ __('teacher.exams.status.' . $row['status']) }}</span></td>
-                                    <td class="text-end">@include('web.admin.exams.partials.table-actions')</td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr><td colspan="6" class="text-center text-muted py-4">{{ __('teacher.dashboard.no_data') ?? 'No results found.' }}</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
-    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="examsToastContainer" aria-live="polite"></div>
-@endsection
 
-@push('scripts')
-    <script src="{{ asset('web/js/admin-exams.js') }}?v={{ @filemtime(public_path('web/js/admin-exams.js')) ?: time() }}"></script>
-@endpush
+    @include('web.components.modal', [
+        'id' => 'recordResultModal',
+        'title' => __('teacher.exams.results.add_result'),
+        'body' => view('web.teacher.exams.results._record-form', [
+            'exams' => $exams ?? [],
+            'students' => $students ?? [],
+        ])->render(),
+        'footer' => '<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">' . e(__('common.buttons.cancel')) . '</button><button type="submit" class="btn btn-navy" form="recordResultForm">' . e(__('common.buttons.save')) . '</button>',
+    ])
+@endsection

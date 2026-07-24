@@ -6,7 +6,7 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page admin-reveal">
+    <div class="teacher-module-page school-module-page students-page school-reveal">
         <div class="students-panel card card--flat">
             <div class="card-header bg-transparent border-0 px-4 pt-4 d-flex justify-content-between">
                 <div>
@@ -24,7 +24,7 @@
                                 <th>{{ __('teacher.exams.subject') }}</th>
                                 <th>{{ __('teacher.exams.class') }}</th>
                                 <th>{{ __('teacher.exams.date') }}</th>
-                                <th>{{ __('admin.table.status') }}</th>
+                                <th>{{ __('school.table.status') }}</th>
                             </tr>
                         </thead>
                         <tbody>

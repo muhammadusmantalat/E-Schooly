@@ -6,117 +6,167 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page">
-        <div class="d-flex flex-wrap justify-content-end gap-2 admin-reveal mb-3">
+    <div class="teacher-module-page school-module-page students-page">
+        @if (session('success'))
+            <div class="alert alert-success school-reveal">{{ session('success') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="alert alert-danger school-reveal">{{ session('error') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="alert alert-danger school-reveal">
+                <ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+            </div>
+        @endif
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 school-reveal mb-3">
+            <form method="GET" action="{{ route('teacher.diary.index') }}" class="d-flex flex-wrap gap-2 align-items-end" id="diaryFilterForm">
+                <div>
+                    <label class="form-label small mb-1" for="diaryFilterClass">{{ __('teacher.diary.filter_class') }}</label>
+                    <select class="form-select form-select-sm" id="diaryFilterClass" name="school_class_id">
+                        <option value="">{{ __('teacher.diary.select_class') }}</option>
+                        @foreach ($schoolClasses as $class)
+                            <option value="{{ $class->id }}" @selected((string) ($filters['school_class_id'] ?? '') === (string) $class->id)>{{ $class->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label small mb-1" for="diaryFilterSection">{{ __('teacher.diary.filter_section') }}</label>
+                    <select class="form-select form-select-sm" id="diaryFilterSection" name="section_id">
+                        <option value="">{{ __('teacher.diary.select_section') }}</option>
+                        @foreach ($sectionsByClassId as $classId => $sections)
+                            @foreach ($sections as $section)
+                                <option value="{{ $section['id'] }}" data-class-id="{{ $classId }}" @selected((string) ($filters['section_id'] ?? '') === (string) $section['id'])>{{ $section['name'] }}</option>
+                            @endforeach
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label small mb-1" for="diaryFilterDate">{{ __('teacher.diary.diary_date') }}</label>
+                    <input type="date" class="form-control form-control-sm" id="diaryFilterDate" name="diary_date" value="{{ $filters['diary_date'] ?? '' }}">
+                </div>
+                <div>
+                    <label class="form-label small mb-1" for="diaryFilterQ">{{ __('teacher.digital_library.search') }}</label>
+                    <input type="search" class="form-control form-control-sm" id="diaryFilterQ" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="{{ __('teacher.diary.content') }}">
+                </div>
+                <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-filter me-1"></i>{{ __('teacher.dashboard.filter') }}</button>
+                <a href="{{ route('teacher.diary.index') }}" class="btn btn-sm btn-link text-muted" id="diaryClearFilters">{{ __('teacher.diary.clear_filters') }}</a>
+            </form>
+
             <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#assignDiaryModal">
                 <i class="fa-solid fa-plus me-1"></i>{{ __('teacher.diary.add_diary') }}
             </button>
         </div>
 
-        <div class="teacher-diary-filters card card--flat admin-reveal mb-4">
-            <div class="card__body">
-                <div class="row g-3 align-items-end">
-                    <div class="col-md-3">
-                        <label class="form-label">{{ __('teacher.classes.class') }}</label>
-                        <select class="form-select" id="diaryFilterClass">
-                            <option value="">{{ __('teacher.diary.filter_class') }}</option>
-                            <option>Class One</option>
-                            <option>Class Two</option>
-                        </select>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label">{{ __('teacher.diary.section') }}</label>
-                        <select class="form-select" id="diaryFilterSection">
-                            <option value="">{{ __('teacher.diary.filter_section') }}</option>
-                            <option>A</option>
-                            <option>B</option>
-                        </select>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label">{{ __('teacher.diary.date') }}</label>
-                        <input type="date" class="form-control" id="diaryFilterDate" value="2025-11-20">
-                    </div>
-                    <div class="col-md-3">
-                        <button type="button" class="btn btn-outline-primary w-100" id="diaryClearFilters">{{ __('teacher.diary.clear_filters') }}</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="students-panel card card--flat admin-reveal" data-delay="80">
+        <div class="students-panel card card--flat school-reveal" data-delay="80">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0" id="diaryTable">
+                    <table class="table table-hover mb-0 school-table" id="diaryTable">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.classes.class') }}</th>
                                 <th>{{ __('teacher.diary.section') }}</th>
                                 <th>{{ __('teacher.diary.diary_date') }}</th>
                                 <th>{{ __('teacher.diary.last_edit_by') }}</th>
+                                <th>{{ __('teacher.diary.status') }}</th>
+                                <th class="text-end">{{ __('teacher.students.table.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($entries as $row)
+                            @forelse ($entries as $row)
                                 <tr class="teacher-diary-row" data-href="{{ route('teacher.diary.show', $row['id']) }}" style="cursor:pointer">
                                     <td class="fw-semibold">{{ $row['class'] }}</td>
                                     <td><span class="teacher-section-badge">{{ $row['section'] }}</span></td>
                                     <td>{{ $row['date'] }}</td>
                                     <td><span class="teacher-diary-editor">{{ $row['edited_by'] }}</span></td>
+                                    <td>
+                                        <span class="badge text-bg-{{ $row['status'] === 'published' ? 'success' : 'warning' }}">
+                                            {{ $row['status'] === 'published' ? __('teacher.diary.send') : __('teacher.diary.status_draft') }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end" onclick="event.stopPropagation()">
+                                        <a href="{{ route('teacher.diary.show', $row['id']) }}" class="btn btn-sm btn-light" title="{{ __('common.buttons.view') }}"><i class="fa-regular fa-eye"></i></a>
+                                        @if (!empty($row['can_manage']))
+                                            <button type="button"
+                                                class="btn btn-sm btn-light text-danger"
+                                                data-delete-confirm
+                                                data-delete-url="{{ route('teacher.diary.destroy', $row['id']) }}"
+                                                title="{{ __('common.buttons.delete') }}">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        @endif
+                                    </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">{{ __('teacher.diary.no_entries') }}</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
-    <div class="toast-container" id="teacherToastContainer" aria-live="polite"></div>
 @endsection
 
 @push('modals')
-    @include('web.components.modal', [
-        'id' => 'assignDiaryModal',
-        'title' => __('teacher.diary.assign_title'),
-        'size' => 'lg',
-        'body' => '
-            <div class="row g-3 mb-3">
-                <div class="col-md-6">
-                    <label class="form-label">' . e(__('teacher.classes.class')) . '</label>
-                    <select class="form-select"><option>' . e(__('teacher.diary.select_class')) . '</option><option>Class One</option></select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label">' . e(__('teacher.diary.section')) . '</label>
-                    <select class="form-select"><option>' . e(__('teacher.diary.select_section')) . '</option><option>A</option></select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label">' . e(__('teacher.diary.date_of_diary')) . '</label>
-                    <input type="date" class="form-control" value="2025-11-29">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label">' . e(__('teacher.diary.upload_optional')) . '</label>
-                    <label class="teacher-diary-upload-btn">
-                        <i class="fa-solid fa-upload me-1"></i>' . e(__('teacher.diary.upload_optional')) . '
-                        <input type="file" class="d-none">
-                    </label>
-                </div>
+    <div class="modal fade" id="assignDiaryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form method="POST" action="{{ route('teacher.diary.store') }}" id="assignDiaryForm" enctype="multipart/form-data">
+                    @csrf
+                    <input type="hidden" name="publish" value="1">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ __('teacher.diary.assign_title') }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="diary_school_class_id">{{ __('teacher.classes.class') }}</label>
+                                <select class="form-select" id="diary_school_class_id" name="school_class_id" required data-diary-class-select data-section-target="#diary_section_id">
+                                    <option value="">{{ __('teacher.diary.select_class') }}</option>
+                                    @foreach ($schoolClasses as $class)
+                                        <option value="{{ $class->id }}" @selected(old('school_class_id') == $class->id)>{{ $class->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="diary_section_id">{{ __('teacher.diary.section') }}</label>
+                                <select class="form-select" id="diary_section_id" name="section_id" data-diary-section-select>
+                                    <option value="">{{ __('teacher.diary.select_section') }}</option>
+                                    @foreach ($sectionsByClassId as $classId => $sections)
+                                        @foreach ($sections as $section)
+                                            <option value="{{ $section['id'] }}" data-class-id="{{ $classId }}" @selected(old('section_id') == $section['id'])>{{ $section['name'] }}</option>
+                                        @endforeach
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="diary_date">{{ __('teacher.diary.date_of_diary') }}</label>
+                                <input type="date" class="form-control" id="diary_date" name="diary_date" value="{{ old('diary_date', now()->toDateString()) }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="diary_title">{{ __('teacher.diary.title_label') }}</label>
+                                <input type="text" class="form-control" id="diary_title" name="title" value="{{ old('title') }}" placeholder="{{ __('teacher.diary.default_title') }}">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="diary_attachment">{{ __('teacher.diary.upload_optional') }}</label>
+                                <input type="file" class="form-control" id="diary_attachment" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp">
+                            </div>
+                        </div>
+                        <label class="form-label fw-semibold" for="diary_body">{{ __('teacher.diary.content') }}</label>
+                        <textarea class="form-control" id="diary_body" name="body" rows="6" required placeholder="{{ __('teacher.diary.sample_content') }}">{{ old('body') }}</textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">{{ __('teacher.lesson_plan.cancel') }}</button>
+                        <button type="submit" class="btn btn-dark" data-diary-publish>{{ __('teacher.diary.publish') }}</button>
+                    </div>
+                </form>
             </div>
-            <label class="form-label fw-semibold">' . e(__('teacher.diary.content')) . '</label>
-            <div class="teacher-rich-editor">
-                <div class="teacher-rich-editor__toolbar">
-                    <button type="button" class="teacher-rich-editor__btn" data-cmd="bold"><i class="fa-solid fa-bold"></i></button>
-                    <button type="button" class="teacher-rich-editor__btn" data-cmd="italic"><i class="fa-solid fa-italic"></i></button>
-                    <button type="button" class="teacher-rich-editor__btn" data-cmd="underline"><i class="fa-solid fa-underline"></i></button>
-                    <button type="button" class="teacher-rich-editor__btn" data-cmd="insertUnorderedList"><i class="fa-solid fa-list-ul"></i></button>
-                    <button type="button" class="teacher-rich-editor__btn" data-cmd="insertOrderedList"><i class="fa-solid fa-list-ol"></i></button>
-                </div>
-                <div class="teacher-rich-editor__area" contenteditable="true">' . e(__('teacher.diary.sample_content')) . '</div>
-            </div>
-        ',
-        'footer' => '
-            <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">' . e(__('teacher.lesson_plan.cancel')) . '</button>
-            <button type="button" class="btn btn-dark" data-diary-publish>' . e(__('teacher.diary.publish')) . '</button>
-        ',
-    ])
+        </div>
+    </div>
 @endpush
 
 @push('scripts')

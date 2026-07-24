@@ -1,47 +1,30 @@
 @php
     $currentLocale = app()->getLocale();
     $locales = ['en', 'ur', 'fa'];
-    $planLabel = $currentPlan ?? __('admin.subscription.plan');
+    $adminUser = auth('admin')->user();
+    $adminName = $adminUser?->name ?? 'Admin';
+    $adminEmail = $adminUser?->email ?? '';
+    $nameParts = preg_split('/\s+/', trim($adminName)) ?: [];
+    $adminInitials = strtoupper(
+        mb_substr($nameParts[0] ?? 'A', 0, 1).
+        mb_substr($nameParts[1] ?? ($nameParts[0] ?? 'A'), 0, 1)
+    );
 @endphp
 
 <header class="app-header app-header--dashboard">
     <div class="dash-header__group dash-header__group--left">
-        @if (empty($hideSidebar))
-            <button type="button" class="sidebar-toggle dash-header__toggle d-lg-none" id="sidebarToggle" aria-label="{{ __('common.buttons.menu') }}">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        @endif
+        <button type="button" class="sidebar-toggle dash-header__toggle d-lg-none" id="sidebarToggle" aria-label="{{ __('common.buttons.menu') }}">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
         <a href="{{ route('admin.dashboard') }}" class="dash-header__brand">
-            eSchool
+            eSchool Admin
         </a>
 
         <span class="dash-header__plan">
-            <i class="fa-solid fa-crown" aria-hidden="true"></i>
-            {{ $planLabel }}
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            {{ __('admin.panel.subtitle') }}
         </span>
-
-        @if (!empty($branch))
-            <span class="dash-header__plan dash-header__plan--branch">{{ $branch->name }}</span>
-        @endif
-
-        <div class="dropdown">
-            <button class="dash-header__year dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="fa-regular fa-calendar"></i>
-                <span>{{ $currentAcademicYear ?? __('admin.header.academic_year') }}</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-                @forelse ($academicYears as $year)
-                    <li>
-                        <span class="dropdown-item {{ ($currentAcademicYear ?? null) === $year ? 'active' : '' }}">
-                            {{ $year }}
-                        </span>
-                    </li>
-                @empty
-                    <li><span class="dropdown-item-text text-muted">{{ __('admin.sessions.no_sessions') }}</span></li>
-                @endforelse
-            </ul>
-        </div>
     </div>
 
     <div class="dash-header__group dash-header__group--center">
@@ -57,55 +40,60 @@
     </div>
 
     <div class="dash-header__group dash-header__group--right">
-        <a href="{{ route('admin.chat.index') }}" class="dash-header__ai">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>{{ __('common.header.ai_chat') }}</span>
+        <a href="{{ route('home') }}" class="dash-header__ai" target="_blank" rel="noopener">
+            <i class="fa-solid fa-globe"></i>
+            <span>Website</span>
         </a>
 
-        <button type="button" class="dash-header__icon" title="{{ __('common.header.country') }}">
-            <span class="dash-header__flag" aria-hidden="true"></span>
-        </button>
-
-        <a href="{{ route('admin.chat.index') }}" class="dash-header__icon" title="{{ __('admin.menu.chat') }}">
-            <i class="fa-regular fa-comment"></i>
-        </a>
-
-        <div class="dropdown">
-            <button class="dash-header__icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('common.header.notifications') }}">
-                <i class="fa-regular fa-bell"></i>
+        <div class="dropdown admin-profile-dropdown">
+            <button class="admin-profile-trigger"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside"
+                    aria-expanded="false"
+                    title="{{ __('common.header.profile') }}">
+                <span class="admin-profile-trigger__avatar" aria-hidden="true">{{ $adminInitials }}</span>
+                <span class="admin-profile-trigger__meta d-none d-md-flex">
+                    <span class="admin-profile-trigger__name">{{ $adminName }}</span>
+                    <span class="admin-profile-trigger__role">{{ __('admin.panel.subtitle') }}</span>
+                </span>
+                <i class="fa-solid fa-chevron-down admin-profile-trigger__chevron d-none d-md-inline"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end notification-dropdown">
-                <li class="dropdown-header">{{ __('common.header.notifications') }}</li>
-                <li><hr class="dropdown-divider"></li>
-                <li><span class="dropdown-item-text text-muted">{{ __('common.header.no_notifications') }}</span></li>
-            </ul>
-        </div>
 
-        <div class="dropdown">
-            <button class="dash-header__icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('common.header.profile') }}">
-                <i class="fa-regular fa-user"></i>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                    <a class="dropdown-item" href="{{ route('admin.settings.index') }}">
-                        <i class="fa-solid fa-user me-2"></i>{{ __('common.header.profile') }}
+            <div class="dropdown-menu dropdown-menu-end admin-profile-menu">
+                <div class="admin-profile-menu__head">
+                    <span class="admin-profile-menu__avatar">{{ $adminInitials }}</span>
+                    <div class="admin-profile-menu__info">
+                        <strong class="admin-profile-menu__name">{{ $adminName }}</strong>
+                        <span class="admin-profile-menu__email">{{ $adminEmail }}</span>
+                        <span class="admin-profile-menu__badge">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            {{ __('admin.panel.subtitle') }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="admin-profile-menu__body">
+                    <a href="{{ route('admin.dashboard') }}" class="admin-profile-menu__link">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>{{ __('admin.menu.dashboard') }}</span>
                     </a>
-                </li>
-                <li>
-                    <a class="dropdown-item" href="{{ route('admin.settings.index') }}">
-                        <i class="fa-solid fa-gear me-2"></i>{{ __('common.header.settings') }}
+                    <a href="{{ route('home') }}" class="admin-profile-menu__link" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>View Website</span>
                     </a>
-                </li>
-                <li><hr class="dropdown-divider"></li>
-                <li>
+                </div>
+
+                <div class="admin-profile-menu__foot">
                     <form action="{{ route('admin.logout') }}" method="POST">
                         @csrf
-                        <button type="submit" class="dropdown-item text-danger">
-                            <i class="fa-solid fa-right-from-bracket me-2"></i>{{ __('common.buttons.logout') }}
+                        <button type="submit" class="admin-profile-menu__logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>{{ __('common.buttons.logout') }}</span>
                         </button>
                     </form>
-                </li>
-            </ul>
+                </div>
+            </div>
         </div>
     </div>
 </header>

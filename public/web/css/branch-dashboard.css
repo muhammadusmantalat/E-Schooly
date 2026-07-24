@@ -8,7 +8,7 @@
     max-width: 100%;
 }
 
-.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.branch-dashboard) {
+.school-panel:not(.school-panel--no-sidebar) .app-content:has(.branch-dashboard) {
     background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
 }
 
@@ -535,14 +535,83 @@
 .school-dash__fee-badge--amber { background: rgba(245,158,11,.12); color: #B45309; }
 .school-dash__fee-badge--orange { background: rgba(249,115,22,.12); color: #C2410C; }
 
+/* Dotted line charts (ERP-style) */
+.school-dash__dot-chart {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    min-height: 200px;
+}
+.school-dash__dot-chart-y {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0 28px;
+    font-size: 0.7rem;
+    color: #94A3B8;
+    text-align: right;
+    min-width: 2.5rem;
+    flex-shrink: 0;
+}
+.school-dash__dot-chart-main {
+    flex: 1;
+    min-width: 0;
+}
+.school-dash__dot-svg {
+    width: 100%;
+    height: 160px;
+    display: block;
+    overflow: visible;
+}
+.school-dash__dot-line {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+}
+.school-dash__dot-line--blue { stroke: #2563EB; }
+.school-dash__dot-line--green { stroke: #22C55E; }
+.school-dash__dot-line.is-drawn {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.school-dash__dot-point {
+    fill: #fff;
+    stroke-width: 2.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.4);
+}
+.school-dash__dot-point--blue { stroke: #2563EB; }
+.school-dash__dot-point--green { stroke: #22C55E; }
+.school-dash__dot-chart.is-drawn .school-dash__dot-point {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.school-dash__dot-chart.is-drawn .school-dash__dot-point:nth-child(1) { transition-delay: 0.15s; }
+.school-dash__dot-chart.is-drawn .school-dash__dot-point:nth-child(2) { transition-delay: 0.25s; }
+.school-dash__dot-chart.is-drawn .school-dash__dot-point:nth-child(3) { transition-delay: 0.35s; }
+.school-dash__dot-chart.is-drawn .school-dash__dot-point:nth-child(4) { transition-delay: 0.45s; }
+.school-dash__dot-chart.is-drawn .school-dash__dot-point:nth-child(5) { transition-delay: 0.55s; }
+.school-dash__dot-chart.is-drawn .school-dash__dot-point:nth-child(6) { transition-delay: 0.65s; }
+.school-dash__dot-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px 0;
+    font-size: 0.75rem;
+    color: #94A3B8;
+}
+
+/* Legacy area chart hooks (kept for safety) */
 .school-dash__area-chart { position: relative; height: 200px; }
 .school-dash__area-svg { width: 100%; height: 170px; }
-.school-dash__area-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 800; stroke-dashoffset: 800; }
+.school-dash__area-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .school-dash__area-line--blue { stroke: #2563EB; }
 .school-dash__area-line--green { stroke: #22C55E; }
-.school-dash__area-line.is-drawn { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1); }
-.school-dash__area-fill { opacity: 0; transform-origin: bottom; transform: scaleY(0); transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
-.school-dash__area-fill.is-visible { opacity: 1; transform: scaleY(1); }
 .school-dash__area-labels { display: flex; justify-content: space-between; padding: 0 4px; font-size: 0.75rem; color: #94A3B8; }
 
 /* Donut */
@@ -636,15 +705,32 @@
 .school-dash__analytics-icon--rose { background: rgba(244,63,94,.12); color: #E11D48; }
 
 .school-dash__sparkline { height: 60px; }
-.school-dash__sparkline-svg { width: 100%; height: 100%; }
-.school-dash__sparkline-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; }
-.school-dash__sparkline-area { opacity: 0; transition: opacity 0.8s ease 0.3s; }
-.school-dash__sparkline--blue .school-dash__sparkline-line { stroke: #2563EB; }
-.school-dash__sparkline--blue .school-dash__sparkline-area { fill: rgba(37,99,235,.15); }
-.school-dash__sparkline--rose .school-dash__sparkline-line { stroke: #F43F5E; }
-.school-dash__sparkline--rose .school-dash__sparkline-area { fill: rgba(244,63,94,.15); }
-.school-dash__sparkline.is-animated .school-dash__sparkline-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s ease; }
-.school-dash__sparkline.is-animated .school-dash__sparkline-area { opacity: 1; }
+.school-dash__sparkline-svg { width: 100%; height: 100%; overflow: visible; }
+.school-dash__sparkline-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+}
+.school-dash__sparkline-dot {
+    fill: #fff;
+    stroke-width: 2;
+    opacity: 0;
+}
+.school-dash__sparkline--blue .school-dash__sparkline-line,
+.school-dash__sparkline--blue .school-dash__sparkline-dot { stroke: #2563EB; }
+.school-dash__sparkline--rose .school-dash__sparkline-line,
+.school-dash__sparkline--rose .school-dash__sparkline-dot { stroke: #F43F5E; }
+.school-dash__sparkline.is-animated .school-dash__sparkline-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.4s ease;
+}
+.school-dash__sparkline.is-animated .school-dash__sparkline-dot {
+    opacity: 1;
+    transition: opacity 0.35s ease 0.6s;
+}
 
 /* Action cards */
 .school-dash__action-card {
@@ -777,10 +863,10 @@
 .school-dash__hero-stats strong { font-size: 1.0625rem; color: #FFFFFF; font-weight: 700; }
 
 /* Override theme-light heading/paragraph colors inside hero cards */
-.admin-panel.theme-light .school-dash__hero h3.school-dash__hero-name,
-.admin-panel.theme-light .school-dash__hero p.school-dash__hero-meta,
-.admin-panel.theme-light .school-dash__hero .school-dash__hero-stats small,
-.admin-panel.theme-light .school-dash__hero .school-dash__hero-stats strong,
+.school-panel.theme-light .school-dash__hero h3.school-dash__hero-name,
+.school-panel.theme-light .school-dash__hero p.school-dash__hero-meta,
+.school-panel.theme-light .school-dash__hero .school-dash__hero-stats small,
+.school-panel.theme-light .school-dash__hero .school-dash__hero-stats strong,
 [data-theme="light"] .school-dash__hero h3.school-dash__hero-name,
 [data-theme="light"] .school-dash__hero p.school-dash__hero-meta,
 [data-theme="light"] .school-dash__hero .school-dash__hero-stats small,

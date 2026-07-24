@@ -8,7 +8,7 @@ class StoreBranchRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth('admin')->check();
+        return auth('school')->check();
     }
 
     public function rules(): array

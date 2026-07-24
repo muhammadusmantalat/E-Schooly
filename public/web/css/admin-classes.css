@@ -17,7 +17,7 @@
 }
 
 .students-table__action--danger {
-    color: #DC2626;
+    /* styled globally via .table-action--delete */
 }
 
 .reorganize-modal__title-row {

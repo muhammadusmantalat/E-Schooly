@@ -1,7 +1,7 @@
 /* Exam Management — admin & teacher modules */
 
-.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.exams-module-page),
-.admin-panel:not(.admin-panel--no-sidebar) .app-content:has(.exams-form-page) {
+.school-panel:not(.school-panel--no-sidebar) .app-content:has(.exams-module-page),
+.school-panel:not(.school-panel--no-sidebar) .app-content:has(.exams-form-page) {
     background: linear-gradient(165deg, #EEF2FF 0%, #F4F7FE 38%, #F8FAFC 100%);
 }
 
@@ -172,6 +172,11 @@
 .exams-status-badge--pass {
     background: rgba(22, 163, 74, 0.1);
     color: #16A34A;
+}
+
+.exams-status-badge--fail {
+    background: rgba(220, 38, 38, 0.1);
+    color: #DC2626;
 }
 
 .exams-status-badge--pending,

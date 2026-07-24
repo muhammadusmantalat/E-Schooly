@@ -1,3 +1,6 @@
+/**
+ * Student form — photo/docs preview only (normal form submit, no AJAX)
+ */
 (function ($) {
     'use strict';
 
@@ -6,7 +9,6 @@
 
         init: function () {
             if (!$('#studentForm').length) return;
-
             this.photoPreview();
             this.documents();
         },
@@ -15,17 +17,16 @@
             var $input = $('#photoInput');
             var $preview = $('#photoPreview');
             var $wrap = $('.student-form__photo');
+            var $placeholder = $('#photoPlaceholder');
 
             $input.on('change', function () {
                 var file = this.files && this.files[0];
-                if (!file) {
-                    $preview.attr('src', '').prop('hidden', true);
-                    $wrap.removeClass('has-preview');
-                    return;
-                }
+                if (!file) return;
 
                 if (!file.type.match(/^image\//)) {
-                    alert('Please select a valid image file.');
+                    if (window.showAppToast) {
+                        window.showAppToast('danger', 'Error', 'Please select a valid image file.');
+                    }
                     $input.val('');
                     return;
                 }
@@ -33,6 +34,7 @@
                 var reader = new FileReader();
                 reader.onload = function (e) {
                     $preview.attr('src', e.target.result).prop('hidden', false);
+                    $placeholder.prop('hidden', true);
                     $wrap.addClass('has-preview');
                 };
                 reader.readAsDataURL(file);
@@ -66,8 +68,6 @@
                 if (file) {
                     $label.addClass('has-file').find('span').text(file.name);
                     $(this).closest('.student-form__doc-upload').find('[data-remove-doc]').prop('hidden', false);
-                } else {
-                    $label.removeClass('has-file').find('span').text('Upload Document (Optional)');
                 }
             });
 

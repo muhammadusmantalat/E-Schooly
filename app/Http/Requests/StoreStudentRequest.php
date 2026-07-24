@@ -9,12 +9,12 @@ class StoreStudentRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth('admin')->check();
+        return auth('school')->check();
     }
 
     public function rules(): array
     {
-        $schoolId = auth('admin')->user()->school_id;
+        $schoolId = auth('school')->user()->school_id;
 
         return [
             'name' => ['required', 'string', 'max:255'],
@@ -53,16 +53,16 @@ class StoreStudentRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'name' => __('admin.students.name'),
-            'roll_no' => __('admin.students.roll_no'),
-            'class' => __('admin.table.class'),
-            'date_of_birth' => __('admin.students.dob'),
-            'religion' => __('admin.students.religion'),
-            'gender' => __('admin.students.gender'),
-            'fee_starts_from' => __('admin.students.fee_starts_from'),
-            'cnic' => __('admin.students.cnic'),
-            'guardian_name' => __('admin.students.guardian'),
-            'photo' => __('admin.students.photo'),
+            'name' => __('school.students.name'),
+            'roll_no' => __('school.students.roll_no'),
+            'class' => __('school.table.class'),
+            'date_of_birth' => __('school.students.dob'),
+            'religion' => __('school.students.religion'),
+            'gender' => __('school.students.gender'),
+            'fee_starts_from' => __('school.students.fee_starts_from'),
+            'cnic' => __('school.students.cnic'),
+            'guardian_name' => __('school.students.guardian'),
+            'photo' => __('school.students.photo'),
         ];
     }
 }

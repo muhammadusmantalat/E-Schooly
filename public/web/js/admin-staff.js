@@ -1,5 +1,5 @@
 /**
- * eSchooly — Staff list (search + tabs)
+ * eSchooly — Staff list tabs + search (DataTables-aware)
  */
 (function ($) {
     'use strict';
@@ -7,16 +7,45 @@
     var $table = $('#staffTable');
     if (!$table.length) return;
 
-    var $rows = $table.find('tbody tr[data-search]');
-    var activeTab = 'teachers';
+    var activeTab = 'all';
+    var filterRegistered = false;
 
-    function filterRows() {
+    function ensureFilter() {
+        if (filterRegistered) return;
+        $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+            if (!settings.nTable || settings.nTable.id !== 'staffTable') {
+                return true;
+            }
+            var row = settings.aoData[dataIndex] && settings.aoData[dataIndex].nTr;
+            if (!row) return true;
+            var role = String($(row).attr('data-staff-role') || '').toLowerCase();
+            if (activeTab === 'teachers') {
+                return role === 'teacher';
+            }
+            if (activeTab === 'other') {
+                return role !== 'teacher';
+            }
+            return true;
+        });
+        filterRegistered = true;
+    }
+
+    function redraw() {
+        var api = window.PanelDataTables ? window.PanelDataTables.get($table) : null;
+        if (api) {
+            ensureFilter();
+            api.draw();
+            return;
+        }
+        // Fallback before DT ready
         var q = ($('#staffSearch').val() || '').toLowerCase().trim();
-        $rows.each(function () {
+        $table.find('tbody tr[data-search]').each(function () {
             var $row = $(this);
-            var role = $row.data('staff-role');
-            var tabMatch = activeTab === 'teachers' ? role === 'teacher' : role !== 'teacher';
-            var searchMatch = !q || String($row.data('search')).indexOf(q) !== -1;
+            var role = String($row.attr('data-staff-role') || '').toLowerCase();
+            var tabMatch = activeTab === 'all'
+                || (activeTab === 'teachers' && role === 'teacher')
+                || (activeTab === 'other' && role !== 'teacher');
+            var searchMatch = !q || String($row.attr('data-search') || '').indexOf(q) !== -1;
             $row.toggle(tabMatch && searchMatch);
         });
     }
@@ -25,9 +54,10 @@
         $('[data-staff-tab]').removeClass('is-active').attr('aria-selected', 'false');
         $(this).addClass('is-active').attr('aria-selected', 'true');
         activeTab = $(this).data('staff-tab');
-        filterRows();
+        redraw();
     });
 
-    $('#staffSearch').on('input', filterRows);
-    filterRows();
+    $(function () {
+        setTimeout(redraw, 0);
+    });
 })(jQuery);

@@ -13,11 +13,6 @@
         setTimeout(function () { $t.fadeOut(300, function () { $(this).remove(); }); }, 4000);
     }
 
-    function closeModal(id) {
-        var el = document.getElementById(id);
-        if (el && window.bootstrap) bootstrap.Modal.getOrCreateInstance(el).hide();
-    }
-
     function filterRows() {
         var q = ($('#ledgerSearch').val() || '').toLowerCase().trim();
         $('#ledgerTable tbody tr').each(function () {
@@ -37,31 +32,85 @@
 
     $('#ledgerSearch').on('input', filterRows);
 
-    function appendRow(type, amount, reason) {
-        var now = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        var row = '<tr data-ledger-type="' + type + '" data-search="' + (now + ' ' + amount + ' eschool ' + reason).toLowerCase() + '">' +
-            '<td>' + now + '</td><td class="fw-semibold">' + amount + ' AFN</td><td>eSchool</td>' +
-            '<td><span class="ledger-payment-badge">Cash</span></td>' +
-            '<td><span class="ledger-type--' + type + '">' + (type === 'incoming' ? 'Incoming' : 'Outgoing') + '</span></td>' +
-            '<td>' + reason + '</td><td>No Document</td><td class="text-end"><button type="button" class="students-table__action"><i class="fa-solid fa-ellipsis-vertical"></i></button></td></tr>';
-        $('#ledgerTable tbody').prepend(row);
+    function formatAmount(value) {
+        var n = Number(value) || 0;
+        return n.toLocaleString(undefined, { maximumFractionDigits: 0 });
     }
 
-    $('#recordIncomeConfirm').on('click', function () {
-        var amt = parseFloat($('#incomeAmount').val()) || 0;
-        if (!amt) return $('#incomeAmount').focus();
-        appendRow('incoming', amt, $('#incomeReason').val() || 'Income');
-        closeModal('recordIncomeModal');
-        $('#incomeAmount, #incomeReason').val('');
-        toast('Ledger', msgs.saved);
+    function initYearlyCharts() {
+        $('[data-ledger-chart]').each(function () {
+            var $chart = $(this);
+            var currency = $chart.data('currency') || '';
+            var $tooltip = $chart.find('.ledger-dot-chart__tooltip');
+
+            // Stagger point animation delays from DB point count
+            $chart.find('.ledger-dot-chart__point').each(function (i) {
+                this.style.transitionDelay = (0.12 + (i * 0.07)) + 's';
+            });
+
+            requestAnimationFrame(function () {
+                $chart.addClass('is-drawn');
+            });
+
+            $chart.on('mouseenter', '.ledger-dot-chart__point', function (e) {
+                var el = e.currentTarget;
+                var label = el.getAttribute('data-label') || '';
+                var value = el.getAttribute('data-value') || '0';
+                var svg = el.ownerSVGElement;
+                if (!svg) return;
+
+                var rect = el.getBoundingClientRect();
+                var host = $chart[0].getBoundingClientRect();
+                $tooltip
+                    .text(label + ': ' + formatAmount(value) + (currency ? ' ' + currency : ''))
+                    .prop('hidden', false)
+                    .css({
+                        left: (rect.left - host.left + rect.width / 2) + 'px',
+                        top: (rect.top - host.top) + 'px'
+                    });
+            });
+
+            $chart.on('mouseleave', '.ledger-dot-chart__point', function () {
+                $tooltip.prop('hidden', true);
+            });
+        });
+    }
+
+    // Keep year selects in sync when either changes
+    $('.ledger-year-select').on('change', function () {
+        var year = $(this).val();
+        $('.ledger-year-select').not(this).val(year);
     });
 
-    $('#recordExpenseConfirm').on('click', function () {
-        var amt = parseFloat($('#expenseAmount').val()) || 0;
-        if (!amt) return $('#expenseAmount').focus();
-        appendRow('outgoing', amt, $('#expenseReason').val() || 'Expense');
-        closeModal('recordExpenseModal');
-        $('#expenseAmount, #expenseReason').val('');
-        toast('Ledger', msgs.saved);
+    if (window.ledgerFlash) {
+        toast('Ledger', window.ledgerFlash);
+    }
+
+    $(document).on('click', '[data-ledger-view]', function () {
+        var $btn = $(this);
+        var $modal = $('#viewLedgerModal');
+        $modal.find('[data-field="date"]').text($btn.data('date') || '—');
+        $modal.find('[data-field="amount"]').text($btn.data('amount') || '—');
+        $modal.find('[data-field="created_by"]').text($btn.data('created-by') || '—');
+        $modal.find('[data-field="payment_type"]').text($btn.data('payment-type') || '—');
+        $modal.find('[data-field="type"]').text($btn.data('type') || '—');
+        $modal.find('[data-field="reason"]').text($btn.data('reason') || '—');
+        $modal.find('[data-field="document"]').text($btn.data('document') || '—');
+        $modal.find('[data-field="note"]').text($btn.data('note') || '—');
+        bootstrap.Modal.getOrCreateInstance($modal[0]).show();
     });
+
+    $(document).on('click', '[data-ledger-edit]', function () {
+        var $btn = $(this);
+        var $form = $('#editLedgerForm');
+        $form.attr('action', $btn.data('update-url'));
+        $('#editLedgerType').val($btn.data('type') || 'incoming');
+        $('#editLedgerAmount').val($btn.data('amount') || '');
+        $('#editLedgerReason').val($btn.data('reason') || '');
+        $('#editLedgerPayment').val($btn.data('payment-type') || 'cash');
+        $('#editLedgerNote').val($btn.data('note') || '');
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('editLedgerModal')).show();
+    });
+
+    initYearlyCharts();
 })(jQuery);

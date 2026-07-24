@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page">
-        <div class="teacher-welcome admin-reveal">
+    <div class="teacher-module-page school-module-page students-page">
+        <div class="teacher-welcome school-reveal">
             <div>
                 <h2 class="teacher-welcome__title">{{ __('teacher.dashboard.welcome', ['name' => $teacher['name']]) }}</h2>
                 <p class="teacher-welcome__subtitle">{{ $teacher['class_label'] }}</p>
@@ -29,22 +29,22 @@
             ];
         @endphp
 
-        @include('web.components.students-stat-cards', ['cards' => $statCards, 'class' => 'admin-reveal'])
+        @include('web.components.students-stat-cards', ['cards' => $statCards, 'class' => 'school-reveal'])
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="80">
+        <div class="students-panel card card--flat school-reveal" data-delay="80">
             <div class="students-panel__head">
                 <div>
                     <h3 class="students-panel__title">{{ __('teacher.dashboard.class_students') }}</h3>
-                    <p class="text-muted small mb-0">{{ __('teacher.dashboard.showing_students', ['count' => 5, 'total' => 248]) }}</p>
+                    <p class="text-muted small mb-0">{{ __('teacher.dashboard.showing_students', ['count' => $studentsShown ?? $students->count(), 'total' => $studentsTotal ?? $stats['total_students']]) }}</p>
                 </div>
                 <div class="d-flex gap-2">
-                    <button type="button" class="students-toolbar__btn" title="{{ __('teacher.dashboard.filter') }}"><i class="fa-solid fa-filter"></i></button>
-                    <button type="button" class="students-toolbar__btn" title="{{ __('teacher.dashboard.export') }}"><i class="fa-solid fa-download"></i></button>
+                    <a href="{{ route('teacher.students.index') }}" class="students-toolbar__btn" title="{{ __('teacher.dashboard.filter') }}" data-skip-preview><i class="fa-solid fa-filter"></i></a>
+                    <a href="{{ route('teacher.students.index', ['export' => 1]) }}" class="students-toolbar__btn" title="{{ __('teacher.dashboard.export') }}" data-skip-preview><i class="fa-solid fa-download"></i></a>
                 </div>
             </div>
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table">
+                    <table class="table table-hover mb-0 school-table">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.students.table.name') }}</th>
@@ -56,7 +56,7 @@
                         </thead>
                         <tbody>
                             @foreach ($students as $student)
-                                <tr class="admin-table__row" style="--row-index: {{ $loop->index }};">
+                                <tr class="school-table__row" style="--row-index: {{ $loop->index }};">
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
                                             <span class="students-table__avatar">{{ strtoupper(substr($student['name'], 0, 1)) }}</span>
@@ -82,27 +82,38 @@
                                         </span>
                                     </td>
                                     <td class="text-end">
-                                        <button type="button" class="btn btn-sm btn-light"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        <div class="dropdown d-inline-block">
+                                            <button type="button" class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('teacher.students.table.actions') }}">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('teacher.students.index', ['q' => $student['name']]) }}">
+                                                        <i class="fa-solid fa-user me-2"></i>{{ __('common.buttons.view') }}
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('teacher.attendance.index', ['search' => $student['name']]) }}">
+                                                        <i class="fa-solid fa-clipboard-user me-2"></i>{{ __('teacher.menu.attendance') }}
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('teacher.exams.report.index', ['student_id' => $student['id']]) }}">
+                                                        <i class="fa-solid fa-chart-simple me-2"></i>{{ __('teacher.exams.report.title') }}
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('teacher.diary.index', ['student_id' => $student['id']]) }}">
+                                                        <i class="fa-solid fa-book me-2"></i>{{ __('teacher.menu.diary') }}
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
-                </div>
-                <div class="d-flex justify-content-between align-items-center px-4 py-3 border-top">
-                    <span class="text-muted small">{{ __('teacher.dashboard.page_of', ['current' => 1, 'total' => 50]) }}</span>
-                    <div class="d-flex gap-2">
-                        @include('web.components.button', [
-                            'text' => __('teacher.dashboard.prev'),
-                            'variant' => 'outline',
-                            'class' => 'btn-sm',
-                        ])
-                        @include('web.components.button', [
-                            'text' => __('teacher.dashboard.next'),
-                            'variant' => 'outline',
-                            'class' => 'btn-sm',
-                        ])
-                    </div>
                 </div>
             </div>
         </div>

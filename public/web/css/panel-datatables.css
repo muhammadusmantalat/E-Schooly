@@ -1,0 +1,204 @@
+/* Panel DataTables — match reference: info left, pagination right, 10/page */
+
+.panel-dt-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid #e8edf3;
+    background: #fff;
+}
+
+.dataTables_wrapper .dataTables_info {
+    padding: 0;
+    color: #64748b;
+    font-size: 0.875rem;
+    float: none !important;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    padding: 0;
+    float: none !important;
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: right;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    margin: 0 !important;
+    padding: 0 0.7rem !important;
+    border: 1px solid #dbe3ee !important;
+    border-radius: 0.45rem !important;
+    background: #fff !important;
+    color: #1e293b !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.previous,
+.dataTables_wrapper .dataTables_paginate .paginate_button.next {
+    min-width: 4.75rem;
+    padding: 0 0.9rem !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled):not(.current) {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: #0b1f3a !important;
+    border-color: #0b1f3a !important;
+    color: #fff !important;
+    cursor: default !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    pointer-events: none;
+}
+
+.dataTables_wrapper .dataTables_paginate .ellipsis {
+    padding: 0 0.35rem;
+    color: #94a3b8;
+}
+
+/* Soften default DataTables chrome so panel tables keep their look */
+table.dataTable {
+    border-collapse: collapse !important;
+}
+
+table.dataTable thead th,
+table.dataTable thead td {
+    border-bottom: 0 !important;
+}
+
+table.dataTable.no-footer {
+    border-bottom: 0 !important;
+}
+
+table.dataTable tbody td {
+    vertical-align: middle;
+}
+
+div.dataTables_wrapper div.dataTables_filter {
+    display: none;
+}
+
+/* Hide legacy fake pagination blocks (DataTables owns paging now) */
+.transport-pagination,
+.exams-pagination,
+.exam-pagination,
+.students-fake-pagination,
+.panel-fake-pagination {
+    display: none !important;
+}
+
+/* Keep table layout stable inside wrappers */
+.table-wrapper .dataTables_wrapper {
+    width: 100%;
+}
+
+.table-wrapper .dataTables_scroll {
+    width: 100%;
+}
+
+.dataTables_wrapper .table {
+    margin-bottom: 0 !important;
+    width: 100% !important;
+}
+
+/* Sr. No. column */
+th.panel-dt-sr,
+td.panel-dt-sr {
+    width: 4.25rem;
+    min-width: 3.5rem;
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+/* Sort arrows on every sortable header (visible on dark navy thead) */
+table.dataTable thead > tr > th.sorting,
+table.dataTable thead > tr > th.sorting_asc,
+table.dataTable thead > tr > th.sorting_desc {
+    cursor: pointer;
+    padding-right: 1.6rem !important;
+    position: relative;
+    background-image: none !important;
+}
+
+table.dataTable thead > tr > th.sorting:after,
+table.dataTable thead > tr > th.sorting_asc:after,
+table.dataTable thead > tr > th.sorting_desc:after {
+    position: absolute;
+    right: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.65rem;
+    line-height: 1;
+    opacity: 0.95;
+    color: inherit;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+table.dataTable thead > tr > th.sorting:after {
+    content: "\f0dc"; /* sort */
+    opacity: 0.55;
+}
+
+table.dataTable thead > tr > th.sorting_asc:after {
+    content: "\f0de"; /* sort-up */
+    opacity: 1;
+}
+
+table.dataTable thead > tr > th.sorting_desc:after {
+    content: "\f0dd"; /* sort-down */
+    opacity: 1;
+}
+
+table.dataTable thead > tr > th.sorting_disabled,
+table.dataTable thead > tr > th.panel-dt-sr {
+    cursor: default;
+    background-image: none !important;
+}
+
+table.dataTable thead > tr > th.sorting_disabled:after,
+table.dataTable thead > tr > th.panel-dt-sr:after {
+    content: none !important;
+}
+
+@media (max-width: 767.98px) {
+    .panel-dt-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        justify-content: center;
+        width: 100%;
+    }
+}

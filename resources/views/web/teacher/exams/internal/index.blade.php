@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="exams-module-page admin-module-page students-page teacher-module-page">
-        <div class="exams-module-page__top admin-reveal">
+    <div class="exams-module-page school-module-page students-page teacher-module-page">
+        <div class="exams-module-page__top school-reveal">
             @include('web.components.button', [
                 'href' => route('teacher.exams.internal.create'),
                 'text' => __('teacher.exams.internal.add_btn'),
@@ -16,10 +16,10 @@
             ])
         </div>
 
-        <div class="students-panel card card--flat admin-reveal" data-delay="60">
+        <div class="students-panel card card--flat school-reveal" data-delay="60">
             <div class="card__body p-0">
                 <div class="table-wrapper border-0">
-                    <table class="table table-hover mb-0 admin-table">
+                    <table class="table table-hover mb-0 school-table">
                         <thead>
                             <tr>
                                 <th>{{ __('teacher.exams.common.exam_name') }}</th>
@@ -40,7 +40,11 @@
                                     <td>{{ $exam['subject'] }}</td>
                                     <td>{{ $exam['date'] }}</td>
                                     <td><span class="exams-status-badge exams-status-badge--{{ str_replace('_', '-', $exam['status']) }}">{{ __('teacher.exams.status.' . $exam['status']) }}</span></td>
-                                    <td class="text-end">@include('web.admin.exams.partials.table-actions')</td>
+                                    <td class="text-end">
+                                        @include('web.school.exams.partials.table-actions', [
+                                            'deleteUrl' => route('teacher.exams.internal.destroy', $exam['id']),
+                                        ])
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

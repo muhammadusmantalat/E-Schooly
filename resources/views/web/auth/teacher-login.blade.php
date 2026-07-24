@@ -16,25 +16,13 @@
         <h2 class="login-panel__title">{{ __('auth.login.title') }}</h2>
         <p class="login-panel__subtitle">{{ __('auth.login.subtitle_panel') }}</p>
 
-        @if (session('status'))
-            <div class="login-alert login-alert--success">{{ session('status') }}</div>
-        @endif
-
-        @if ($errors->any())
-            <div class="login-alert login-alert--error">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
-
         <form method="POST" action="{{ route('teacher.login.submit') }}" class="login-form">
             @csrf
 
             <div class="login-role">
                 <span class="login-role__label">{{ __('auth.login.signing_in_as') }}</span>
                 <div class="login-role__toggle">
-                    <a href="{{ route('admin.login') }}" class="login-role__btn">
+                    <a href="{{ route('school.login') }}" class="login-role__btn">
                         <i class="fa-solid fa-shield-halved"></i>
                         {{ __('auth.login.school_admin') }}
                     </a>

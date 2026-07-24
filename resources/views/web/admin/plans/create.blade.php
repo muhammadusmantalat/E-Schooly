@@ -1,0 +1,14 @@
+@extends('web.layouts.admin')
+
+@push('styles')
+    <link href="{{ asset('web/css/admin-student-form.css') }}?v={{ @filemtime(public_path('web/css/admin-student-form.css')) ?: time() }}" rel="stylesheet">
+@endpush
+
+@section('content')
+    <div class="student-form-page">
+        <form method="POST" action="{{ route('admin.plans.store') }}" class="student-form school-module-page">
+            @csrf
+            @include('web.admin.plans._form', ['plan' => null])
+        </form>
+    </div>
+@endsection

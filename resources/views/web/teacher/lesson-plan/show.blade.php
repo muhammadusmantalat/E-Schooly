@@ -6,8 +6,8 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page">
-        <div class="teacher-plan-detail admin-reveal">
+    <div class="teacher-module-page school-module-page">
+        <div class="teacher-plan-detail school-reveal">
             <div class="teacher-plan-detail__head">
                 <div>
                     <h2 class="h4 mb-1">{{ $plan['topic'] }}</h2>

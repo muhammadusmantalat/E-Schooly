@@ -14,6 +14,16 @@
 
     $('#feesSearch, #feeClassFilter').on('input change', filterFees);
 
+    $('#feesPrintListBtn').on('click', function (e) {
+        e.preventDefault();
+        var href = $('#feesTable tbody tr:visible a.students-table__action[href*="invoice/print"]').first().attr('href');
+        if (href) {
+            window.open(href, '_blank', 'noopener');
+            return;
+        }
+        window.print();
+    });
+
     var feeStatus = 'all';
     $('#feeFamiliesSearch').on('input', function () {
         var q = ($(this).val() || '').toLowerCase().trim();

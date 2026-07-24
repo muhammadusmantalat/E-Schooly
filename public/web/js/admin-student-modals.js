@@ -186,7 +186,7 @@
                 : '<span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">Pending</span>';
             var now = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
             $tbody.append(
-                '<tr class="admin-table__row">' +
+                '<tr class="school-table__row">' +
                 '<td class="fw-semibold">' + parseInt(amount, 10).toLocaleString() + ' ' + this.currency + '</td>' +
                 '<td>' + reason + '</td>' +
                 '<td>' + this.adminName + '</td>' +
@@ -204,7 +204,7 @@
             $tbody.find('.student-detail__empty').closest('tr').remove();
             var now = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
             $tbody.append(
-                '<tr class="admin-table__row"><td class="fw-semibold">' + name + '</td><td>' + now + '</td>' +
+                '<tr class="school-table__row"><td class="fw-semibold">' + name + '</td><td>' + now + '</td>' +
                 '<td><div class="student-detail__row-actions">' +
                 '<button type="button" class="student-detail__row-btn"><i class="fa-solid fa-eye"></i></button>' +
                 '<button type="button" class="student-detail__row-btn student-detail__row-btn--danger"><i class="fa-solid fa-trash"></i></button>' +
@@ -217,7 +217,7 @@
             $tbody.find('.student-detail__empty').closest('tr').remove();
             var now = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
             $tbody.append(
-                '<tr class="admin-table__row"><td class="fw-semibold">' + name + '</td><td>' + now + '</td>' +
+                '<tr class="school-table__row"><td class="fw-semibold">' + name + '</td><td>' + now + '</td>' +
                 '<td><div class="student-detail__row-actions">' +
                 '<button type="button" class="student-detail__row-btn"><i class="fa-solid fa-eye"></i></button>' +
                 '<button type="button" class="student-detail__row-btn student-detail__row-btn--danger"><i class="fa-solid fa-trash"></i></button>' +
@@ -230,7 +230,7 @@
             $tbody.find('.student-detail__empty').closest('tr').remove();
             var now = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
             $tbody.append(
-                '<tr class="admin-table__row"><td>' + action + '</td><td>' + this.adminName + '</td><td>' + now + '</td></tr>'
+                '<tr class="school-table__row"><td>' + action + '</td><td>' + this.adminName + '</td><td>' + now + '</td></tr>'
             );
         }
     };

@@ -38,6 +38,13 @@ return [
         'show_less' => 'Show Less',
     ],
 
+    'toasts' => [
+        'success' => 'Success',
+        'error' => 'Error',
+        'warning' => 'Warning',
+        'info' => 'Info',
+    ],
+
     'status' => [
         'active' => 'Active',
         'inactive' => 'Inactive',
@@ -108,6 +115,8 @@ return [
         'updated' => 'Record updated successfully.',
         'error' => 'Something went wrong. Please try again.',
         'confirm_delete' => 'Are you sure you want to delete this record?',
+        'confirmation' => 'Confirmation',
+        'delete_warning' => 'This action cannot be undone.',
         'no_results' => 'No results found.',
         'loading' => 'Loading...',
     ],

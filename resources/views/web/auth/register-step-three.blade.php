@@ -145,14 +145,13 @@
 
                 <div class="register-stripe-card__secure">
                     <i class="fa-solid fa-lock"></i>
-                    <span>{{ __('auth.register.stripe_secured_note') }}</span>
+                    <span>Payment gateway coming soon — click below to finish registration without payment.</span>
                 </div>
 
                 <button type="submit" class="btn register-stripe-pay btn-magnetic">
                     <span class="btn-shimmer"></span>
-                    <i class="fa-solid fa-lock"></i>
-                    {{ __('auth.register.pay_securely_stripe') }}
-                    <i class="fa-solid fa-lock"></i>
+                    <i class="fa-solid fa-check"></i>
+                    Complete Registration
                 </button>
             </form>
         @endif
@@ -165,7 +164,7 @@
                 <strong>{{ __('auth.register.payment_success_title') }}</strong>
                 <p>{{ __('auth.register.payment_success_desc') }}</p>
             </div>
-            <a href="{{ route('admin.login') }}" class="btn register-success-card__btn">
+            <a href="{{ route('school.dashboard') }}" class="btn register-success-card__btn">
                 {{ __('auth.register.go_to_dashboard') }}
                 <i class="fa-solid fa-arrow-right"></i>
             </a>

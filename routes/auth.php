@@ -11,15 +11,20 @@ Route::post('register/country', [RegisterController::class, 'storeStepTwo'])->na
 Route::get('register/payment', [RegisterController::class, 'stepThree'])->name('register.step-three');
 Route::post('register/payment', [RegisterController::class, 'complete'])->name('register.complete');
 
-Route::get('{guard}/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])
-    ->where('guard', 'admin|teacher')
-    ->name('password.request');
-Route::post('{guard}/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])
-    ->where('guard', 'admin|teacher')
-    ->name('password.email');
-Route::get('{guard}/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
-    ->where('guard', 'admin|teacher')
-    ->name('password.reset');
-Route::post('{guard}/reset-password', [ForgotPasswordController::class, 'resetPassword'])
-    ->where('guard', 'admin|teacher')
-    ->name('password.update');
+Route::middleware('throttle:6,1')->group(function () {
+    Route::get('{guard}/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])
+        ->where('guard', 'school|teacher|admin')
+        ->name('password.request');
+
+    Route::post('{guard}/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])
+        ->where('guard', 'school|teacher|admin')
+        ->name('password.email');
+
+    Route::get('{guard}/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
+        ->where('guard', 'school|teacher|admin')
+        ->name('password.reset');
+
+    Route::post('{guard}/reset-password', [ForgotPasswordController::class, 'resetPassword'])
+        ->where('guard', 'school|teacher|admin')
+        ->name('password.update');
+});

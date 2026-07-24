@@ -8,7 +8,7 @@ class UpdateSchoolProfileRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth('admin')->check();
+        return auth('school')->check();
     }
 
     public function rules(): array
@@ -18,6 +18,7 @@ class UpdateSchoolProfileRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'address' => ['nullable', 'string', 'max:500'],
+            'logo' => ['nullable', 'image', 'max:2048'],
         ];
     }
 }

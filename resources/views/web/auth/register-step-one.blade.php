@@ -14,14 +14,6 @@
         <h2 class="register-form-card__title">{{ __('auth.register.create_account_title') }}</h2>
         <p class="register-form-card__subtitle">{{ __('auth.register.create_account_subtitle') }}</p>
 
-        @if ($errors->any())
-            <div class="register-alert">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
-
         <form method="POST" action="{{ route('register.step-one.store') }}" id="register-step-one-form" class="register-form">
             @csrf
             <input type="hidden" name="password_confirmation" id="password_confirmation_mirror" value="{{ old('password_confirmation') }}">
@@ -102,7 +94,7 @@
 
         <p class="register-form-card__footer">
             {{ __('auth.register.already_have_account') }}
-            <a href="{{ route('admin.login') }}">{{ __('auth.register.login_link') }}</a>
+            <a href="{{ route('school.login') }}">{{ __('auth.register.login_link') }}</a>
         </p>
     </div>
 @endsection

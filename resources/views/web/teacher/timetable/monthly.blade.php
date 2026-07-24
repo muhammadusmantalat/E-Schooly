@@ -15,11 +15,11 @@
         $weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     @endphp
 
-    <div class="timetable-module-page admin-module-page teacher-module-page">
-        <div class="alert alert-info admin-reveal mb-3 py-2 small"><i class="fa-solid fa-eye me-1"></i>{{ __('teacher.timetable.view_only') }}</div>
+    <div class="timetable-module-page school-module-page teacher-module-page">
+        <div class="alert alert-info school-reveal mb-3 py-2 small"><i class="fa-solid fa-eye me-1"></i>{{ __('teacher.timetable.view_only') }}</div>
         @include('web.teacher.timetable.partials.view-tabs', ['tabs' => $viewTabs, 'active' => 'monthly'])
 
-        <div class="timetable-form-card admin-reveal">
+        <div class="timetable-form-card school-reveal">
             <h5 class="mb-3">{{ __('teacher.timetable.monthly_view') }} — {{ $monthLabel }}</h5>
             <div class="timetable-month-grid">
                 @foreach ($weekDays as $wd)

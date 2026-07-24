@@ -3,7 +3,7 @@
 @endphp
 
 @if (count($items))
-    <nav aria-label="{{ $items[array_key_last($items)]['label'] ?? __('admin.dashboard.title') }}">
+    <nav aria-label="{{ $items[array_key_last($items)]['label'] ?? __('school.dashboard.title') }}">
         <ol class="breadcrumb mb-0">
             @foreach ($items as $index => $item)
                 @if ($loop->last || empty($item['url']))

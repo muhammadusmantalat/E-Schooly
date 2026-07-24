@@ -6,7 +6,7 @@
 @endpush
 
 @section('content')
-    <div class="teacher-module-page admin-module-page students-page">
+    <div class="teacher-module-page school-module-page students-page">
         @php
             $statCards = [
                 ['label' => __('teacher.timetable.assigned_classes'), 'value' => $stats['classes'], 'icon' => 'fa-chalkboard', 'tone' => 'blue'],
@@ -15,9 +15,9 @@
             ];
         @endphp
 
-        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'admin-reveal'])
+        @include('web.components.students-stat-cards', ['cards' => $statCards, 'columns' => 3, 'class' => 'school-reveal'])
 
-        <div class="row g-4 admin-reveal" data-delay="80">
+        <div class="row g-4 school-reveal" data-delay="80">
             <div class="col-lg-8">
                 <div class="teacher-form-card">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <div class="teacher-form-card admin-reveal" data-delay="120">
+        <div class="teacher-form-card school-reveal" data-delay="120">
             <h5 class="mb-1">{{ __('teacher.timetable.quick_actions') }}</h5>
             <p class="text-muted small mb-3">{{ __('teacher.timetable.quick_desc') }}</p>
             <div class="teacher-quick-actions">

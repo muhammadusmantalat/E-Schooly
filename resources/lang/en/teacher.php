@@ -127,6 +127,9 @@ return [
         'holidays' => 'Holidays',
         'status_active' => 'Active',
         'sample_session' => '2025–2026',
+        'no_session' => 'No academic session found for your school.',
+        'all_sessions' => 'All sessions',
+        'status_inactive' => 'Inactive',
     ],
 
     'attendance' => [
@@ -167,6 +170,10 @@ return [
         'present_count' => 'Present',
         'absent_count' => 'Absent',
         'saved_preview' => 'Attendance updated (preview mode).',
+        'saved' => ':count attendance record(s) saved successfully.',
+        'save' => 'Save attendance',
+        'marked_all' => 'All students marked present. Click Save attendance to store.',
+        'no_students' => 'No students found for your assigned classes.',
         'marked_all_preview' => 'Marked all as present (preview mode).',
     ],
 
@@ -211,6 +218,8 @@ return [
         'upload_hint' => 'Add reference materials',
         'upload_desc' => 'Upload files or add website links to provide context',
         'save_plan' => 'Save Lesson Plan',
+        'saved' => 'Lesson plan saved successfully.',
+        'updated' => 'Lesson plan updated successfully.',
         'cancel' => 'Cancel',
         'pending' => 'Pending',
         'attached_files' => 'Attached Files',
@@ -293,6 +302,7 @@ return [
         'started_ago' => 'Started :time ago',
         'recorded' => 'Recorded',
         'saved_preview' => 'Class scheduled (preview mode).',
+        'saved' => 'Online class scheduled successfully.',
     ],
 
     'timetable' => [
@@ -378,6 +388,8 @@ return [
         'sample_content' => 'This is for class one today you have no diary',
         'publish' => 'PUBLISH',
         'published_preview' => 'Diary published (preview mode).',
+        'saved' => 'Diary saved successfully.',
+        'default_title' => 'Class Diary',
         'total_students' => 'Total Students',
         'send' => 'Send',
         'send_by' => 'Send By',
@@ -386,8 +398,14 @@ return [
         'status' => 'Status',
         'status_unread' => 'Unread',
         'status_read' => 'Read',
+        'status_draft' => 'Draft',
         'attachment' => 'Attachment',
         'no_attachments' => 'No attachments Added',
+        'title_label' => 'Title',
+        'updated' => 'Diary updated successfully.',
+        'deleted' => 'Diary deleted successfully.',
+        'no_entries' => 'No diary entries yet. Add one to get started.',
+        'current_attachment' => 'Current file',
     ],
 
     'chat' => [
@@ -457,6 +475,14 @@ return [
         'tab_assignments' => 'Assignments',
         'tab_recent' => 'Recent',
         'saved_preview' => 'Material uploaded (preview mode).',
+        'saved' => 'Study material uploaded successfully.',
+        'shared' => 'Material shared with students successfully.',
+        'deleted' => 'Material deleted successfully.',
+        'file' => 'File',
+        'no_materials' => 'No materials found.',
+        'select_material' => 'Select material',
+        'file_missing' => 'File not found.',
+        'download_disabled' => 'Download is disabled for this material.',
     ],
 
     'stub' => [
@@ -502,6 +528,8 @@ return [
     'exams' => [
         'menu_title' => 'Exam Management',
         'saved_preview' => 'Exam record saved (preview mode).',
+        'saved' => 'Exam record saved successfully.',
+        'deleted' => 'Exam record deleted successfully.',
         'generated_preview' => 'Question paper generated (preview mode).',
         'showing_entries' => 'Showing :from to :to of :total entries',
         'menu' => [
@@ -604,6 +632,10 @@ return [
             'subject_wise' => 'Subject-wise Performance',
             'class_label' => 'Class',
             'print' => 'Print Report',
+            'select_student' => 'Select Student',
+            'all_students' => 'All Students',
+            'all_exams' => 'All Exams',
+            'no_results' => 'No exam results found for the selected filters.',
         ],
         'status' => [
             'active' => 'Active',
@@ -714,6 +746,11 @@ return [
         'sample_topic_3' => 'Trigonometry Basics',
         'sample_topic_4' => 'Coordinate Geometry',
         'sample_topic_5' => 'Statistics & Probability',
+        'topic_toggled' => 'Topic status updated.',
+        'all_classes' => 'All classes',
+        'all_subjects' => 'All subjects',
+        'toggle_hint' => 'Mark topic complete / incomplete',
+        'units' => 'Units',
     ],
 
     'common' => [

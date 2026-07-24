@@ -42,7 +42,6 @@
         ['key' => 'ai_assistant', 'icon' => 'fa-microchip'],
     ];
 
-    $testimonials = ['item_one', 'item_two', 'item_three'];
 @endphp
 
 @section('title', __('public.hero.title'))
@@ -73,7 +72,7 @@
                             <span class="btn-shimmer"></span>
                             <i class="fa-solid fa-rocket me-2"></i>{{ __('public.hero.cta_primary') }}
                         </a>
-                        <a href="{{ route('admin.login') }}" class="btn btn-landing-outline btn-lg btn-magnetic">
+                        <a href="{{ route('school.login') }}" class="btn btn-landing-outline btn-lg btn-magnetic">
                             {{ __('public.hero.cta_login') }}
                             <i class="fa-solid fa-arrow-right ms-2 btn-arrow-slide"></i>
                         </a>
@@ -264,25 +263,50 @@
             </div>
 
             <div class="landing-testimonials-grid">
-                @foreach ($testimonials as $index => $item)
+                @forelse (($reviews ?? collect()) as $index => $review)
                     <div class="landing-testimonial-card landing-reveal" data-animate="fade-up" data-delay="{{ $index * 150 }}">
                         <div class="landing-testimonial-card__stars landing-stars-animate">
-                            @for ($i = 0; $i < 5; $i++)
+                            @for ($i = 0; $i < (int) $review->rating; $i++)
                                 <i class="fa-solid fa-star" style="--star-i:{{ $i }}"></i>
                             @endfor
                         </div>
-                        <p class="landing-testimonial-card__quote">"{{ __('public.testimonials.' . $item . '.quote') }}"</p>
+                        <p class="landing-testimonial-card__quote">"{{ $review->quote }}"</p>
                         <div class="landing-testimonial-card__author">
                             <div class="landing-testimonial-card__avatar">
                                 <i class="fa-solid fa-user"></i>
                             </div>
                             <div>
-                                <strong>{{ __('public.testimonials.' . $item . '.author') }}</strong>
-                                <span>{{ __('public.testimonials.' . $item . '.role') }}</span>
+                                <strong>{{ $review->author_name }}</strong>
+                                <span>
+                                    {{ $review->role }}
+                                    @if ($review->school_name || $review->school?->name)
+                                        · {{ $review->school_name ?: $review->school?->name }}
+                                    @endif
+                                </span>
                             </div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    @foreach (['item_one', 'item_two', 'item_three'] as $index => $item)
+                        <div class="landing-testimonial-card landing-reveal" data-animate="fade-up" data-delay="{{ $index * 150 }}">
+                            <div class="landing-testimonial-card__stars landing-stars-animate">
+                                @for ($i = 0; $i < 5; $i++)
+                                    <i class="fa-solid fa-star" style="--star-i:{{ $i }}"></i>
+                                @endfor
+                            </div>
+                            <p class="landing-testimonial-card__quote">"{{ __('public.testimonials.' . $item . '.quote') }}"</p>
+                            <div class="landing-testimonial-card__author">
+                                <div class="landing-testimonial-card__avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ __('public.testimonials.' . $item . '.author') }}</strong>
+                                    <span>{{ __('public.testimonials.' . $item . '.role') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endforelse
             </div>
         </div>
     </section>

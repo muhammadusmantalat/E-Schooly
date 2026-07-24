@@ -1,7 +1,7 @@
 @php
     $breadcrumb = $breadcrumb ?? [];
     $pageTitle = $pageTitle ?? '';
-    $currentPlan = $currentPlan ?? __('admin.subscription.plan');
+    $currentPlan = $currentPlan ?? __('school.subscription.plan');
     $academicYears = $academicYears ?? [];
     $currentAcademicYear = $currentAcademicYear ?? null;
     $currentLocale = app()->getLocale();
@@ -76,7 +76,7 @@
                 <i class="fa-solid fa-flag"></i>
             </button>
 
-            <button type="button" class="btn btn-dark-subtle btn-sm position-relative" title="{{ __('admin.menu.chat') }}">
+            <button type="button" class="btn btn-dark-subtle btn-sm position-relative" title="{{ __('school.menu.chat') }}">
                 <i class="fa-solid fa-envelope"></i>
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
             </button>
