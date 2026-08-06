@@ -34,7 +34,7 @@
                     <span class="register-country-option__radio" aria-hidden="true"></span>
                 </label>
 
-                <label class="register-country-option {{ old('country') === 'PK' ? 'is-selected' : '' }}">
+                <!-- <label class="register-country-option {{ old('country') === 'PK' ? 'is-selected' : '' }}">
                     <input type="radio"
                            name="country"
                            value="PK"
@@ -47,7 +47,7 @@
                         <small>{{ __('auth.register.currency_pkr') }}</small>
                     </span>
                     <span class="register-country-option__radio" aria-hidden="true"></span>
-                </label>
+                </label> -->
             </div>
 
             @error('country')

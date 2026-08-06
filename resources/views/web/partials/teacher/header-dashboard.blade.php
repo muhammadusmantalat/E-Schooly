@@ -1,6 +1,7 @@
 @php
     $currentLocale = app()->getLocale();
-    $locales = ['en', 'ur', 'fa'];
+    // $locales = ['en', 'ur', 'fa'];
+    $locales = ['en', 'fa'];
 @endphp
 
 <header class="app-header app-header--dashboard">

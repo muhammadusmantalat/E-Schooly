@@ -1,6 +1,7 @@
 @php
     $currentLocale = app()->getLocale();
-    $locales = ['en', 'ur', 'fa'];
+    $locales = ['en', 'fa'];
+    // $locales = ['en', 'ur', 'fa'];
     $adminUser = auth('admin')->user();
     $adminName = $adminUser?->name ?? 'Admin';
     $adminEmail = $adminUser?->email ?? '';

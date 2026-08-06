@@ -560,15 +560,22 @@
     var LanguageSwitcher = {
         init: function () {
             $(document).on('click', '.lang-toggle__btn, [data-locale]', function (e) {
-                var locale = $(this).data('locale');
+                var $el = $(this);
+                var href = $el.attr('href');
 
+                // Use Laravel-generated route URL (works in subfolders like /eschool/public)
+                if (href && href !== '#') {
+                    e.preventDefault();
+                    window.location.href = href;
+                    return;
+                }
+
+                var locale = $el.data('locale');
                 if (!locale) return;
 
                 e.preventDefault();
-
-                var currentPath = window.location.pathname + window.location.search;
-                var redirectUrl = encodeURIComponent(currentPath);
-                window.location.href = '/locale/' + locale + '?redirect=' + redirectUrl;
+                var base = (window.APP_URL || window.location.origin).replace(/\/$/, '');
+                window.location.href = base + '/locale/' + locale;
             });
         }
     };

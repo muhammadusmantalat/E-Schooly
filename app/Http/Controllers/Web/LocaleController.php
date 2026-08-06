@@ -15,6 +15,11 @@ class LocaleController extends Controller
 
         $request->session()->put('locale', $locale);
 
+        $redirect = $request->query('redirect');
+        if (is_string($redirect) && str_starts_with($redirect, '/')) {
+            return redirect($redirect);
+        }
+
         return redirect()->back();
     }
 }
